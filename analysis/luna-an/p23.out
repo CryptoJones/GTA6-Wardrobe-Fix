@@ -1,0 +1,62 @@
+=== A apply p22 (connectivity hint) ===
+=== xnetworking.rs: 1 substitutions applied, 5649 -> 6409 bytes ===
+--- a/xnetworking.rs
++++ b/xnetworking.rs
+@@ -141,8 +141,30 @@
+     }
+ }
+ 
++
++/// The connectivity hint reported while online: best level, no cost, the
++/// wired interface, no data-limit flags. `LARP_NET_LEVEL` overrides the level
++/// so a value the title reads differently can be tried without a rebuild.
++fn online_hint() -> ConnectivityHint {
++    let level = std::env::var("LARP_NET_LEVEL")
++        .ok()
++        .and_then(|s| s.trim().parse::<u32>().ok())
++        .unwrap_or(0);
++    ConnectivityHint {
++        level,
++        cost: 0,
++        interface_type: 1,
++        initialized: true,
++        approaching_data_limit: false,
++        over_data_limit: false,
++        roaming: false,
++    }
++}
++
+ extern "system" fn connectivity_hint(_: This, out: *mut ConnectivityHint) -> HRESULT {
+-    put(out, OFFLINE)
++    let hint = if online() { online_hint() } else { OFFLINE };
++    tracing::info!(?hint, "networking: connectivity hint reported to the title");
++    put(out, hint)
+ }
+ 
+ /// The hint never changes offline, so the callback never runs.
+
+PATCH2 OK
+
+=== B back up the patched sources ===
+  net.rs -> net.rs.patched
+  xnetworking.rs -> xnetworking.rs.patched
+
+=== C final release build (streamed, no tail) ===
+build rc=101
+   Compiling larp-hle v0.1.0 (C:\Users\akclark\source\repos\git.vodka.build\crates\larp-hle)
+   Compiling larp v0.9.2 (C:\Users\akclark\source\repos\git.vodka.build\apps\larp)
+error: failed to remove file `C:\Users\akclark\source\repos\git.vodka.build\target\release\vodka.exe`
+
+Caused by:
+  Access is denied. (os error 5)
+
+=== D resulting binaries ===
+-rwxrwxrwx 1 akclark akclark 21618688 12-24_22:06 /mnt/c/Users/akclark/source/repos/git.vodka.build/target/release/vodka-launcher.exe
+-rwxrwxrwx 1 akclark akclark 40692224 12-24_22:12 /mnt/c/Users/akclark/source/repos/git.vodka.build/target/release/vodka.exe
+
+=== E patch present in the shipped binary? ===
+  [the title may reach the host network] -> 0
+  [connectivity hint reported] -> 0
+  [LARP_NET_LEVEL] -> 0
+  [LARP_NET] -> 0
+END

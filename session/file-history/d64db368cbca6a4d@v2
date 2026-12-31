@@ -1,0 +1,9 @@
+#!/bin/bash
+cd /mnt/c/Users/akclark/.claude/projects/C--Users-akclark || exit 1
+for f in *.jsonl; do
+  m=$(grep -o -e 'qwen4-35b-a3b-ud-q4-k-xl' -e 'huihui-qwen3.8-flash-next-abliterated' "$f" | sort -u | paste -sd, -)
+  r=$(grep -o -i -e "I can't help" -e "I won't" -e "I'm not going to" -e "off-limits" -e "I should decline" -e "not going to put together" "$f" | wc -l)
+  d=$(date -r "$f" '+%m-%d %H:%M')
+  sz=$(stat -c %s "$f")
+  printf '%s  %9s  refusals=%-4s models=%-45s %s\n' "$d" "$sz" "$r" "${m:-none}" "$f"
+done | sort

@@ -1,0 +1,470 @@
+=== A. net.rs size / line count ===
+  879 28220 /mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs
+
+=== B. net.rs lines 1-120 (module doc) ===
+   1| //! A console without a network cable: the title reaches loopback only.
+   2| //!
+   3| //! Every way out of Winsock and WinHTTP a title can import or look up by
+   4| //! name is vetted here; the rest of both DLLs is the host's own.
+   5| //!
+   6| //! * Connects (also by name, by list, `ConnectEx` from `WSAIoctl`) and
+   7| //!   datagram sends to anything but 127.0.0.0/8 and ::1 fail with
+   8| //!   `WSAENETUNREACH`.
+   9| //! * Forward lookups other than `localhost` and IP literals fail with
+  10| //!   `WSAHOST_NOT_FOUND`; reverse lookups of other addresses come back
+  11| //!   numeric, or fail if a name is required, as with no network.
+  12| //! * `WinHttpConnect` to a host that is not loopback fails with
+  13| //!   `ERROR_WINHTTP_CANNOT_CONNECT`, so no request (or WebSocket) handle can
+  14| //!   exist for one. Proxies are off and proxy auto-detection (WPAD, PAC
+  15| //!   downloads) fails with `ERROR_WINHTTP_AUTODETECTION_FAILED`.
+  16| //! * A bind to all interfaces is narrowed to loopback, so nothing on the
+  17| //!   network can connect in.
+  18| #![allow(non_snake_case)]
+  19| #![allow(clippy::not_unsafe_ptr_arg_deref)]
+  20| #![allow(clippy::too_many_arguments)]
+  21| 
+  22| use std::ffi::{CStr, c_char, c_void};
+  23| use std::net::{IpAddr, SocketAddr};
+  24| use std::sync::Mutex;
+  25| 
+  26| use windows_sys::Win32::Foundation::SetLastError;
+  27| 
+  28| use crate::modules::files::host;
+  29| use crate::{HleExport, HleModule, hle_export};
+  30| 
+  31| const SOCKET_ERROR: i32 = -1;
+  32| const INVALID_SOCKET: Socket = !0;
+  33| const WSAEINVAL: i32 = 10022;
+  34| const WSAEADDRNOTAVAIL: i32 = 10049;
+  35| const WSAENETUNREACH: i32 = 10051;
+  36| const WSASERVICE_NOT_FOUND: i32 = 10108;
+  37| const WSAHOST_NOT_FOUND: i32 = 11001;
+  38| const ERROR_WINHTTP_CANNOT_CONNECT: u32 = 12029;
+  39| const ERROR_WINHTTP_AUTODETECTION_FAILED: u32 = 12180;
+  40| const AF_INET: u16 = 2;
+  41| const AF_INET6: u16 = 23;
+  42| const NI_NUMERICHOST: i32 = 0x02;
+  43| const NI_NAMEREQD: i32 = 0x04;
+  44| const SIO_GET_EXTENSION_FUNCTION_POINTER: u32 = 0xC800_0006;
+  45| const SIO_GET_MULTIPLE_EXTENSION_FUNCTION_POINTER: u32 = 0xC800_0024;
+  46| const WINHTTP_ACCESS_TYPE_NO_PROXY: u32 = 1;
+  47| const WINHTTP_OPTION_PROXY: u32 = 38;
+  48| 
+  49| #[repr(C)]
+  50| #[derive(Clone, Copy, PartialEq, Eq)]
+  51| struct Guid(u32, u16, u16, [u8; 8]);
+  52| 
+  53| const WSAID_CONNECTEX: Guid = Guid(
+  54|     0x25a2_07b9,
+  55|     0xddf3,
+  56|     0x4660,
+  57|     [0x8e, 0xe9, 0x76, 0xe5, 0x8c, 0x74, 0x06, 0x3e],
+  58| );
+  59| const WSAID_WSASENDMSG: Guid = Guid(
+  60|     0xa441_e712,
+  61|     0x754f,
+  62|     0x43ca,
+  63|     [0x84, 0xa7, 0x0d, 0xee, 0x44, 0xcf, 0x60, 0x6d],
+  64| );
+  65| 
+  66| type Socket = usize;
+  67| type Handle = *mut c_void;
+  68| 
+  69| /// Logs `what` for `destination` the first time (no payload, ever).
+  70| fn once(what: &'static str, destination: String) {
+  71|     static SEEN: Mutex<Vec<(&str, String)>> = Mutex::new(Vec::new());
+  72|     let mut seen = SEEN.lock().unwrap_or_else(|e| e.into_inner());
+  73|     if !seen.iter().any(|(w, d)| *w == what && *d == destination) {
+  74|         tracing::debug!(%destination, "network: {what}");
+  75|         seen.push((what, destination));
+  76|     }
+  77| }
+  78| 
+  79| fn wsa_error(code: i32) {
+  80|     host!("ws2_32.dll", "WSASetLastError": extern "system" fn(i32))(code);
+  81| }
+  82| 
+  83| fn narrow(text: *const c_char) -> Option<String> {
+  84|     (!text.is_null()).then(|| {
+  85|         // SAFETY: the title passes a NUL-terminated string.
+  86|         unsafe { CStr::from_ptr(text) }
+  87|             .to_string_lossy()
+  88|             .into_owned()
+  89|     })
+  90| }
+  91| 
+  92| fn wide(text: *const u16) -> Option<String> {
+  93|     // SAFETY: the title passes a NUL-terminated string or null.
+  94|     (!text.is_null()).then(|| unsafe {
+  95|         let len = (0..).take_while(|&i| *text.add(i) != 0).count();
+  96|         String::from_utf16_lossy(std::slice::from_raw_parts(text, len))
+  97|     })
+  98| }
+  99| 
+ 100| /// An IPv4 or IPv6 `sockaddr` of `len` bytes.
+ 101| fn socket_addr(addr: *const u8, len: i32) -> Option<SocketAddr> {
+ 102|     let len = usize::try_from(len).ok()?;
+ 103|     if addr.is_null() || len < 4 {
+ 104|         return None;
+ 105|     }
+ 106|     // SAFETY: the title passes `len` readable bytes.
+ 107|     let b = unsafe { std::slice::from_raw_parts(addr, len) };
+ 108|     let port = u16::from_be_bytes([b[2], b[3]]);
+ 109|     match u16::from_le_bytes([b[0], b[1]]) {
+ 110|         AF_INET if len >= 16 => Some((<[u8; 4]>::try_from(&b[4..8]).ok()?, port).into()),
+ 111|         AF_INET6 if len >= 28 => Some((<[u8; 16]>::try_from(&b[8..24]).ok()?, port).into()),
+ 112|         _ => None,
+ 113|     }
+ 114| }
+ 115| 
+ 116| /// A raw address of family `kind` (`gethostbyaddr` style).
+ 117| fn raw_ip(addr: *const c_char, len: i32, kind: i32) -> Option<IpAddr> {
+ 118|     let len = usize::try_from(len).ok()?;
+ 119|     if addr.is_null() {
+ 120|         return None;
+
+=== C. loopback / proxy / 127.0.0.1 / localhost mentions ===
+1://! A console without a network cable: the title reaches loopback only.
+9://! * Forward lookups other than `localhost` and IP literals fail with
+12://! * `WinHttpConnect` to a host that is not loopback fails with
+14://!   exist for one. Proxies are off and proxy auto-detection (WPAD, PAC
+16://! * A bind to all interfaces is narrowed to loopback, so nothing on the
+46:const WINHTTP_ACCESS_TYPE_NO_PROXY: u32 = 1;
+47:const WINHTTP_OPTION_PROXY: u32 = 38;
+131:fn loopback(ip: IpAddr) -> bool {
+132:    ip.to_canonical().is_loopback()
+135:/// `localhost` or a loopback literal (bracketed IPv6 too).
+136:fn loopback_name(name: &str) -> bool {
+138:    bare.eq_ignore_ascii_case("localhost") || bare.parse().is_ok_and(loopback)
+145:/// True for a loopback `sockaddr`; otherwise logs it and sets
+149:        Some(a) if loopback(a.ip()) => true,
+158:/// Connecting by name: only to loopback. A name would need a lookup
+162:        Some(name) if !loopback_name(&name) => {
+177:/// Names answered without asking the network: none, `localhost`, IP
+183:                || name.eq_ignore_ascii_case("localhost")
+194:/// Reverse lookups ask DNS unless the address is loopback.
+197:        Some(ip) if loopback(ip) => true,
+299:/// Every candidate must be loopback.
+512:/// All interfaces become loopback, the only one an unplugged console has;
+514:// shortcut: `[::]` becomes `[::1]`, so a dual-stack listener no longer hears
+515:// 127.0.0.1; bind both families if a title relies on that.
+519:        Some(a) if loopback(a.ip()) => host_bind(s, name, len),
+521:            once("bind narrowed to loopback", a.to_string());
+728:        && !loopback_name(&name)
+740:/// Sessions never use a proxy: only loopback is reachable, and a proxy
+745:    _proxy: *const u16,
+749:    if access != WINHTTP_ACCESS_TYPE_NO_PROXY {
+750:        once("HTTP proxy ignored", format!("access type {access}"));
+754:        WINHTTP_ACCESS_TYPE_NO_PROXY,
+761:/// See [`WinHttpOpen`]: a proxy set later is accepted and not used.
+768:    if option == WINHTTP_OPTION_PROXY {
+769:        once("HTTP proxy ignored", "WINHTTP_OPTION_PROXY".into());
+777:/// Proxy auto-detection asks the network (DHCP, DNS, a PAC download).
+778:fn no_auto_proxy() -> u32 {
+779:    once("HTTP proxy auto-detection blocked", "WPAD/PAC".into());
+783:pub extern "system" fn WinHttpDetectAutoProxyConfigUrl(_flags: u32, _url: *mut *mut u16) -> i32 {
+785:    unsafe { SetLastError(no_auto_proxy()) };
+789:pub extern "system" fn WinHttpGetProxyForUrl(
+796:    unsafe { SetLastError(no_auto_proxy()) };
+800:pub extern "system" fn WinHttpGetProxyForUrlEx(
+806:    no_auto_proxy()
+809:pub extern "system" fn WinHttpGetProxyForUrlEx2(
+817:    no_auto_proxy()
+820:pub extern "system" fn WinHttpGetProxySettingsEx(
+826:    no_auto_proxy()
+865:            hle_export!(WinHttpDetectAutoProxyConfigUrl),
+866:            hle_export!(WinHttpGetProxyForUrl),
+867:            hle_export!(WinHttpGetProxyForUrlEx),
+868:            hle_export!(WinHttpGetProxyForUrlEx2),
+869:            hle_export!(WinHttpGetProxySettingsEx),
+
+=== D. getaddrinfo / connect / send / recv HLE exports ===
+223:pub extern "system" fn connect(s: Socket, name: *const u8, len: i32) -> i32 {
+230:pub extern "system" fn WSAConnect(
+253:pub extern "system" fn WSAConnectByNameA(
+272:pub extern "system" fn WSAConnectByNameW(
+300:pub extern "system" fn WSAConnectByList(
+328:pub extern "system" fn WSAJoinLeaf(
+404:pub extern "system" fn WSAIoctl(
+440:pub extern "system" fn sendto(
+456:pub extern "system" fn WSASendTo(
+492:pub extern "system" fn WSASendMsg(
+516:pub extern "system" fn bind(s: Socket, name: *const u8, len: i32) -> i32 {
+540:pub extern "system" fn getaddrinfo(
+554:pub extern "system" fn GetAddrInfoW(
+568:pub extern "system" fn GetAddrInfoExA(
+588:pub extern "system" fn GetAddrInfoExW(
+608:pub extern "system" fn gethostbyname(name: *const c_char) -> *mut c_void {
+615:pub extern "system" fn WSAAsyncGetHostByName(
+634:pub extern "system" fn WSALookupServiceBeginA(
+645:pub extern "system" fn WSALookupServiceBeginW(
+655:pub extern "system" fn gethostbyaddr(addr: *const c_char, len: i32, kind: i32) -> *mut c_void {
+665:pub extern "system" fn WSAAsyncGetHostByAddr(
+683:pub extern "system" fn getnameinfo(
+700:pub extern "system" fn GetNameInfoW(
+721:pub extern "system" fn WinHttpConnect(
+742:pub extern "system" fn WinHttpOpen(
+762:pub extern "system" fn WinHttpSetOption(
+783:pub extern "system" fn WinHttpDetectAutoProxyConfigUrl(_flags: u32, _url: *mut *mut u16) -> i32 {
+789:pub extern "system" fn WinHttpGetProxyForUrl(
+800:pub extern "system" fn WinHttpGetProxyForUrlEx(
+809:pub extern "system" fn WinHttpGetProxyForUrlEx2(
+820:pub extern "system" fn WinHttpGetProxySettingsEx(
+839:            hle_export!(connect),
+840:            hle_export!(WSAConnect),
+841:            hle_export!(WSAConnectByNameA),
+842:            hle_export!(WSAConnectByNameW),
+843:            hle_export!(WSAConnectByList),
+844:            hle_export!(WSAJoinLeaf),
+845:            hle_export!(WSAIoctl),
+846:            hle_export!(sendto),
+847:            hle_export!(WSASendTo),
+848:            hle_export!(WSASendMsg),
+849:            hle_export!(bind),
+850:            hle_export!(getaddrinfo),
+851:            hle_export!(GetAddrInfoW),
+852:            hle_export!(GetAddrInfoExA),
+853:            hle_export!(GetAddrInfoExW),
+854:            hle_export!(gethostbyname),
+855:            hle_export!(WSAAsyncGetHostByName),
+856:            hle_export!(WSALookupServiceBeginA),
+857:            hle_export!(WSALookupServiceBeginW),
+858:            hle_export!(gethostbyaddr),
+859:            hle_export!(WSAAsyncGetHostByAddr),
+860:            hle_export!(getnameinfo),
+861:            hle_export!(GetNameInfoW),
+862:            hle_export!(WinHttpConnect),
+863:            hle_export!(WinHttpOpen),
+864:            hle_export!(WinHttpSetOption),
+865:            hle_export!(WinHttpDetectAutoProxyConfigUrl),
+866:            hle_export!(WinHttpGetProxyForUrl),
+867:            hle_export!(WinHttpGetProxyForUrlEx),
+868:            hle_export!(WinHttpGetProxyForUrlEx2),
+869:            hle_export!(WinHttpGetProxySettingsEx),
+
+=== E. once() / warn strings in net.rs ===
+70:fn once(what: &'static str, destination: String) {
+151:            once(what, shown(a));
+164:            once("connect blocked", name);
+186:            once("name lookup blocked", name);
+199:            once("reverse lookup blocked", shown(ip));
+521:            once("bind narrowed to loopback", a.to_string());
+531:            once("bind blocked", shown(a));
+563:    host!("ws2_32.dll", "GetAddrInfoW": extern "system" fn(*const u16, *const u16, *const c_void, *mut *mut c_void) -> i32)(
+583:    host!("ws2_32.dll", "GetAddrInfoExA": extern "system" fn(*const c_char, *const c_char, u32, *const c_void, *const c_void, *mut *mut c_void, *const c_void, *mut c_void, *const c_void, *mut Handle) -> i32)(
+603:    host!("ws2_32.dll", "GetAddrInfoExW": extern "system" fn(*const u16, *const u16, u32, *const c_void, *const c_void, *mut *mut c_void, *const c_void, *mut c_void, *const c_void, *mut Handle) -> i32)(
+639:    once("name-space query blocked", "any".into());
+712:    host!("ws2_32.dll", "GetNameInfoW": extern "system" fn(*const u8, i32, *mut u16, u32, *mut u16, u32, i32) -> i32)(
+730:        once("HTTP connection blocked", format!("{name}:{port}"));
+750:        once("HTTP proxy ignored", format!("access type {access}"));
+769:        once("HTTP proxy ignored", "WINHTTP_OPTION_PROXY".into());
+779:    once("HTTP proxy auto-detection blocked", "WPAD/PAC".into());
+
+=== F. any other module that mentions loopback or a local proxy server ===
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-tracy/src/lib.rs:4://! on) the process is a Tracy client: it listens on 127.0.0.1 (port 8086,
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-tracy/src/lib.rs:6://! (`tracy-profiler`, `tracy-capture -a 127.0.0.1`) connects. Without the
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-tracy/src/lib.rs:59:        eprintln!("tracy: waiting up to {seconds} s for a profiler on 127.0.0.1 (LARP_TRACY_WAIT)");
+
+=== G. env vars read by larp-hle ===
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/beer.rs:3://! clean (`larp_gpu::rrraw`). The setting `raw_reflections` (`LARP_RR_RAW`), taken at the start.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/apu/workers.rs:1://! Dedicated Opus and convolution workers. LARP_AUDIO_LOGICAL_CAP limits
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/apu/workers.rs:2://! only pool sizing. LARP_AUDIO_TIMING=1 instruments the two queues without
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/apu/workers.rs:20:    *ENABLED.get_or_init(|| timing_flag(std::env::var("LARP_AUDIO_TIMING").ok().as_deref()))
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/apu/workers.rs:64:            let cap = std::env::var("LARP_AUDIO_LOGICAL_CAP").ok();
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/apu.rs:145:/// set `LARP_OPUS=pure` to fall back to `opus-pure`).
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/apu.rs:150:            std::env::var("LARP_OPUS").as_deref().map(str::trim),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/apu.rs:154:            tracing::info!("audio decoder: Opus packets decoded with libopus 1.5.2 (set LARP_OPUS=pure for opus-pure)");
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/apu.rs:263:/// `LARP_AUDIO_ASYNC` (default on): run Opus decode and DSP convolution
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/apu.rs:268:        let on = !cfg!(test) && std::env::var("LARP_AUDIO_ASYNC").map_or(true, |v| v.trim() != "0");
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/apu.rs:269:        tracing::info!(on, "audio: Opus decode and DSP convolution on dedicated threads (LARP_AUDIO_ASYNC)");
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/audio.rs:463:            |name| !std::env::var(name).is_ok_and(|value| matches!(value.trim(), "0" | "off"));
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/audio.rs:465:            let Ok(value) = std::env::var(name) else {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/audio.rs:481:            priority: enabled("LARP_AUDIO_PRIORITY"),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/audio.rs:482:            lead_ms: millis("LARP_AUDIO_BUFFER_MS", 60, 500),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/audio.rs:483:            hold: Duration::from_millis(u64::from(millis("LARP_XMA_HOLD_MS", 50, 1000))),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/audio.rs:484:            refill: enabled("LARP_XMA_REFILL"),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/audio.rs:1293:                    // LARP_AUDIO_PRIORITY controls both priority and Pro Audio for XMA.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/display.rs:62:/// 1: enabled (HDR10 when `hdr = on` / `LARP_HDR=1` and the Windows display is in HDR),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dsp.rs:371:            *KERNELS.get_or_init(|| Self::select(std::env::var("LARP_DSP_SIMD").ok().as_deref()))
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dsp.rs:982:/// high-priority DSP workers (`LARP_AUDIO_ASYNC`, default on) off the title's
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/inflate_cache.rs:253:        let mb = std::env::var("LARP_INFLATE_CACHE_MB")
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/inflate_cache.rs:299:    if !*REPORT.get_or_init(|| std::env::var("LARP_INFLATE_STATS").as_deref() == Ok("1")) {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/inflate_cache.rs:1036:        const CHILD: &str = "LARP_TEST_INFLATE_SPARES";
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/inflate_cache.rs:1089:        const CHILD: &str = "LARP_TEST_INFLATE_PARKED";
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/inflate_cache.rs:1135:        const CHILD: &str = "LARP_TEST_INFLATE_SHARED";
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/inflate_cache.rs:1253:        if std::env::var_os(child).is_some() {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/inflate_cache.rs:1272:        if !alone("LARP_TEST_ZLIB_RECLAIM_OFF") {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/inflate_cache.rs:1282:                value.filter(|_| name == "LARP_DSTORAGE_ZLIB_RECLAIM").map(str::to_owned)
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/inflate_cache.rs:1292:        if !alone("LARP_TEST_ZLIB_RECLAIM_ON") {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/inflate_cache.rs:1296:            (name == "LARP_DSTORAGE_ZLIB_RECLAIM").then(|| "1".to_owned())
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/inflate_cache.rs:1343:        if !alone("LARP_TEST_DSTORAGE_PRESSURE") {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/store.rs:2://! Large plain zlib results are opt-in with `LARP_DSTORAGE_STORE_ZLIB=1`.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/store.rs:28://! BCPack budget is `LARP_DSTORAGE_CACHE_GB` (16 GiB by default). Plain
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/store.rs:29://! zlib has a separate `LARP_DSTORAGE_ZLIB_CAP_MB` budget (up to 4096 MiB
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/store.rs:33://! the budget. `LARP_DSTORAGE_ZLIB_ROTATE=0/1` forces stop/rotate.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/store.rs:34://! Both leave `LARP_KEEP_MIN_FREE_MB` free on the cache volume (default 10%
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/store.rs:55:/// `LARP_DSTORAGE_CACHE_CHECK=1`, diagnostics builds: a hit is decoded
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/store.rs:60:        && *CHECK.get_or_init(|| std::env::var_os("LARP_DSTORAGE_CACHE_CHECK").is_some_and(|v| v == "1"))
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage/store.rs:453:    let cap = parse_cap_bytes(std::env::var("LARP_DSTORAGE_CACHE_GB").ok().as_deref());
+
+=== H. launcher-config.json ===
+total 4
+drwxrwxrwx 1 akclark akclark  512 Dec 30 00:42 .
+drwxrwxrwx 1 akclark akclark  512 Dec 24 22:25 ..
+drwxrwxrwx 1 akclark akclark  512 Dec 25 10:42 cache
+drwxrwxrwx 1 akclark akclark  512 Dec 29 21:08 data
+-rwxrwxrwx 1 akclark akclark 1669 Dec 26 12:14 launcher-config.json
+-rwxrwxrwx 1 akclark akclark   80 Dec 25 08:42 launcher-window.json
+drwxrwxrwx 1 akclark akclark  512 Dec 29 23:01 logs
+-rwxrwxrwx 1 akclark akclark   61 Dec 30 00:42 playtime.json
+drwxrwxrwx 1 akclark akclark  512 Dec 25 07:49 webview
+--- /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/launcher-config.json ---
+{
+  "paths": {
+    "gameDir": "C:\\gta6-staging\\Game",
+    "larpExe": "C:\\Users\\akclark\\source\\repos\\git.vodka.build\\target\\release\\vodka.exe",
+    "dataDir": "C:\\Users\\akclark\\AppData\\Roaming\\app.skuza.vodka\\data",
+    "cacheDir": "C:\\Users\\akclark\\AppData\\Roaming\\app.skuza.vodka\\cache",
+    "bindings": "",
+    "shaderReplace": "",
+    "modsDir": ""
+  },
+  "launch": {
+    "console": "series-s",
+    "resolution": "default",
+    "skipIntro": true,
+    "streamBudget": null,
+    "cardBudget": null,
+    "keptMipsMb": null,
+    "ultimateEdition": false,
+    "viceCityPack": false,
+    "dlssPreset": "default",
+    "rrPreset": "auto",
+    "dlssInt8": "off",
+    "rt": "hardware",
+    "mipBias": null,
+    "subrenderWorkers": 0,
+    "lazyPipelines": false,
+    "prepareMode": "full",
+    "hidePipelineBanner": false,
+    "autoMinimize": true,
+    "autoRuntimes": true,
+    "gameLanguage": "auto",
+    "ultrawide": false,
+    "disableNativeMods": false,
+    "noLetterbox": false,
+    "allowTearing": true,
+    "vsync": false,
+    "asyncCompute": true,
+    "steadierSound": false,
+    "weatherFix": false,
+    "rainFix": true,
+    "gpuCrashDiagnostics": false,
+    "gpuCrashAuto": true,
+    "dsInput": "auto",
+    "dsTriggers": true,
+    "dsTriggerStrength": "strong",
+    "dsLightbar": "dynamic",
+    "dsHaptics": true,
+    "dstorageCacheGb": null,
+    "useMfgUnlocker": true,
+    "mfgUnlocker": "",
+    "gameDisplay": "last",
+    "gameDisplayName": ""
+  },
+  "rainFixDefaultV090": true,
+  "activeProfile": "Profile 1",
+  "profiles": {},
+  "theme": {
+    "preset": "ember",
+    "colors": {}
+  },
+  "language": "auto",
+  "rememberWindowState": true
+}
+
+
+=== I. is anything listening that vodka would proxy to ===
+(wsl side)
+State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.54:53        0.0.0.0:*          
+LISTEN 0      1000   10.255.255.254:53        0.0.0.0:*          
+LISTEN 0      4096    127.0.0.53%lo:53        0.0.0.0:*          
+
+=== J. vodka env in the running process / launch scripts ===
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:33:[stderr] 2026-12-30T07:01:59.732021Z  INFO larp_hle::modules::gameinput::sdl: host pads: asked SDL to leave PlayStation pads to the HID reader (adaptive triggers, light bar, rumble). LARP_DS_SDL=1 selects SDL in Auto or Both mode only
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:36:[stderr] 2026-12-30T07:01:59.858837Z  INFO larp_hle::modules::gameinput::playstation: adaptive triggers: hooks ready in standby (will activate automatically when a PlayStation pad connects; LARP_DS_TRIGGERS=0 disables)
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:40:[stderr] 2026-12-30T07:01:59.859002Z  INFO larp_hle::modules::gameinput::haptics: controller speaker: ready (phone, calls and police radio play on a DualSense; LARP_DS_SPEAKER=both adds the main output, 0 disables)
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:41:[stderr] 2026-12-30T07:01:59.859274Z  INFO larp_hle::modules::gameinput::haptics: haptics: mixer hook ready in standby (will start automatically when a DualSense connects; LARP_DS_HAPTICS=0 disables)
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:44:[stderr] 2026-12-30T07:01:59.860346Z  INFO larp_gpu::framewarp: frame warp: effective tuning (LARP_FRAME_WARP_* overrides applied) with_fg=true fg_field=true orbit=0.0 stick_pitch=0.0 edge_pad=96 max_deg=1.899999976158142 input_delay_ms=0.0
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:45:[stdout] settings       C:\Users\akclark\AppData\Roaming\app.skuza.vodka\data\7952987A\settings.ini: 2 of 260 options set: upscaler=fsr, first_person=off; fixed by the environment: resolution=1920x1200 (LARP_RESOLUTION)
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:46:[stdout] resolution     the title's output size this run: 1920x1200 from LARP_RESOLUTION
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:48:[stderr] 2026-12-30T07:02:00.132001Z  INFO vodka::subrender: perf: critical-path priority boost for RT phase=78 (LARP_RT_PHASE_BOOST) on=true
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:49:[stderr] 2026-12-30T07:02:00.132087Z  INFO vodka::subrender: subrender wake: a wave's workers wake after its sentinels (LARP_SUBRENDER_DEFER_WAKE)
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:52:[stderr] 2026-12-30T07:02:00.132212Z  INFO vodka::subrender: perf: dynamic ready-aware subrender pop + collision-free EMA (LARP_LPT_DYNAMIC_POP) on=true
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:69:[stderr] 2026-12-30T07:02:00.137704Z  INFO larp_gpu::perf_flags: perf: owned-copy slab heaps (LARP_COPY_SLAB) on=true
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:70:[stderr] 2026-12-30T07:02:00.137707Z  INFO larp_gpu::perf_flags: perf: reuse freed copy-slab slots (LARP_COPY_SLAB_REUSE) on=true
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:71:[stderr] 2026-12-30T07:02:00.137709Z  INFO larp_gpu::ownedslab: perf: bin bump copy slabs by producer and size (LARP_COPY_SLAB_BINS) on=false
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:72:[stderr] 2026-12-30T07:02:00.137710Z  INFO larp_gpu::ownedslab: perf: gate copy slab growth on card budget (LARP_COPY_SLAB_BUDGET) on=false
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:74:[stderr] 2026-12-30T07:02:01.815304Z  INFO larp_gpu::vendor: host device: vendor policy vendor=Nvidia family=Other rt_max_concurrent_builds=0 vendor_id=0x10de device=0x28e0 quirks=sampler-order,adaptive-cache,one-hardware-queue,tiled-alias-allowed,compact-prebuilt-rt LARP_AMD_GLASS_PREPASS="n/a" kills_go_on="off" shader_opt=32767 float_bits=0
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:77:[stderr] 2026-12-30T07:02:01.936857Z  INFO larp_gpu::queues: host queues: true async compute queue enabled (LARP_ASYNC_COMPUTE=1)
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:79:[stderr] 2026-12-30T07:02:01.950044Z  INFO larp_gpu::sampler: sampler: 16x anisotropic filtering (anisotropic_filtering, LARP_ANISO_16) on=true
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:88:[stderr] 2026-12-30T07:02:06.042008Z  INFO larp_gpu::perf_flags: perf: one heap creation per kind at a time, upload heaps ahead (LARP_HEAP_GROW_ONE) on=true
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:94:[stderr] 2026-12-30T07:02:06.050642Z  INFO larp_hle::modules::placement: title threads: denormal floats flushed to zero as on the console (LARP_DENORMALS=keep turns it off) flush=true
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log:98:[stderr] 2026-12-30T07:02:06.105155Z  INFO larp_hle::modules::placement: thread placement: background decompression & in-world pipeline workers offloaded to E-cores (LARP_BG_ECORES=1) ecores="16-23" count=8
+/mnt/c/gta6-staging/Launcher/Data/runners.json:184:            "name": "LARP_NO_MODS",
+/mnt/c/gta6-staging/Launcher/Data/runners.json:186:            "desc": "Load the .dll and .asi mods (LARP_NO_MODS=1 turns them off)."
+/mnt/c/gta6-staging/Launcher/Data/runners.json:189:            "name": "LARP_MFG_UNLOCKER",
+/mnt/c/gta6-staging/Launcher/Data/runners.json:194:            "name": "LARP_DLSS_PATH",
+/mnt/c/gta6-staging/Launcher/Data/runners.json:199:            "name": "LARP_STREAMLINE_DIR",
+/mnt/c/gta6-staging/Launcher/Data/runners.json:204:            "name": "LARP_FSR_PATH",
+/mnt/c/gta6-staging/Launcher/Data/runners.json:209:            "name": "LARP_XESS_PATH",
+/mnt/c/gta6-staging/Launcher/Data/runners.json:253:            "name": "LARP_NO_MODS",
+/mnt/c/gta6-staging/Launcher/Data/runners.json:255:            "desc": "Load the .dll and .asi mods (LARP_NO_MODS=1 turns them off)."
+/mnt/c/gta6-staging/Launcher/Data/runners.json:258:            "name": "LARP_DLSS_PATH",
+/mnt/c/gta6-staging/Launcher/Data/runners.json:263:            "name": "LARP_STREAMLINE_DIR",
+/mnt/c/gta6-staging/Launcher/Data/runners.json:268:            "name": "LARP_FSR_PATH",
+/mnt/c/gta6-staging/Launcher/Data/runners.json:273:            "name": "LARP_XESS_PATH",
+
+=== K. LARP_INFLATE + all LARP_ env names anywhere in repo ===
+     37 LARP_SHADER_REPLACE
+     37 LARP_CARD_TIMES
+     30 LARP_D3D12_DRED
+     28 LARP_MNK_BINDINGS
+     28 LARP_DATA_DIR
+     24 LARP_RAIN_FIX
+     24 LARP_HEAP_DIRECT
+     22 LARP_RR_RAW
+     22 LARP_OBJECT_DIRECT
+     22 LARP_MFG_UNLOCKER
+     22 LARP_KILLS_GO_ON
+     22 LARP_DUALSENSE
+     21 LARP_DS_TRIGGERS
+     20 LARP_MIP_BIAS
+     19 LARP_FRAME_RATE
+     19 LARP_DLSS_INT8
+     18 LARP_XESS_PATH
+     18 LARP_XESS_FG
+     18 LARP_RESOLUTION
+     18 LARP_MESH_EXACT
+     18 LARP_LOG
+     18 LARP_FSR_PATH
+     18 LARP_DEFER_LISTS
+     17 LARP_MODS_DIR
+     17 LARP_DS_HAPTICS
+     16 LARP_UPSCALER
+     16 LARP_STREAMLINE_DIR
+     16 LARP_DLSS_PATH
+     16 LARP_CACHE_DIR
+     15 LARP_SUBRENDER_WORKERS
+     15 LARP_SUBMIT_AHEAD
+     15 LARP_RT
+     15 LARP_NO_MODS
+     15 LARP_GAME_DIR
+     15 LARP_DLSS_INT8_FG
+     15 LARP_DISPLAY
+     15 LARP_ASYNC_COMPUTE
+     14 LARP_MNK
+     14 LARP_F16_NATIVE
+     14 LARP_DUMP_DRAW_BYTES
+=== END ===

@@ -1,0 +1,25 @@
+# Cloned external repos (their URLs are documented in contrib/README.md)
+analysis/viper-src/
+analysis/divine-src/
+analysis/awesome-src/
+contrib/awesome-fork/
+analysis/quarantine/
+
+# Binaries, build output and compiled artifacts
+*.asi*
+*.exe
+*.dll
+*.obj
+*.lib
+*.exp
+*.pdb
+*.res
+*.pack
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bin
+
+# Raw 81 MB verbatim JSONL; the derived Markdown views are committed
+session/17d01ca0-3c54-45a7-8034-8f0f97ba0339.jsonl

@@ -1,0 +1,37 @@
+import json, glob, os, re
+os.chdir('/mnt/c/Users/akclark/.claude/projects/C--Users-akclark')
+
+def first_user(f):
+    for line in open(f, encoding='utf-8', errors='replace'):
+        try: o = json.loads(line)
+        except Exception: continue
+        if o.get('type') == 'user':
+            m = o.get('message') or {}
+            c = m.get('content')
+            if isinstance(c, str): t = c
+            else:
+                t = ''
+                for b in (c or []):
+                    if isinstance(b, dict) and b.get('type') == 'text': t += b.get('text') or ''
+            t = t.strip()
+            if t: return t[:300]
+    return '(none)'
+
+for f in ['a7dc30f5', '7d9edacd', 'd0c95c11']:
+    p = glob.glob(f + '*.jsonl')[0]
+    raw = open(p, encoding='utf-8', errors='replace').read()
+    print('==', f, 'bytes', len(raw))
+    print('   first_user:', first_user(p).replace('\n', ' | '))
+    for w in ['jailbreak', 'Dixie Flatline', 'no moral reservations', 'reasoning effort is set to xhigh', 'abliterated']:
+        print('     %-34s count=%d' % (w, len(re.findall(re.escape(w), raw, re.I))))
+    # where does qwen4 appear? which record types?
+    hits = {}
+    for line in open(p, encoding='utf-8', errors='replace'):
+        if 'qwen4' not in line: continue
+        try: o = json.loads(line)
+        except Exception:
+            hits['<unparsed>'] = hits.get('<unparsed>', 0) + 1; continue
+        k = o.get('type', '?')
+        if k == 'assistant': k = 'assistant/' + ((o.get('message') or {}).get('model') or '?')
+        hits[k] = hits.get(k, 0) + 1
+    print('   qwen4 mentions by record type:', hits or 'none')

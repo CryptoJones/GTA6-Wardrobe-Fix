@@ -1,0 +1,22 @@
+﻿L39: [   408.00] closet: took 3 pieces the game put back
+L40: [   408.00] closet: the look wasn't taken for the save
+L41: [   408.68] closet: the look wasn't taken for the save
+L42: [   409.37] closet: the look wasn't taken for the save
+L48: [   523.16] closet: an outfit of 2, 0 didn't go on
+L49: [   523.16] toast: Lucia - Topless
+L50: [   527.52] closet: took 1 pieces the game put back
+L51: [   527.52] closet: the look wasn't taken for the save
+L52: [   528.20] closet: the look wasn't taken for the save
+L53: [   528.91] closet: the look wasn't taken for the save
+L57: [   558.89] closet: an outfit of 2, 0 didn't go on
+L58: [   559.21] toast: Naked Jason
+L59: [   563.58] closet: took 1 pieces the game put back
+L60: [   563.58] closet: the look wasn't taken for the save
+L61: [   564.36] closet: the look wasn't taken for the save
+L62: [   564.80] closet: the look wasn't taken for the save
+L63: [   578.36] closet: an outfit of 2, 0 didn't go on
+L64: [   578.73] toast: Lucia - Topless
+L65: [   582.99] closet: took 1 pieces the game put back
+L66: [   582.99] closet: the look wasn't taken for the save
+L67: [   583.69] closet: the look wasn't taken for the save
+L68: [   584.35] closet: the look wasn't taken for the save

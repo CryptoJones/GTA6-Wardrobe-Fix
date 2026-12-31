@@ -1,0 +1,11 @@
+﻿test1 setup: 2026-12-30T20:41:48.6944604-08:00
+dll: C:\Users\akclark\source\repos\git.vodka.build\target\release\mods\viper_appearance_menu.dll
+sha256: 937C52B93DC348E0961E857A76B037C4D8C60CFF7A1FDE1C7BD61E43BD7A7640
+size: 4871680
+DiVIne.log lines: 64
+DiVIne.log last: [  4376.26] toast: Lucia - Topless
+isolated run boot: 2026-12-30T20:46:02.7185078-08:00
+mod loaded: DiVIne.asi only (viper_appearance_menu.dll quarantined)
+DiVIne.log lines at ready: 38, last: [   231.53] fitness: searched 13312 KB in 0.01 s, 64 and 64 to look at
+fix run: 2026-12-30T21:05:18.5699362-08:00, both mods loaded, preset_mode=off (bare)
+fix run DiVIne.log lines at ready: 29, last: [   164.26] fitness: searched 13312 KB in 0.01 s, 63 and 64 to look at

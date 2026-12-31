@@ -1,0 +1,76 @@
+=== 1. regenerate ===
+2663 /tmp/sig2.log
+=== 2. non-larp_gpu lines, first 240 chars ===
+2026-12-30T15:34:22.447487Z  INFO vodka: vodka build version="0.9.2" build="VODKA-BUILD-ID:dev;"
+2026-12-30T15:34:22.447863Z  INFO larp_hle::modules::xmem: xmem: reserved low address space for 32-bit title allocations at the start mb=512
+2026-12-30T15:34:22.495858Z  INFO vodka::mods: mod loaded mod_name=DiVIne path=C:\Users\akclark\source\repos\git.vodka.build\target\release\mods\DiVIne.asi
+2026-12-30T15:34:22.496490Z  INFO vodka::mods: mod loaded mod_name=viper_appearance_menu path=C:\Users\akclark\source\repos\git.vodka.build\target\release\mods\viper_appearance_menu.dll
+2026-12-30T15:34:22.587092Z  INFO vodka::run: reflections: restored finite Ultra GI ranges in the prepared image
+2026-12-30T15:34:25.005690Z  INFO larp_hle::modules::dstorage::store: dstorage store: read dir=C:\Users\akclark\AppData\Roaming\app.skuza.vodka\cache\dstorage entries=57453 mb=7947 bcpack_cap_gb=16 zlib_store="off" zlib_mb=0 zlib_cap_mb=0
+2026-12-30T15:34:25.259288Z  INFO larp_loader::console_insn: clzero: patched zeroing loops into native thunks patched=6 stats=false
+2026-12-30T15:34:25.573063Z  INFO larp_hle::modules::gameinput::mnk: mouse and keyboard: on, as bindings.ini binds them file=C:\Users\akclark\source\repos\git.vodka.build\target\release\bindings.ini buttons=19 sensitivity=0.1350000053644180
+2026-12-30T15:34:25.573736Z  INFO larp_hle::modules::gameinput::playstation: adaptive triggers: hooks ready in standby (will activate automatically when a PlayStation pad connects; LARP_DS_TRIGGERS=0 disables)
+2026-12-30T15:34:25.573895Z  INFO larp_hle::modules::gameinput::playstation: PS5 rumble: the motors get the PS5 build's levels while a PlayStation pad is connected
+2026-12-30T15:34:25.573935Z  INFO larp_hle::modules::gameinput::haptics: haptics: gain: as on the PS5
+2026-12-30T15:34:25.573936Z  INFO larp_hle::modules::gameinput::haptics: haptics: engine settings: as on the PS5
+2026-12-30T15:34:25.573995Z  INFO larp_hle::modules::gameinput::haptics: controller speaker: ready (phone, calls and police radio play on a DualSense; LARP_DS_SPEAKER=both adds the main output, 0 disables)
+2026-12-30T15:34:25.574262Z  INFO larp_hle::modules::gameinput::haptics: haptics: mixer hook ready in standby (will start automatically when a DualSense connects; LARP_DS_HAPTICS=0 disables)
+2026-12-30T15:34:25.574317Z  INFO larp_hle::modules::placement: thread placement: selected title and background processors bound="0-15" free="0-23" background=Some("16-23")
+2026-12-30T15:34:25.574774Z  INFO vodka::run: script guard on
+2026-12-30T15:34:25.825046Z  INFO vodka::subrender: perf: critical-path priority boost for RT phase=78 (LARP_RT_PHASE_BOOST) on=true
+2026-12-30T15:34:25.825122Z  INFO vodka::subrender: subrender wake: a wave's workers wake after its sentinels (LARP_SUBRENDER_DEFER_WAKE)
+2026-12-30T15:34:25.825309Z  INFO vodka::subrender: lighting split: installed (3-way=true 4-way=true sync=Past46 a1_sync=true: A1=0x3e..0x15b511b, A2=0x15b5120..0x48, B=0x49..0x4b, C=0x15b63ab..0x53)
+2026-12-30T15:34:25.825363Z  INFO vodka::subrender: phase=11 split: installed (Part A=0x58..0x6c, Part B=0x6d..0x6f)
+2026-12-30T15:34:25.825365Z  INFO vodka::subrender: perf: dynamic ready-aware subrender pop + collision-free EMA (LARP_LPT_DYNAMIC_POP) on=true
+2026-12-30T15:34:25.825366Z  INFO vodka::subrender: subrender LPT: mode=Dynamic wave_lpt=true dyn_pop=true workers=8 lighting_boost=true rt_p78_boost=true skip_yield=false defer_wake=true
+2026-12-30T15:34:25.825367Z  INFO vodka::subrender: recording threads: 8 (index bytes [21, 22, 23] for the added ones), 100 setters reach each; async compute off
+2026-12-30T15:34:25.825509Z  INFO vodka::hooks: hook: installed title fence wait (WaitOnAddress)
+2026-12-30T15:34:25.825523Z  INFO vodka::hooks: hook: spatial audio initializer at title+0x1e7f580 hooked for COM diagnostics and endpoint fallback
+2026-12-30T15:34:25.825533Z  INFO vodka::hooks: hook: audio mix unlocks when it has no output (title+0x5267747)
+2026-12-30T15:34:25.826194Z  INFO vodka::hooks: hook: range allocator slot lock and free-node guard installed
+2026-12-30T15:34:25.827108Z  INFO larp_hle::mouselook: mouse aiming: 1:1 through the title's look (released on its menus, F10 and the weapon wheel) at=0x140e4e3d0 sensitivity=0.001500000013038516 invert_y=false
+2026-12-30T15:34:25.828227Z  INFO larp_hle::mouselook: mouse aiming: dedicated raw-input thread active (decoupled from game window pump)
+2026-12-30T15:34:25.829931Z  INFO larp_hle::mouselook: menu mouse: map cursor, drag and wheel zoom hooked zoom=true raycast=true helpers=true
+2026-12-30T15:34:25.830216Z  INFO larp_hle::mouselook: menu mouse: hover-to-select on the title's menus hooked
+2026-12-30T15:34:25.830515Z  INFO larp_hle::mapmark: map: a marker goes where the cursor is
+2026-12-30T15:34:25.830518Z  INFO larp_hle::vehicle: vehicle controls: keyboard driving on (W/S gas/brake, Space handbrake / boat jump, Q/E aircraft yaw, F5 on-foot toggle)
+2026-12-30T15:34:25.830596Z  INFO larp_hle::vehicle: vehicle controls: camera auto-center hook installed (F8 cycles auto/off/on) mode="auto"
+2026-12-30T15:34:25.830888Z  INFO larp_hle::native_actions: native actions: hooked input update (instant minigame context + surgical PC actions) native_actions=true wheel_weapon_switch=true
+2026-12-30T15:34:25.830914Z  INFO vodka::hooks: pipelines: menu input enabled during startup, waiting at render phases
+2026-12-30T15:34:32.941545Z  INFO vodka::run: quality levels: title code patched patch="GI: probe buffers sized for the current level"
+2026-12-30T15:34:32.941800Z  INFO vodka::hooks: hook: motion vectors follow the camera through fast turns (title+0x8752d4)
+2026-12-30T15:34:32.941849Z  INFO vodka::batch_contexts: frame batch take recovery enabled
+2026-12-30T15:34:32.942978Z  INFO vodka::rain: rain fix: live toggle available enabled=true
+2026-12-30T15:34:32.943926Z  INFO larp_hle::modules::placement: title threads: denormal floats flushed to zero as on the console (LARP_DENORMALS=keep turns it off) flush=true
+2026-12-30T15:34:32.995868Z  INFO larp_hle::modules::xnetworking: networking: the title may reach the host network net=true setting="unset"
+2026-12-30T15:34:32.999493Z  WARN larp_hle::modules::kernel: host DLL: outside the host policy, refused dll="rpcrt4.dll"
+2026-12-30T15:34:33.000600Z  INFO larp_hle::modules::placement: audio: time-critical title thread eco_qos_disabled=true mmcss_opt_in=false
+2026-12-30T15:34:33.048338Z  INFO larp_hle::modules::gameinput::sdl: host pads: asked SDL to leave PlayStation pads to the HID reader (adaptive triggers, light bar, rumble). LARP_DS_SDL=1 selects SDL in Auto or Both mode only
+2026-12-30T15:34:33.319955Z  INFO larp_hle::modules::gameinput::sdl: host pads: from SDL 3.4.20 (C:\Users\akclark\source\repos\git.vodka.build\target\release\SDL3.dll)
+2026-12-30T15:34:33.320116Z  INFO larp_hle::modules::gameinput::script: input script: played on pad slot 0, which is connected from now on path=C:\Users\akclark\input.txt steps=5 process_age_s=10.9
+2026-12-30T15:34:33.320530Z  INFO larp_hle::modules::dstorage: dstorage: workers workers=8 requested=8 burst=0 burst_pending_reads=None parallelism=24 ecores=8 ram_gib=Some(31) topology_v2=false barrier_prio=true land_protect=true shield=tr
+2026-12-30T15:34:33.321436Z  INFO larp_hle::modules::placement: thread placement: background decompression & in-world pipeline workers offloaded to E-cores (LARP_BG_ECORES=1) ecores="16-23" count=8
+2026-12-30T15:34:33.536435Z  INFO larp_hle::settings: settings: draw apply AppliedDraw { lod_scale: 1.0, grass_lod: 0.8, small_cull_threshold: 1.0 }
+2026-12-30T15:34:33.536580Z  INFO vodka::hooks: hook: back-buffer block of 0x5200000 bytes for a 1920x1080 output, 2 of 2 budgets patched ultrawide_ui=None
+2026-12-30T15:34:33.565933Z  INFO larp_hle::modules::xmem: XMemVirtualAlloc: reserved 32-bit title placeholder size=193986560
+2026-12-30T15:34:33.656396Z  INFO larp_hle::modules::dstorage::inflate_cache: dstorage: decoded zlib working set mb=512
+2026-12-30T15:34:33.657213Z  INFO larp_hle::modules::dstorage: dstorage: zlib streams inflated with libdeflate 1.27 (set LARP_INFLATE=zlib for zlib-rs)
+2026-12-30T15:34:40.936818Z  INFO vodka::hooks: hook: title fence wait counters fast_hits=0 spin_hits=0 wake_hits=1 timeout_hits=0 timeouts=13 fallbacks=0
+2026-12-30T15:34:40.945056Z  INFO vodka::batch_contexts: frame batch pool size original=3 contexts=12
+2026-12-30T15:34:42.355484Z  INFO larp_hle::modules::net: net: the title may reach the host network net=true setting="unset"
+2026-12-30T15:34:42.355499Z  INFO larp_hle::modules::net: net: the title looked up a name host=luna
+2026-12-30T15:34:42.457046Z  INFO larp_hle::spatial_fallback: audio: the title set up its spatial output on the selected endpoint (no fallback) headphones=0 device_changed=0 init_us=58226 endpoint="Speakers (CalDigit Thunderbolt 3 Audio)" s
+2026-12-30T15:34:42.459371Z  INFO larp_hle::modules::apu: audio: Opus decode and DSP convolution on dedicated threads (LARP_AUDIO_ASYNC) on=true
+2026-12-30T15:34:50.872855Z  INFO larp_hle::native_actions: native actions: KBM device subscribed to control system slots=[1, 0, 255, 255, 255, 255, 255, 255]
+2026-12-30T15:34:51.871033Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_SCOPED_DETONATE" source=0x1025 kind="plain" active=true
+2026-12-30T15:34:51.871045Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_HUD_QUICK_SELECT_PREV_ITEM" source=0x1023 kind="plain" active=false
+2026-12-30T15:34:51.871048Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_VEH_FLY_YAW_LEFT" source=0x1029 kind="plain" active=false
+2026-12-30T15:34:51.871050Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_SWITCH_SHOULDER" source=0x1026 kind="plain" active=true
+2026-12-30T15:34:51.871052Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_VEH_HEADLIGHT_NEXT" source=0x2204 kind="steps" active=false
+2026-12-30T15:34:51.871053Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_HUD_QUICK_SELECT_NEXT_ITEM" source=0x1022 kind="plain" active=false
+2026-12-30T15:34:51.871054Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_VEH_PLANE_YAW_RIGHT" source=0x102a kind="plain" active=false
+2026-12-30T15:34:51.871056Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_VEH_PLANE_YAW_LEFT" source=0x1029 kind="plain" active=false
+2026-12-30T15:34:51.871058Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_DETONATE" source=0x1025 kind="plain" active=true
+=== 3. count of non-larp_gpu lines ===
+134
+P125 DONE

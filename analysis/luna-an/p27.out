@@ -1,0 +1,32 @@
+=== A drop the inert session-0 launcher ===
+ERROR: The process "vodka-launcher.exe" not found.
+
+=== B how was the last real session started? ===
+[stdout] bound          game_scarlett_master.exe: 97 hle, 418 host, 72 title, 0 missing
+[stdout] bound          game_scarlett_master.exe: 97 hle, 418 host, 72 title, 0 missing
+
+=== C write and run the scheduled-task launcher ===
+@echo off^M$
+schtasks /create /tn "VodkaGTA6" /tr "\"/mnt/c/Users/akclark/source/repos/git.vodka.build/target/release/vodka-launcher.exe\" /sc once /st 23:59 /f^M$
+schtasks /run /tn "VodkaGTA6"^M$
+Invalid syntax. Mandatory option 'sc' is missing.
+Type "CREATE /?" for usage.
+ERROR: The system cannot find the file specified.
+
+=== D wait 90s ===
+  log size now = 5195082
+
+=== E patch lines in the log ===
+0
+0
+
+=== F last 8 log lines ===
+[stderr] 2026-12-30T10:26:42.345786Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+[stderr] 2026-12-30T10:26:42.879550Z  INFO larp_gpu::hostmem: streaming memory level=0 pool_mb=2856 pool_budget_mb=3977 budget_refused_total=0 space_refused_total=0 memory=local_mb=Some(4896) effective_budget_mb=Some(718
+[stderr] 2026-12-30T10:26:45.913300Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=300 split_calls=0 small_calls=150 busy_calls=150 groups_per_frame=0.00 sent_early
+[stderr] 2026-12-30T10:26:46.915322Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=0.879 flip_to_present_p95_ms=1.238 gate_held=151 gate_late=0 gate_overruns=10 reserve_ms=
+[stderr] 2026-12-30T10:26:46.915350Z  INFO larp_gpu::host: times between presents over 151 frames: shortest 33.0 ms, median 33.3, 95th percentile 33.5, 99th 34.1, longest 34.8; change from one to the next: median 0.0 ms,
+[stderr] 2026-12-30T10:26:46.915358Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 23% (37 of 37 readings usable, 4 us each, the longest 6 us); ticks without a sleep 0; frames
+[stderr] 2026-12-30T10:26:46.915372Z  INFO larp_gpu::host: 29.9 fps, 33.4 ms/frame (0.3 ms preparing: copies 0.0 ms 0.1 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 84 draws/frame; dropped per frame: 0 without a h
+[stderr] 2026-12-30T10:26:47.349191Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+END

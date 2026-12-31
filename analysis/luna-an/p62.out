@@ -1,0 +1,39 @@
+ERROR: The system cannot find the file specified.
+SUCCESS: The scheduled task "VodkaEnter6" has successfully been created.
+SUCCESS: The scheduled task "VodkaEnter6" has been terminated successfully.
+SUCCESS: Attempted to run the scheduled task "VodkaEnter6".
+--- enter6.out ---
+=== vodka processes ===
+  pid=35904 ws=1896505344B
+  total visible: 24
+=== game hwnd=25888596 area=1327104 via=sgaWindowClass cls='sgaWindowClass' title='Americas | VODKA 30 fps 33.4 ms/frame 3073 draws/frame' rect=(0,48)-(1536,912) ===
+log offset at start: 259174982
+baseline fg=25888596 match=True title='Americas | VODKA 30 fps 33.4 ms/frame 3071 draws/frame'
+  captured e6-base.png (862061 bytes)
+=== f10 fg-forced=True ===
+  fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.4 ms/frame 3070 draws/frame'
+  captured e6-f10.png (863952 bytes)
+=== enter fg-forced=True ===
+  fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.3 ms/frame 3074 draws/frame'
+  captured e6-enter.png (858070 bytes)
+=== click fg-forced=True ===
+  fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.3 ms/frame 3077 draws/frame'
+  captured e6-click.png (854577 bytes)
+=== enter2 fg-forced=True ===
+  fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.4 ms/frame 3071 draws/frame'
+  captured e6-enter2.png (854078 bytes)
+=== settling 60s ===
+final fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.3 ms/frame 3070 draws/frame'
+  captured e6-final.png (861330 bytes)
+log offset at end: 264854011 (delta 5679029)
+done
+
+--- task result ---
+Last Result:                          0
+--- captures ---
+-rwxrwxrwx 1 akclark akclark 862061 Dec 30 05:14 /mnt/c/Users/akclark/e6-base.png
+-rwxrwxrwx 1 akclark akclark 854577 Dec 30 05:14 /mnt/c/Users/akclark/e6-click.png
+-rwxrwxrwx 1 akclark akclark 858070 Dec 30 05:14 /mnt/c/Users/akclark/e6-enter.png
+-rwxrwxrwx 1 akclark akclark 854078 Dec 30 05:14 /mnt/c/Users/akclark/e6-enter2.png
+-rwxrwxrwx 1 akclark akclark 863952 Dec 30 05:14 /mnt/c/Users/akclark/e6-f10.png
+-rwxrwxrwx 1 akclark akclark 861330 Dec 30 05:15 /mnt/c/Users/akclark/e6-final.png

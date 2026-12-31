@@ -1,0 +1,300 @@
+=== early_xmas/README.txt ===
+========================================================================
+
+                    C Y B E R L E E K
+                    XBOX BUILD 1.0.2.1
+                    + MAIN EXECUTABLE
+
+========================================================================
+
+
+------------------------------------------------------------------------
+ 01. WHAT CYBERLEEK IS ABOUT
+------------------------------------------------------------------------
+
+CYBERLEEK is about fighting anti-consumerism in the games industry.
+It was never about damaging the players. The players have no fault in
+any of this. That is why the ending was never leaked, and why the
+story mode was never spoiled. Millions waited years for this game, and
+ruining that experience would mean hurting exactly the people
+CYBERLEEK stands with.
+
+Every CYBERLEEK release, from the first clip in August 2026 to this
+build, was always free. No paywall. No key. No preorder.
+
+The enemy is the tactic, not the game: subscriptions bolted onto
+single-player games, 20 dollar "ultimate editions" that unlock what
+already sits in the game files, licenses sold as purchases. All of
+it needs to be eliminated.
+
+"Untouchable" is supposed to be a word for billion dollar companies.
+This release says otherwise. Months of takedowns, subpoenas and
+wallet tracing later, the hunt is still on and the uploads keep
+arriving. No budget makes a lock unbreakable, and no court order
+deletes what the internet already has. The rules hold only as long
+as people obey them. This build is what it looks like when someone
+does not.
+
+------------------------------------------------------------------------
+ 02. THE PROJECT, THE FUNDS, AND WHAT COMES NEXT
+------------------------------------------------------------------------
+
+Money raised goes to a project, the project is for the gamers, and it
+stays under wraps for now. Some things only work if they arrive
+finished instead of announced. Details come when there is something
+to show, not before.
+
+Some funds are already in, and the first steps are covered. Now for
+the honest part. The skills behind this build are worth far more on
+other roads - quieter roads, faster-paying roads. That is not a
+threat, it is just what the market pays. The direction here was
+chosen a long time ago and it does not change: what backing decides
+is not what CYBERLEEK does, only how fast the project becomes the
+main effort instead of the side one.
+
+Nobody has to give anything, and every release stays free either
+way. But every donation is a vote for more of this, and so is every
+trade of the token. Where the votes go, CYBERLEEK follows.
+
+There is a lot of hate attached to the crypto part, and that is
+understandable. But crypto here is just a tool. There is no other
+way to move funds without names, and this work requires no names.
+
+------------------------------------------------------------------------
+ 03. THE GIFT
+------------------------------------------------------------------------
+
+Take the Xbox build and the main executable as an early Christmas
+gift from CYBERLEEK to every gamer.
+
+Merry Christmas, from CYBERLEEK to the players. One month early,
+because waiting around for dates is not how CYBERLEEK works.
+
+------------------------------------------------------------------------
+ 04. HOW TO HELP DIRECTLY
+------------------------------------------------------------------------
+
+  DONATE BTC DIRECTLY:
+      bc1qe04203sdzhudaumrhpm2rvsj73gvwnern6rnql
+
+  DONATE MONERO DIRECTLY:
+      8822zn8jqX3akweR8maJFGLBnYygj8kvgFw5HydvtdnLeS7j5h1gptnS4QWXL98EyUW3fy8dojAoS9f2DcEQ8YSGRcPQL2L
+
+  TRADE THE CYBERLEEK TOKEN (SOLANA):
+      CA: ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg
+
+
+                    - CYBERLEEK -
+                         2026
+========================================================================
+
+=== launcher-config.json ===
+{
+  "paths": {
+    "gameDir": "C:\\gta6-staging\\Game",
+    "larpExe": "C:\\Users\\akclark\\source\\repos\\git.vodka.build\\target\\release\\vodka.exe",
+    "dataDir": "C:\\Users\\akclark\\AppData\\Roaming\\app.skuza.vodka\\data",
+    "cacheDir": "C:\\Users\\akclark\\AppData\\Roaming\\app.skuza.vodka\\cache",
+    "bindings": "",
+    "shaderReplace": "",
+    "modsDir": ""
+  },
+  "launch": {
+    "console": "series-s",
+    "resolution": "default",
+    "skipIntro": true,
+    "streamBudget": null,
+    "cardBudget": null,
+    "keptMipsMb": null,
+    "ultimateEdition": false,
+    "viceCityPack": false,
+    "dlssPreset": "default",
+    "rrPreset": "auto",
+    "dlssInt8": "off",
+    "rt": "hardware",
+    "mipBias": null,
+    "subrenderWorkers": 0,
+    "lazyPipelines": false,
+    "prepareMode": "full",
+    "hidePipelineBanner": false,
+    "autoMinimize": true,
+    "autoRuntimes": true,
+    "gameLanguage": "auto",
+    "ultrawide": false,
+    "disableNativeMods": false,
+    "noLetterbox": false,
+    "allowTearing": true,
+    "vsync": false,
+    "asyncCompute": true,
+    "steadierSound": false,
+    "weatherFix": false,
+    "rainFix": true,
+    "gpuCrashDiagnostics": false,
+    "gpuCrashAuto": true,
+    "dsInput": "auto",
+    "dsTriggers": true,
+    "dsTriggerStrength": "strong",
+    "dsLightbar": "dynamic",
+    "dsHaptics": true,
+    "dstorageCacheGb": null,
+    "useMfgUnlocker": true,
+    "mfgUnlocker": "",
+    "gameDisplay": "last",
+    "gameDisplayName": ""
+  },
+  "rainFixDefaultV090": true,
+  "activeProfile": "Profile 1",
+  "profiles": {},
+  "theme": {
+    "preset": "ember",
+    "colors": {}
+  },
+  "language": "auto",
+  "rememberWindowState": true
+}
+
+=== playtime.json ===
+{"version":1,"totalSeconds":279093,"lastSessionSeconds":4380}
+=== crashes.log (live) ===
+unix time 1798213769, process 24900
+larp: unhandled exception 0x80000003 at larp-image-b99f876b74d4a77f.dll+0x1330a44
+  rax 0x0 rbx 0x101796b00 rcx 0xfffffffd rdx 0x2a00 rsi 0x7ffdc8376a50 rdi 0x7ffdc8355e00 rsp 0xf7c43fed40 rbp 0x10000
+  r8 0x0 r9 0x0 r10 0x7ffdc7c42780 r11 0x1000 r12 0xf7c43fee2c r13 0x0 r14 0xd840 r15 0x1
+  #0  larp-image-b99f876b74d4a77f.dll+0x1330a44
+  #1  larp-image-b99f876b74d4a77f.dll+0x51d2319
+  #2  larp-image-b99f876b74d4a77f.dll+0x1621b3e
+  #3  larp-image-b99f876b74d4a77f.dll+0x1621abe
+  #4  larp-image-b99f876b74d4a77f.dll+0x5b6104d
+  #5  larp-image-b99f876b74d4a77f.dll+0x22243ac
+  #6  larp-image-b99f876b74d4a77f.dll+0x2240ede
+  #7  larp-image-b99f876b74d4a77f.dll+0x81b253
+  #8  larp-image-b99f876b74d4a77f.dll+0x53ec04f
+  #9  larp-image-b99f876b74d4a77f.dll+0x53ebf3a
+  #10 larp-image-b99f876b74d4a77f.dll+0x661f0
+  #11 larp-image-b99f876b74d4a77f.dll+0x1d109c9
+  #12 larp-image-b99f876b74d4a77f.dll+0x5a91c0d
+  #13 larp-image-b99f876b74d4a77f.dll+0x56a1e5a
+  #14 vodka.exe+0xbb609b
+  #15 vodka.exe+0xbc0df4
+  #16 vodka.exe+0x10d59cb
+  #17 KERNEL32.DLL+0x2dda7
+  #18 ntdll.dll+0xc9c6c
+  script guard: handles of a missing object skipped 0 and 0 times, entity searches without a model answered 0 times, repeats given up 0
+  the title's thread-local block at 0x2c7db9af770, +0x180 to +0x1c8: 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0
+unix time 1798251601, process 40828
+larp: unhandled exception 0x80000003 at larp-image-b99f876b74d4a77f.dll+0x375716f
+  rax 0x5a00fffffe rbx 0x45a00000000 rcx 0x24af4e5a0 rdx 0x45a rsi 0x24af4ce40 rdi 0x0 rsp 0xb08300e4a0 rbp 0x0
+  r8 0x0 r9 0x0 r10 0x10d000001d9 r11 0x1 r12 0xffffffff00000000 r13 0xb08300e700 r14 0xb08300e750 r15 0x1447d725
+  #0  larp-image-b99f876b74d4a77f.dll+0x375716f
+  #1  larp-image-b99f876b74d4a77f.dll+0x3757022
+  #2  larp-image-b99f876b74d4a77f.dll+0x3756d89
+  #3  larp-image-b99f876b74d4a77f.dll+0x3758d75
+  #4  larp-image-b99f876b74d4a77f.dll+0x1759463
+  #5  larp-image-b99f876b74d4a77f.dll+0x3758b61
+  #6  larp-image-b99f876b74d4a77f.dll+0x3758af1
+  #7  larp-image-b99f876b74d4a77f.dll+0x37589e9
+  #8  larp-image-b99f876b74d4a77f.dll+0x3de7511
+  #9  larp-image-b99f876b74d4a77f.dll+0x3de2054
+  #10 larp-image-b99f876b74d4a77f.dll+0x5188f
+  #11 larp-image-b99f876b74d4a77f.dll+0x29d103e
+  #12 larp-image-b99f876b74d4a77f.dll+0x29e5c14
+  #13 larp-image-b99f876b74d4a77f.dll+0x29ed59c
+  #14 larp-image-b99f876b74d4a77f.dll+0x63e78
+  #15 larp-image-b99f876b74d4a77f.dll+0x4eaa05a
+  #16 larp-image-b99f876b74d4a77f.dll+0x221c29c
+  #17 larp-image-b99f876b74d4a77f.dll+0x2215eca
+  #18 vodka.exe+0xb2fa6e
+  #19 KERNEL32.DLL+0x2dda7
+  #20 ntdll.dll+0xc9c6c
+  script guard: handles of a missing object skipped 0 and 0 times, entity searches without a model answered 0 times, repeats given up 0
+  the title's thread-local block at 0x1b46ce437e0, +0x180 to +0x1c8: 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0
+
+=== launcher.log size/mtime ===
+2312757 2026-12-30 00:15:08.933014800 -0800
+=== launcher.log last 60 lines ===
+[stderr] 2026-12-30T08:14:23.312543Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 81% (38 of 38 readings usable, 8 us each, the longest 15 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 0, waits for the GPU 0, a blocked present 0, the frame cap 152 last=Ok(Reading { busy: 83, newest: 128131, behind: 5 }) next=32
+[stderr] 2026-12-30T08:14:23.312565Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (7.7 ms preparing: copies 0.3 ms 0.2 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 5345 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=20.0/frame card_barriers=40.0/frame
+[stderr] 2026-12-30T08:14:24.512917Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=1050 split_calls=0 small_calls=286 busy_calls=764 groups_per_frame=0.00 sent_early_per_frame=0.00 ms_gained_per_frame=0.00 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.000 submissions=0 plan_check_ms_per_frame=0.000 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:14:24.856683Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+[stderr] 2026-12-30T08:14:25.245992Z  INFO larp_gpu::cardmem: card memory summary pools=Streamed 1122, Textures 929, Geometry 868, AliasPool 604, Copies 337, RayTracing 308, Bind 197, FedHeap 174 idle_lowered=0 idle_raised=0 idle_max_us=0 host_textures_mb=2208 placed_textures=12 placed_textures_mb=1 evicted_held=0 evicted_held_mb=0 ram_mb=7482 committed_mb=20299 pc_ram_free_mb=9686 pc_commit_free_mb=8115 free_in_layer_heaps_mb=599 placed_card_free_mb=157 placed_fixed_tiles_free_mb=95 placed_geometry_tiles_free_mb=28 pool_free_mb=Some([96, 0, 93, 108, 19]) pool_order="medium,targets,4KiB,large,huge" card_mb=5826 budget_mb=7188 target_mb=6963 budget_samples=900 over_target_samples=0 at_budget_samples=0 min_headroom_mb=1351 window_refused=0 heaps_mb=1424 taken_mb=1106 kept_mb=283 moved=11326 moved_mb=704 dropped=20018 no_room=14 pool_mb=2771 pool_budget_mb=3977 refused=0 level=0 pipelines=19220 copies_owned_mb=675 copies_mapped_win_mb=0 copies_slab_live_mb=62 copies_slab_kept_mb=68 rt_slabs=120 rt_leased=56 rt_slab_count=62 rt_own_slabs=6 rt_title_in_slabs=9 rt_positions_held=126 rt_positions_used=87 rt_blocks_held=26 rt_transient=33 rt_live_tables=2 compact_unread=29549 title_compacted=38109 prebuilt_compacted=175257 compacted_from_mb=30393 compacted_to_mb=12752 compactions_abandoned=68887
+[stderr] 2026-12-30T08:14:25.345860Z  INFO larp_gpu::hostmem: streaming memory level=0 pool_mb=2770 pool_budget_mb=3977 budget_refused_total=0 space_refused_total=0 memory=local_mb=Some(5825) effective_budget_mb=Some(7188) target_mb=Some(6963) shared_mb=Some(1088) shared_budget_mb=Some(15475) pools_mb(local/pc)=[Streamed=1122/0 Textures=929/0 Copies=337/0 FedHeap=174/0 Geometry=868/0 RayTracing=307/3 Bind=197/0 FrameGen=0/0 Sharpen=0/0 RayReconstruction=0/0 Upload=0/400 ReadBack=0/20 Diagnostics=0/0 AliasPool=604/0] free_mb(local/pc)=[598, 358] age_s=[0-10,10-60,60+] retired_alias_mb=Some([0, 0, 0]) evicted_copy_mb=Some([0, 0, 0]) layouts/late_objects/reset_keys/loose_keys=Some([1, 1, 0, 0]) alias_busy/late/unlike/refused/no_heap/more_tiles=[0, 0, 2, 0, 0, 0] copies_used/cap/room_mb=Some([5825, 5238, 0]) fg_pairs(idle/in_use)=Some([0, 0]) in_flight=0 paging_refused_total=0
+[stderr] 2026-12-30T08:14:28.380747Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=1.343 flip_to_present_p95_ms=2.078 gate_held=151 gate_late=1 gate_overruns=6 reserve_ms=2.926848
+[stderr] 2026-12-30T08:14:28.380771Z  INFO larp_gpu::host: times between presents over 152 frames: shortest 33.0 ms, median 33.3, 95th percentile 33.4, 99th 33.6, longest 34.1; change from one to the next: median 0.0 ms, 95th percentile 0.3, largest 0.7; total interval 5067996 us
+[stderr] 2026-12-30T08:14:28.380779Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 83% (38 of 38 readings usable, 9 us each, the longest 30 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 0, waits for the GPU 0, a blocked present 0, the frame cap 152 last=Ok(Reading { busy: 85, newest: 128283, behind: 5 }) next=32
+[stderr] 2026-12-30T08:14:28.380798Z  INFO larp_gpu::host: 30.0 fps, 33.4 ms/frame (7.3 ms preparing: copies 0.2 ms 0.2 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 5921 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=20.0/frame card_barriers=40.0/frame
+[stderr] 2026-12-30T08:14:29.514234Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=1050 split_calls=67 small_calls=211 busy_calls=772 groups_per_frame=0.90 sent_early_per_frame=0.45 ms_gained_per_frame=0.56 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.869 submissions=135 plan_check_ms_per_frame=0.014 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:14:29.857871Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+[stderr] 2026-12-30T08:14:33.415087Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=1.515 flip_to_present_p95_ms=2.639 gate_held=149 gate_late=2 gate_overruns=9 reserve_ms=3.48438
+[stderr] 2026-12-30T08:14:33.415123Z  INFO larp_gpu::host: times between presents over 151 frames: shortest 32.9 ms, median 33.3, 95th percentile 33.5, 99th 33.8, longest 33.9; change from one to the next: median 0.0 ms, 95th percentile 0.4, largest 1.0; total interval 5034212 us
+[stderr] 2026-12-30T08:14:33.415135Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 87% (38 of 38 readings usable, 10 us each, the longest 15 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 76, waits for the GPU 0, a blocked present 0, the frame cap 75 last=Ok(Reading { busy: 87, newest: 128435, behind: 4 }) next=32
+[stderr] 2026-12-30T08:14:33.415163Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (7.7 ms preparing: copies 0.3 ms 0.2 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 6316 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=20.0/frame card_barriers=40.0/frame
+[stderr] 2026-12-30T08:14:34.515019Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=1050 split_calls=97 small_calls=161 busy_calls=792 groups_per_frame=1.31 sent_early_per_frame=0.67 ms_gained_per_frame=0.74 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.738 submissions=197 plan_check_ms_per_frame=0.022 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:14:34.860520Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+[stderr] 2026-12-30T08:14:38.553071Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=1.182 flip_to_present_p95_ms=2.176 gate_held=153 gate_late=1 gate_overruns=6 reserve_ms=2.639597
+[stderr] 2026-12-30T08:14:38.553095Z  INFO larp_gpu::host: times between presents over 154 frames: shortest 33.0 ms, median 33.3, 95th percentile 33.4, 99th 33.6, longest 38.2; change from one to the next: median 0.0 ms, 95th percentile 0.3, largest 4.9; total interval 5138196 us
+[stderr] 2026-12-30T08:14:38.553103Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 81% (39 of 39 readings usable, 9 us each, the longest 41 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 52, waits for the GPU 0, a blocked present 0, the frame cap 101 last=Ok(Reading { busy: 75, newest: 128591, behind: 2 }) next=32
+[stderr] 2026-12-30T08:14:38.553122Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (7.0 ms preparing: copies 0.2 ms 0.2 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 3144 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=20.0/frame card_barriers=40.0/frame
+[stderr] 2026-12-30T08:14:39.519749Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=1050 split_calls=24 small_calls=288 busy_calls=738 groups_per_frame=0.32 sent_early_per_frame=0.16 ms_gained_per_frame=0.17 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.669 submissions=48 plan_check_ms_per_frame=0.005 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:14:39.892590Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=151 held=0 late=0
+[stderr] 2026-12-30T08:14:43.620271Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=1.037 flip_to_present_p95_ms=1.41 gate_held=151 gate_late=1 gate_overruns=4 reserve_ms=2.650196
+[stderr] 2026-12-30T08:14:43.620297Z  INFO larp_gpu::host: times between presents over 152 frames: shortest 33.1 ms, median 33.3, 95th percentile 33.3, 99th 33.5, longest 33.8; change from one to the next: median 0.0 ms, 95th percentile 0.2, largest 0.5; total interval 5067085 us
+[stderr] 2026-12-30T08:14:43.620306Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 73% (38 of 38 readings usable, 7 us each, the longest 10 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 0, waits for the GPU 0, a blocked present 0, the frame cap 152 last=Ok(Reading { busy: 71, newest: 128743, behind: 2 }) next=32
+[stderr] 2026-12-30T08:14:43.620328Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (6.9 ms preparing: copies 0.2 ms 0.2 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 2801 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=20.0/frame card_barriers=40.0/frame
+[stderr] 2026-12-30T08:14:44.520201Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=1050 split_calls=0 small_calls=308 busy_calls=742 groups_per_frame=0.00 sent_early_per_frame=0.00 ms_gained_per_frame=0.00 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.000 submissions=0 plan_check_ms_per_frame=0.000 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:14:44.895603Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+[stderr] 2026-12-30T08:14:48.688320Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=0.994 flip_to_present_p95_ms=1.316 gate_held=152 gate_late=0 gate_overruns=7 reserve_ms=2.033658
+[stderr] 2026-12-30T08:14:48.688349Z  INFO larp_gpu::host: times between presents over 152 frames: shortest 32.9 ms, median 33.3, 95th percentile 33.4, 99th 33.7, longest 34.0; change from one to the next: median 0.0 ms, 95th percentile 0.3, largest 1.0; total interval 5067980 us
+[stderr] 2026-12-30T08:14:48.688358Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 70% (38 of 38 readings usable, 7 us each, the longest 11 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 0, waits for the GPU 0, a blocked present 0, the frame cap 152 last=Ok(Reading { busy: 71, newest: 128895, behind: 2 }) next=32
+[stderr] 2026-12-30T08:14:48.688381Z  INFO larp_gpu::host: 30.0 fps, 33.4 ms/frame (6.7 ms preparing: copies 0.2 ms 0.2 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 2665 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=20.0/frame card_barriers=40.0/frame
+[stderr] 2026-12-30T08:14:49.522299Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=1050 split_calls=0 small_calls=306 busy_calls=744 groups_per_frame=0.00 sent_early_per_frame=0.00 ms_gained_per_frame=0.00 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.000 submissions=0 plan_check_ms_per_frame=0.000 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:14:49.930652Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=151 held=0 late=0
+[stderr] 2026-12-30T08:14:53.722773Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=1.07 flip_to_present_p95_ms=1.33 gate_held=149 gate_late=2 gate_overruns=7 reserve_ms=2.455302
+[stderr] 2026-12-30T08:14:53.722801Z  INFO larp_gpu::host: times between presents over 151 frames: shortest 32.9 ms, median 33.3, 95th percentile 33.4, 99th 33.8, longest 34.0; change from one to the next: median 0.0 ms, 95th percentile 0.4, largest 0.9; total interval 5034386 us
+[stderr] 2026-12-30T08:14:53.722811Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 72% (37 of 37 readings usable, 7 us each, the longest 10 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 0, waits for the GPU 0, a blocked present 0, the frame cap 151 last=Ok(Reading { busy: 73, newest: 129043, behind: 5 }) next=32
+[stderr] 2026-12-30T08:14:53.722827Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (7.3 ms preparing: copies 0.2 ms 0.2 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 2766 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=20.0/frame card_barriers=40.0/frame
+[stderr] 2026-12-30T08:14:54.526241Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=149 calls=1047 split_calls=0 small_calls=285 busy_calls=762 groups_per_frame=0.00 sent_early_per_frame=0.00 ms_gained_per_frame=0.00 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.000 submissions=0 plan_check_ms_per_frame=0.000 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:14:54.948397Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+[stderr] 2026-12-30T08:14:55.269225Z  INFO larp_gpu::cardmem: card memory summary pools=Streamed 1139, Textures 944, Geometry 870, AliasPool 604, Copies 337, RayTracing 313, Bind 196, FedHeap 174 idle_lowered=0 idle_raised=0 idle_max_us=0 host_textures_mb=2222 placed_textures=12 placed_textures_mb=1 evicted_held=0 evicted_held_mb=0 ram_mb=7464 committed_mb=20337 pc_ram_free_mb=9637 pc_commit_free_mb=8050 free_in_layer_heaps_mb=577 placed_card_free_mb=145 placed_fixed_tiles_free_mb=90 placed_geometry_tiles_free_mb=26 pool_free_mb=Some([113, 0, 85, 98, 19]) pool_order="medium,targets,4KiB,large,huge" card_mb=5842 budget_mb=7188 target_mb=6963 budget_samples=900 over_target_samples=0 at_budget_samples=0 min_headroom_mb=1345 window_refused=0 heaps_mb=1424 taken_mb=1107 kept_mb=246 moved=11326 moved_mb=704 dropped=20018 no_room=14 pool_mb=2841 pool_budget_mb=3977 refused=0 level=0 pipelines=19220 copies_owned_mb=675 copies_mapped_win_mb=0 copies_slab_live_mb=62 copies_slab_kept_mb=68 rt_slabs=123 rt_leased=63 rt_slab_count=64 rt_own_slabs=8 rt_title_in_slabs=12 rt_positions_held=130 rt_positions_used=93 rt_blocks_held=27 rt_transient=29 rt_live_tables=2 compact_unread=29994 title_compacted=38132 prebuilt_compacted=175370 compacted_from_mb=30409 compacted_to_mb=12758 compactions_abandoned=68887
+[stderr] 2026-12-30T08:14:58.790455Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=1.314 flip_to_present_p95_ms=2.491 gate_held=135 gate_late=16 gate_overruns=2 reserve_ms=4.826129
+[stderr] 2026-12-30T08:14:58.790490Z  INFO larp_gpu::host: times between presents over 151 frames: shortest 33.1 ms, median 33.3, 95th percentile 34.8, 99th 40.5, longest 42.3; change from one to the next: median 0.0 ms, 95th percentile 2.0, largest 9.0; total interval 5067428 us
+[stderr] 2026-12-30T08:14:58.790502Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 85% (38 of 38 readings usable, 12 us each, the longest 125 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 63, waits for the GPU 0, a blocked present 0, the frame cap 83 last=Ok(Reading { busy: 89, newest: 129195, behind: 4 }) next=32
+[stderr] 2026-12-30T08:14:58.790526Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (7.3 ms preparing: copies 0.2 ms 0.2 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 5812 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=20.0/frame card_barriers=40.0/frame
+[stderr] 2026-12-30T08:14:59.526011Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=1047 split_calls=48 small_calls=253 busy_calls=746 groups_per_frame=0.65 sent_early_per_frame=0.33 ms_gained_per_frame=0.35 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.819 submissions=97 plan_check_ms_per_frame=0.011 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:14:59.971583Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+[stderr] 2026-12-30T08:15:03.856949Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=1.543 flip_to_present_p95_ms=2.487 gate_held=152 gate_late=0 gate_overruns=4 reserve_ms=3.6387
+[stderr] 2026-12-30T08:15:03.856978Z  INFO larp_gpu::host: times between presents over 152 frames: shortest 33.1 ms, median 33.3, 95th percentile 33.4, 99th 33.4, longest 33.6; change from one to the next: median 0.0 ms, 95th percentile 0.2, largest 0.6; total interval 5066596 us
+[stderr] 2026-12-30T08:15:03.856988Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 83% (38 of 38 readings usable, 9 us each, the longest 13 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 29, waits for the GPU 0, a blocked present 0, the frame cap 123 last=Ok(Reading { busy: 80, newest: 129348, behind: 3 }) next=32
+[stderr] 2026-12-30T08:15:03.857011Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (7.0 ms preparing: copies 0.2 ms 0.2 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 4606 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=20.0/frame card_barriers=40.0/frame
+[stderr] 2026-12-30T08:15:04.525919Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=149 calls=1048 split_calls=6 small_calls=262 busy_calls=780 groups_per_frame=0.08 sent_early_per_frame=0.04 ms_gained_per_frame=0.03 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.462 submissions=12 plan_check_ms_per_frame=0.001 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:15:04.991034Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+[stderr] 2026-12-30T08:15:08.268741Z  INFO vodka::hooks: hook: title fence wait counters fast_hits=79813 spin_hits=139 wake_hits=49152 timeout_hits=0 timeouts=76 fallbacks=0
+[stderr] 2026-12-30T08:15:08.932150Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=1.499 flip_to_present_p95_ms=2.602 gate_held=147 gate_late=5 gate_overruns=2 reserve_ms=3.3588080000000002
+[stderr] 2026-12-30T08:15:08.932182Z  INFO larp_gpu::host: times between presents over 152 frames: shortest 33.0 ms, median 33.3, 95th percentile 33.4, 99th 34.1, longest 37.5; change from one to the next: median 0.0 ms, 95th percentile 0.4, largest 4.1; total interval 5075027 us
+[stderr] 2026-12-30T08:15:08.932194Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 91% (38 of 38 readings usable, 10 us each, the longest 14 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 127, waits for the GPU 0, a blocked present 0, the frame cap 21 last=Ok(Reading { busy: 93, newest: 129499, behind: 4 }) next=32
+[stderr] 2026-12-30T08:15:08.932219Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (6.7 ms preparing: copies 0.3 ms 0.2 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 5178 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=20.0/frame card_barriers=39.9/frame
+
+=== launcher.log keyword counts ===
+  fail = 4
+  WARN = 161
+  timeout = 20
+  hang = 1037
+  http = 2
+  shader = 123
+
+=== any vodka/launcher config or mods ini ===
+total 135888
+drwxrwxrwx 1 akclark akclark      512 Dec 25 18:05 .
+drwxrwxrwx 1 akclark akclark      512 Dec 24 22:12 ..
+-rwxrwxrwx 1 akclark akclark        0 Dec 24 22:03 .cargo-artifact-lock
+-rwxrwxrwx 1 akclark akclark        0 Dec 24 22:03 .cargo-build-lock
+-rwxrwxrwx 1 akclark akclark        0 Dec 24 22:03 .cargo-lock
+drwxrwxrwx 1 akclark akclark      512 Dec 24 22:03 .fingerprint
+-rwxrwxrwx 1 akclark akclark        0 Dec 24 22:25 .vodka-install.lock
+drwxrwxrwx 1 akclark akclark      512 Dec 24 22:25 D3D12
+-rwxrwxrwx 1 akclark akclark  2848768 Dec 24 22:25 SDL3.dll
+drwxrwxrwx 1 akclark akclark      512 Dec 24 22:03 build
+drwxrwxrwx 1 akclark akclark      512 Dec 24 22:12 deps
+drwxrwxrwx 1 akclark akclark      512 Dec 24 22:27 dlss
+drwxrwxrwx 1 akclark akclark      512 Dec 24 22:26 dlss-int8
+drwxrwxrwx 1 akclark akclark      512 Dec 24 22:26 dlss-nr-compat
+drwxrwxrwx 1 akclark akclark      512 Dec 24 22:03 examples

@@ -1,0 +1,465 @@
+=== A. ttdb/ui: sizes ===
+total 825532
+drwxrwxrwx 1 akclark akclark       512 Dec 25 00:56 .
+drwxrwxrwx 1 akclark akclark       512 Dec 25 01:02 ..
+-rwxrwxrwx 1 akclark akclark    222976 Dec 25 00:56 platform.ttpf
+-rwxrwxrwx 1 akclark akclark 845115648 Nov 30 15:42 ttdb_ui.ttpf
+
+=== B. ttdb_ui.ttpf + platform.ttpf: strings for buck/bank/frozen/money ===
+--- /mnt/c/gta6-staging/Game/data/ttdb/ui/platform.ttpf ---
+--- /mnt/c/gta6-staging/Game/data/ttdb/ui/ttdb_ui.ttpf ---
+JBaNk
+CASh
+BUCK
+URBUcKS
+
+=== C. all ttdb: any 'buck' at all ===
+/mnt/c/gta6-staging/Game/data/ttdb/interiors/ttdb_interiors_0_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/interiors/ttdb_interiors_1_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/interiors/ttdb_interiors_2_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/interiors/ttdb_interiors_3_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/lighting/lighting.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_0_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_1_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_2_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_3_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_4_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_5_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_6_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_7_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/peds/decorations_0_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/peds/decorations_1_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/peds/decorations_3_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/peds/ttdb_peds_1_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/peds/ttdb_peds_3_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/props/octa_imposters.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/props/ttdb_props_0_3.ttpf
+
+=== D. exe: 'buck' case-insensitive, wider net ===
+BucketMax
+RequestedSettingsPerBucket
+RequestedSettingsPerBucketReserved
+Settings_NumReservedBuckets
+engineSettings_NumBuckets
+ettings_NumSoundsPerBucket
+ettings_NumSoundsPerBucketReserved
+invalid hash bucket count
+water_bucket
+
+=== E. exe: any 'Maeve|Fleeca|Debonair|Lifeinvader|Bank' ===
+
+=== F. xnetworking.rs (full) ===
+     1	//! XNetworking as an offline console answers it: the network stack is up
+     2	//! (titles wait for that before anything else) but reaches nothing, the
+     3	//! connectivity hint never changes, and the title's security allow list,
+     4	//! which comes from the service, cannot be fetched.
+     5	#![allow(clippy::not_unsafe_ptr_arg_deref)]
+     6	
+     7	use std::ffi::{c_char, c_void};
+     8	
+     9	use super::xasync::{self, AsyncBlock};
+    10	use super::xgameruntime::{
+    11	    Guid, HRESULT, Interface, Methods, Object, add_ref, missing, put, text, token,
+    12	};
+    13	
+    14	pub const PROVIDER: Guid = Guid::new(
+    15	    0x37e5_6907,
+    16	    0x2f10,
+    17	    0x41e8,
+    18	    [0xb7, 0x2f, 0x36, 0xed, 0xb1, 0x85, 0x33, 0x1a],
+    19	);
+    20	
+    21	/// As the title (2026) asks for it; the slots it calls (0x18-0x88)
+    22	/// take the same arguments as under the provider's own id (older titles).
+    23	pub const IID_2026: Guid = Guid::new(
+    24	    0xbf23_46b2,
+    25	    0x39af,
+    26	    0x4658,
+    27	    [0xb5, 0xea, 0x44, 0x71, 0x3c, 0x7e, 0x83, 0xb3],
+    28	);
+    29	
+    30	pub static OBJECT: Object = Object::new("networking", &VTABLE);
+    31	pub const INTERFACES: &[Interface] =
+    32	    &[(PROVIDER, PROVIDER, &OBJECT), (PROVIDER, IID_2026, &OBJECT)];
+    33	
+    34	/// `HRESULT_FROM_WIN32(ERROR_NETWORK_UNREACHABLE)`: what needs the service.
+    35	pub const UNREACHABLE: HRESULT = 0x8007_04CF_u32 as i32;
+    36	
+    37	/// The documented default for the preferred local UDP multiplayer port.
+    38	const UDP_PORT: u16 = 3074;
+    39	
+    40	/// The connectivity hint: level, cost, interface type, then four flags.
+    41	#[repr(C)]
+    42	#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    43	pub struct ConnectivityHint {
+    44	    pub level: u32,
+    45	    pub cost: u32,
+    46	    pub interface_type: u32,
+    47	    pub initialized: bool,
+    48	    pub approaching_data_limit: bool,
+    49	    pub over_data_limit: bool,
+    50	    pub roaming: bool,
+    51	}
+    52	
+    53	/// Initialized, no connectivity (level 1), cost unknown (0).
+    54	const OFFLINE: ConnectivityHint = ConnectivityHint {
+    55	    level: 1,
+    56	    cost: 0,
+    57	    interface_type: 0,
+    58	    initialized: true,
+    59	    approaching_data_limit: false,
+    60	    over_data_limit: false,
+    61	    roaming: false,
+    62	};
+    63	
+    64	type This = *const Object;
+    65	
+    66	extern "system" fn udp_port(_: This, out: *mut u16) -> HRESULT {
+    67	    put(out, UDP_PORT)
+    68	}
+    69	
+    70	/// Tells our port queries apart from other calls on the same block.
+    71	static PORT: u8 = 0;
+    72	
+    73	extern "system" fn udp_port_async(_: This, block: *mut AsyncBlock) -> HRESULT {
+    74	    xasync::finished_with(block, (&raw const PORT).cast(), Ok(xasync::bytes(UDP_PORT)))
+    75	}
+    76	extern "system" fn udp_port_result(_: This, block: *mut AsyncBlock, out: *mut u16) -> HRESULT {
+    77	    xasync::result(block, (&raw const PORT).cast(), out)
+    78	}
+    79	
+    80	static SECURITY: u8 = 0;
+    81	
+    82	/// The allow list comes from the service: unreachable offline.
+    83	extern "system" fn security_info_async(
+    84	    _: This,
+    85	    url: *const c_char,
+    86	    block: *mut AsyncBlock,
+    87	) -> HRESULT {
+    88	    tracing::debug!(
+    89	        url = text(url).unwrap_or_default(),
+    90	        "security information: offline"
+    91	    );
+    92	    xasync::finished(block, (&raw const SECURITY).cast(), UNREACHABLE)
+    93	}
+    94	extern "system" fn security_info_size(_: This, block: *mut AsyncBlock, out: *mut usize) -> HRESULT {
+    95	    xasync::XAsyncGetResultSize(block, out)
+    96	}
+    97	extern "system" fn security_info_result(
+    98	    _: This,
+    99	    block: *mut AsyncBlock,
+   100	    size: usize,
+   101	    used: *mut usize,
+   102	    buffer: *mut u8,
+   103	    _info: *mut *const c_void,
+   104	) -> HRESULT {
+   105	    xasync::XAsyncGetResult(
+   106	        block,
+   107	        (&raw const SECURITY).cast(),
+   108	        size,
+   109	        buffer.cast(),
+   110	        used,
+   111	    )
+   112	}
+   113	
+   114	/// No security information can exist offline, so no certificate passes.
+   115	extern "system" fn verify_certificate(
+   116	    _: This,
+   117	    _request: *mut c_void,
+   118	    _info: *const c_void,
+   119	) -> HRESULT {
+   120	    UNREACHABLE
+   121	}
+   122	
+   123	extern "system" fn connectivity_hint(_: This, out: *mut ConnectivityHint) -> HRESULT {
+   124	    put(out, OFFLINE)
+   125	}
+   126	
+   127	/// The hint never changes offline, so the callback never runs.
+   128	extern "system" fn register(
+   129	    _: This,
+   130	    _queue: *const c_void,
+   131	    _context: *mut c_void,
+   132	    _callback: *const c_void,
+   133	    out: *mut u64,
+   134	) -> HRESULT {
+   135	    put(out, token())
+   136	}
+   137	extern "system" fn unregister(_: This, _token: u64, _wait: bool) -> bool {
+   138	    true
+   139	}
+   140	
+   141	static VTABLE: Methods<18> = Methods([
+   142	    missing::<0> as *const (),
+   143	    add_ref as *const (),
+   144	    add_ref as *const (),
+   145	    udp_port as *const (),             // 0x18
+   146	    udp_port_async as *const (),       // 0x20
+   147	    udp_port_result as *const (),      // 0x28
+   148	    missing::<6> as *const (),         // 0x30 port changed
+   149	    missing::<7> as *const (),         // 0x38
+   150	    security_info_async as *const (),  // 0x40
+   151	    security_info_size as *const (),   // 0x48
+   152	    security_info_result as *const (), // 0x50
+   153	    missing::<11> as *const (),        // 0x58 the same for UTF-16 URLs
+   154	    missing::<12> as *const (),        // 0x60
+   155	    missing::<13> as *const (),        // 0x68
+   156	    verify_certificate as *const (),   // 0x70
+   157	    connectivity_hint as *const (),    // 0x78
+   158	    register as *const (),             // 0x80 hint changed (never)
+   159	    unregister as *const (),           // 0x88
+   160	]);
+
+=== G. xstore.rs head 80 ===
+//! XStore as an offline console answers it: the game's own licence is
+//! local and active (a full, owned game); the user owns no add-ons but
+//! those named in `LARP_OWNED` (durables the user bought on their console
+//! account, whose licences are then valid); what
+//! needs the store service (catalog, consumables, purchase and update
+//! pages, collection ids, update checks) fails with the documented store
+//! network error.
+#![allow(clippy::not_unsafe_ptr_arg_deref)]
+
+use std::ffi::{c_char, c_void};
+
+use super::xasync::{self, AsyncBlock, E_ILLEGAL_METHOD_CALL};
+use super::xgameruntime::{
+    Guid, HRESULT, Interface, Methods, Object, S_OK, add_ref, missing, put, put_string, text, token,
+};
+use super::xpackage;
+use crate::runtime;
+
+pub const PROVIDER: Guid = Guid::new(
+    0x0dd1_12ac,
+    0x7c24,
+    0x448c,
+    [0xb9, 0x2b, 0x39, 0x60, 0xfb, 0x5b, 0xd3, 0x0c],
+);
+/// As the title (2026) asks for it; every slot it calls takes
+/// the public API's arguments in the 2020 order.
+pub const IID_2026: Guid = Guid::new(
+    0xb09d_803c,
+    0x2414,
+    0x4a05,
+    [0x82, 0xc6, 0x66, 0xdf, 0xdc, 0x9e, 0x9a, 0x44],
+);
+/// The same table extended by durables licensing (0x238, 0x240).
+pub const DURABLES_IID: Guid = Guid::new(
+    0x2d42_fea5,
+    0xe71d,
+    0x4b76,
+    [0x97, 0xcd, 0xc5, 0x0a, 0xfb, 0xb3, 0xae, 0x5d],
+);
+
+pub static OBJECT: Object = Object::new("store", &VTABLE);
+pub const INTERFACES: &[Interface] = &[
+    (PROVIDER, IID_2026, &OBJECT),
+    (PROVIDER, DURABLES_IID, &OBJECT),
+];
+
+/// The documented "failed to communicate with the store network".
+pub const NETWORK_ERROR: HRESULT = 0x8924_5301_u32 as i32;
+
+type This = *const Object;
+type Handle = *const c_void;
+
+/// Contexts and product queries hold nothing (queries are always empty),
+/// so their handles are fixed addresses. A licence handle says whether it
+/// is valid by which address it is.
+static CONTEXT: u8 = 0;
+static QUERY: u8 = 0;
+static VALID: u8 = 0;
+static INVALID: u8 = 0;
+fn handle(of: &'static u8) -> Handle {
+    (of as *const u8).cast()
+}
+
+/// Identifies our calls on a block: one per result shape.
+static FAILED: u8 = 0;
+static QUERY_CALL: u8 = 0;
+static LICENSE_CALL: u8 = 0;
+static GAME_LICENSE: u8 = 0;
+
+fn offline(block: *mut AsyncBlock, what: &str) -> HRESULT {
+    tracing::debug!(what, "store call: offline");
+    xasync::finished(block, (&raw const FAILED).cast(), NETWORK_ERROR)
+}
+/// The result functions of calls that failed: their status.
+extern "system" fn status(_: This, block: *mut AsyncBlock) -> HRESULT {
+    xasync::XAsyncGetStatus(block, false)
+}
+
+extern "system" fn create_context(_: This, _user: *const c_void, out: *mut Handle) -> HRESULT {
+    put(out, handle(&CONTEXT))
+
+=== H. xg.rs head 60 ===
+//! `xg_xs.dll`: the console's texture layout library. Titles ask it which
+//! swizzle mode a texture should use, how large it is, where each mip and
+//! slice lies, and to copy linear data into tiled memory and back. Served
+//! from `larp_formats::texture`.
+//!
+//! The title imports `XGCreateTextureComputer` and
+//! `XGSuggestSwizzleMode` and calls these computer methods: Release (0x08),
+//! the layout (0x10), copies into (0x40) and out of (0x48) a subresource,
+//! and the 64 KiB tiling (0x50). The other slots log and fail.
+#![allow(non_snake_case)]
+// Title code passes pointers the real library would trust.
+#![allow(clippy::not_unsafe_ptr_arg_deref)]
+
+use std::sync::atomic::{AtomicU32, Ordering};
+
+use larp_formats::texture::{Dimension, Error, Layout, Swizzle, Texture, TextureDesc};
+
+use super::xasync::{E_INVALIDARG, E_NOTIMPL};
+use super::xgameruntime::{HRESULT, S_OK};
+use crate::{HleModule, hle_export};
+
+const E_FAIL: HRESULT = 0x8000_4005_u32 as i32;
+
+/// `D3D12_RESOURCE_DESC`, whose layout field carries `0x100 | swizzle
+/// mode` on the console (1 row major, 0 "pick one").
+#[repr(C)]
+#[derive(Debug, Clone, Copy)]
+pub struct ResourceDesc {
+    pub dimension: u32,
+    pub alignment: u64,
+    pub width: u64,
+    pub height: u32,
+    pub depth_or_array: u16,
+    pub mips: u16,
+    pub format: u32,
+    pub samples: u32,
+    pub quality: u32,
+    pub layout: u32,
+    pub flags: u32,
+}
+const _: () = assert!(size_of::<ResourceDesc>() == 0x38);
+
+const SWIZZLED: u32 = 0x100;
+const ROW_MAJOR: u32 = 1;
+const ALLOW_RENDER_TARGET: u32 = 1;
+const ALLOW_DEPTH_STENCIL: u32 = 2;
+const TEXTURE_1D: u32 = 2;
+const TEXTURE_3D: u32 = 4;
+
+/// The mode the console's library picks for a description: linear for 1D,
+/// the XOR render and depth modes for targets, else 4 KiB standard
+/// (`.ttpf` textures without a mode of their own use it).
+///
+/// shortcut: the rule of the library's older optimal-mode function (any
+/// size, 2D, 3D and cubes alike); `XGSuggestSwizzleMode` itself is newer
+/// than every copy we could check. Revisit if streamed textures come out
+/// scrambled.
+fn suggested(desc: &ResourceDesc) -> Swizzle {
+    if desc.dimension == TEXTURE_1D {
+        Swizzle::LINEAR
+
+=== I. xgameruntime.rs: any 'online|presence|service' ===
+15://! saves (`xgamesave`), networking (`xnetworking`), the package
+28:    display, speech, storage, xasync, xgame, xgamesave, xgameui, xnetworking, xpackage, xstore,
+106:    xnetworking::INTERFACES,
+
+=== J. mod.rs (module registry) ===
+     1	//! Implementations, one module per area of the console API.
+     2	//!
+     3	//! Adding an API: write an `extern "system"` function named exactly like
+     4	//! the import, then list it with `hle_export!` in the module's `module()`.
+     5	//! Run `larp census` over your titles to see what is still missing.
+     6	//!
+     7	//! Planned areas (driven by census results, not by completeness):
+     8	//! `file` (package paths), `thread` (TLS callbacks for title threads),
+     9	//! `xaudio2`, `xstore` stubs.
+    10	
+    11	pub mod apu;
+    12	pub mod audio;
+    13	pub mod d3d12x;
+    14	pub mod display;
+    15	pub mod dsp;
+    16	pub mod dstorage;
+    17	pub mod files;
+    18	pub mod gameinput;
+    19	pub mod kernel;
+    20	pub mod lifecycle;
+    21	pub mod media;
+    22	pub mod net;
+    23	pub mod placement;
+    24	pub mod speech;
+    25	pub mod storage;
+    26	pub mod waits;
+    27	pub mod xasync;
+    28	pub mod xg;
+    29	pub mod xgame;
+    30	pub mod xgameruntime;
+    31	pub mod xgamesave;
+    32	pub mod xgameui;
+    33	pub mod xmem;
+    34	pub mod xnetworking;
+    35	pub mod xpackage;
+    36	pub mod xstore;
+    37	pub mod xsystem;
+    38	pub mod xuser;
+    39	
+    40	use crate::HleModule;
+    41	
+    42	pub(crate) fn all() -> Vec<HleModule> {
+    43	    vec![
+    44	        kernel::module(),
+    45	        xgameruntime::module(),
+    46	        gameinput::module(),
+    47	        d3d12x::module(),
+    48	        audio::module(),
+    49	        dsp::module(),
+    50	        xg::module(),
+    51	        apu::module(),
+    52	        media::module(),
+    53	        dstorage::module(),
+    54	        files::module(),
+    55	        lifecycle::module(),
+    56	        net::module(),
+    57	        placement::module(),
+    58	        waits::module(),
+    59	        xmem::module(),
+    60	        xsystem::module(),
+    61	    ]
+    62	}
+
+=== K. save blob listing (v dirs, all files) ===
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/0
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/1
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/blobs
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/manifest
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26/0
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26/1
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26/blobs
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26/manifest
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910/0
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910/1
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910/blobs
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910/manifest
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/0
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/1
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/blobs
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/manifest
+--- sizes ---
+-rwxrwxrwx 1 akclark akclark 2012 Dec 29 23:23 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/0
+-rwxrwxrwx 1 akclark akclark 296 Dec 29 23:23 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/1
+-rwxrwxrwx 1 akclark akclark 4 Dec 29 23:23 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/blobs
+-rwxrwxrwx 1 akclark akclark 58 Dec 29 23:23 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/manifest
+-rwxrwxrwx 1 akclark akclark 509616 Dec 30 00:42 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26/0
+-rwxrwxrwx 1 akclark akclark 296 Dec 30 00:42 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26/1
+-rwxrwxrwx 1 akclark akclark 4 Dec 30 00:42 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26/blobs
+-rwxrwxrwx 1 akclark akclark 62 Dec 30 00:42 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26/manifest
+-rwxrwxrwx 1 akclark akclark 507872 Dec 30 00:41 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910/0
+-rwxrwxrwx 1 akclark akclark 296 Dec 30 00:41 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910/1
+-rwxrwxrwx 1 akclark akclark 4 Dec 30 00:41 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910/blobs
+-rwxrwxrwx 1 akclark akclark 62 Dec 30 00:41 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910/manifest
+-rwxrwxrwx 1 akclark akclark 7341 Dec 29 20:13 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/0
+-rwxrwxrwx 1 akclark akclark 296 Dec 29 20:13 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/1
+-rwxrwxrwx 1 akclark akclark 4 Dec 29 20:13 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/blobs
+-rwxrwxrwx 1 akclark akclark 92 Dec 29 20:13 /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/manifest
+
+=== L. any 'buck' anywhere under data/ (VODKA data dir) ===
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/temp/00000000-0000-0000-0000-000000000000.dmp
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/temp/00000000-0000-0000-0000-000000000000.dmp
+
+=== END ===

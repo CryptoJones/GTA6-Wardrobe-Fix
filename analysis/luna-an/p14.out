@@ -1,0 +1,90 @@
+save roots: ['/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001', '/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001']
+
+=== CONTAINERS ===
+  Player~333dc56ddffd8ea0 [(26, 2012), (31, 2012)]
+  SARC0000~f3a9b4e1a0576c96 [(24, 493952), (26, 509616)]
+  SARC0015~f3ad35e1a05a7da0 [(859, 499120), (910, 507872)]
+  SettingsProfileSettings~0b4e25fca06268d0 [(42, 7341), (42, 7341)]
+
+--- SettingsProfileSettings~0b4e25fca06268d0 v42 (7341 bytes) ---
+  +0x000 = 1447121729
+  +0x004 = 2
+  +0x008 = 2
+  +0x00C = 1
+  +0x010 = 0
+  +0x014 = 368
+  +0x018 = 0
+  +0x01C = 7341
+  +0x020 = 1798604011
+  +0x024 = 0
+  +0x028 = 7471184
+  +0x02C = 6684783
+  display(utf16@0x28) = 'Profile Settings'
+  internal(ascii@0x128) = 'SettingsProfileSettings'
+  +0x168 u32 = 7341  filesize=7341
+  stored(+0x18)=0 logical(+0x1C)=7341
+  payload entropy = 4.505 over 6973 bytes
+  zero-run fraction = 0.000
+  ascii strings (289):
+    SettingsProfileSettings
+    "$0x8c1c3948": {
+    "$0x1141d443": 6,
+    "$0x112b5803": 0,
+    "$0xb80c6ae8": {
+    "$v": 2.0,
+    "$0x1141d443": 6,
+    "$0x112b5803": 2,
+    "$0xc261c244": 10,
+    "$0xee190b4e": 10,
+    "$0x36f410b7": 10,
+    "$0xc63c7f4b": 10,
+    "$0x3300c23e": 10,
+    "$0xeb939e04": 10,
+    "$0x4d0a80ab": 10,
+    "$0x8372d0df": 0,
+    "$0xfd1f33fa": false,
+    "$0x4363a460": true,
+    "$0xb02a2016": false,
+    "$0x8342ef5b": 0,
+    "$0x112c08e2": 3,
+    "$0xa3c8e512": false,
+    "$0xd7019faa": {
+    "$0x1141d443": 6,
+    "$0x112b5803": 0
+    "$0x25584db6": {
+    "$0x1141d443": 6,
+    "$0x112b5803": 0,
+    "$0x8f12d59c": {
+    "$0x1141d443": 6,
+    "$0x112b5803": 0,
+    "$0xace30d6c": 1,
+    "$0x9c7b93d4": 1,
+    "$0xe2e6345e": true,
+    "$0xed198e18": 10,
+    "$0x1b2bda37": 10,
+    "$0xcaee6b0a": 2,
+    "$0x136de0ae": 2,
+    "$0x333bd514": 5,
+    "$0x204a3c24": 5,
+    "$0x81c34782": true,
+    "$0xc88b583c": 5,
+    "$0xcc88f951": 10,
+    "$0xf536180b": 10,
+    "$0xf201661a": 10,
+    "$0x6fe4acbb": 4,
+    "$0x3b763d08": 4,
+    "$0x4aec077e": 0,
+    "$0x615e837e": 10,
+    "$0x490691e6": 10
+    "$0xe76cda01": {
+    "$0x1141d443": 6,
+    "$0x112b5803": 0,
+    "$0x6a510681": 13,
+    "$0x9c7d4584": 10,
+    "$0x2202fbe1": true,
+    "$0xc44990e6": 10,
+    "$0x203e2854": true,
+    "$0x3a6064da": true,
+    "$0x3d5a6716": true,
+
+=== END ===

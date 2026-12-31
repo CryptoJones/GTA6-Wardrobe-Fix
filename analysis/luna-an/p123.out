@@ -1,0 +1,92 @@
+=== 1. log size / mtime ===
+-rwxrwxrwx 1 akclark akclark 99929553 Dec 30 08:04 /mnt/c/Users/akclark/p50-run.log
+=== 2. strip connectivity-hint noise, count what is left ===
+2612 /tmp/sig2.log
+=== 3. last 60 signal lines ===
+2026-12-30T16:04:02.122540Z  INFO larp_gpu::host: times between presents over 153 frames: shortest 32.9 ms, median 33.3, 95th percentile 33.5, 99th 33.7, longest 33.8; change from one to the next: median 0.0 ms, 95th per
+2026-12-30T16:04:02.122544Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 53% (39 of 39 readings usable, 4 us each, the longest 7 us); ticks without a sleep 0; frames that kep
+2026-12-30T16:04:02.122553Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (1.2 ms preparing: copies 0.1 ms 0.1 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 735 draws/frame; dropped per frame: 0 without a host pipe
+2026-12-30T16:04:05.125509Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=899 split_calls=0 small_calls=149 busy_calls=750 groups_per_frame=0.00 sent_early_per_fram
+2026-12-30T16:04:05.560204Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+2026-12-30T16:04:07.159137Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=0.926 flip_to_present_p95_ms=1.272 gate_held=150 gate_late=1 gate_overruns=19 reserve_ms=1.6672779
+2026-12-30T16:04:07.159151Z  INFO larp_gpu::host: times between presents over 151 frames: shortest 32.9 ms, median 33.3, 95th percentile 33.6, 99th 34.2, longest 34.2; change from one to the next: median 0.0 ms, 95th per
+2026-12-30T16:04:07.159156Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 53% (37 of 37 readings usable, 4 us each, the longest 6 us); ticks without a sleep 0; frames that kep
+2026-12-30T16:04:07.159164Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (1.1 ms preparing: copies 0.0 ms 0.1 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 731 draws/frame; dropped per frame: 0 without a host pipe
+2026-12-30T16:04:10.126090Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=900 split_calls=0 small_calls=150 busy_calls=750 groups_per_frame=0.00 sent_early_per_fram
+2026-12-30T16:04:10.562290Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+2026-12-30T16:04:12.163579Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=0.985 flip_to_present_p95_ms=1.292 gate_held=149 gate_late=1 gate_overruns=18 reserve_ms=1.7252770
+2026-12-30T16:04:12.163594Z  INFO larp_gpu::host: times between presents over 150 frames: shortest 32.9 ms, median 33.3, 95th percentile 33.6, 99th 34.4, longest 34.5; change from one to the next: median 0.0 ms, 95th per
+2026-12-30T16:04:12.163598Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 53% (38 of 38 readings usable, 4 us each, the longest 7 us); ticks without a sleep 0; frames that kep
+2026-12-30T16:04:12.163607Z  INFO larp_gpu::host: 29.9 fps, 33.4 ms/frame (1.2 ms preparing: copies 0.1 ms 0.1 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 730 draws/frame; dropped per frame: 0 without a host pipe
+2026-12-30T16:04:14.963651Z  INFO larp_gpu::cardmem: card memory summary pools=Streamed 940, Textures 882, Geometry 736, AliasPool 552, Copies 327, FedHeap 174, RayTracing 141, Bind 116 idle_lowered=0 idle_raised=0 idle_
+2026-12-30T16:04:15.130791Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=900 split_calls=0 small_calls=150 busy_calls=750 groups_per_frame=0.00 sent_early_per_fram
+2026-12-30T16:04:15.565624Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+2026-12-30T16:04:17.197494Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=0.985 flip_to_present_p95_ms=1.387 gate_held=151 gate_late=0 gate_overruns=7 reserve_ms=1.755008
+2026-12-30T16:04:17.197509Z  INFO larp_gpu::host: times between presents over 151 frames: shortest 33.0 ms, median 33.3, 95th percentile 33.4, 99th 33.6, longest 33.9; change from one to the next: median 0.0 ms, 95th per
+2026-12-30T16:04:17.197513Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 53% (38 of 38 readings usable, 5 us each, the longest 12 us); ticks without a sleep 0; frames that ke
+2026-12-30T16:04:17.197521Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (1.3 ms preparing: copies 0.1 ms 0.1 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 743 draws/frame; dropped per frame: 0 without a host pipe
+2026-12-30T16:04:20.132087Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=900 split_calls=0 small_calls=150 busy_calls=750 groups_per_frame=0.00 sent_early_per_fram
+2026-12-30T16:04:20.567050Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+2026-12-30T16:04:22.266676Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=0.881 flip_to_present_p95_ms=1.177 gate_held=151 gate_late=1 gate_overruns=10 reserve_ms=2.045985
+2026-12-30T16:04:22.266689Z  INFO larp_gpu::host: times between presents over 152 frames: shortest 33.0 ms, median 33.3, 95th percentile 33.4, 99th 33.9, longest 34.1; change from one to the next: median 0.0 ms, 95th per
+2026-12-30T16:04:22.266695Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 53% (38 of 38 readings usable, 4 us each, the longest 6 us); ticks without a sleep 0; frames that kep
+2026-12-30T16:04:22.266705Z  INFO larp_gpu::host: 30.0 fps, 33.4 ms/frame (3.6 ms preparing: copies 0.1 ms 0.1 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 731 draws/frame; dropped per frame: 0 without a host pipe
+2026-12-30T16:04:25.133354Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=900 split_calls=0 small_calls=258 busy_calls=642 groups_per_frame=0.00 sent_early_per_fram
+2026-12-30T16:04:25.568146Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+2026-12-30T16:04:27.301426Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=0.932 flip_to_present_p95_ms=1.25 gate_held=151 gate_late=0 gate_overruns=10 reserve_ms=1.861463
+2026-12-30T16:04:27.301438Z  INFO larp_gpu::host: times between presents over 151 frames: shortest 33.0 ms, median 33.3, 95th percentile 33.6, 99th 33.9, longest 34.2; change from one to the next: median 0.0 ms, 95th per
+2026-12-30T16:04:27.301442Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 53% (37 of 37 readings usable, 5 us each, the longest 7 us); ticks without a sleep 0; frames that kep
+2026-12-30T16:04:27.301453Z  INFO larp_gpu::host: 30.0 fps, 33.4 ms/frame (1.1 ms preparing: copies 0.0 ms 0.1 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 741 draws/frame; dropped per frame: 0 without a host pipe
+2026-12-30T16:04:30.136077Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=900 split_calls=0 small_calls=169 busy_calls=731 groups_per_frame=0.00 sent_early_per_fram
+2026-12-30T16:04:30.574970Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+2026-12-30T16:04:32.369905Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=0.931 flip_to_present_p95_ms=1.268 gate_held=152 gate_late=0 gate_overruns=13 reserve_ms=1.7399220
+2026-12-30T16:04:32.369919Z  INFO larp_gpu::host: times between presents over 152 frames: shortest 32.8 ms, median 33.3, 95th percentile 33.5, 99th 33.9, longest 34.0; change from one to the next: median 0.0 ms, 95th per
+2026-12-30T16:04:32.369923Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 53% (38 of 38 readings usable, 4 us each, the longest 8 us); ticks without a sleep 0; frames that kep
+2026-12-30T16:04:32.369931Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (1.7 ms preparing: copies 0.1 ms 0.1 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 728 draws/frame; dropped per frame: 0 without a host pipe
+2026-12-30T16:04:35.138609Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=900 split_calls=0 small_calls=188 busy_calls=712 groups_per_frame=0.00 sent_early_per_fram
+2026-12-30T16:04:35.578981Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+2026-12-30T16:04:37.439036Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=0.985 flip_to_present_p95_ms=1.3 gate_held=151 gate_late=1 gate_overruns=8 reserve_ms=1.961964
+2026-12-30T16:04:37.439061Z  INFO larp_gpu::host: times between presents over 152 frames: shortest 32.9 ms, median 33.3, 95th percentile 33.4, 99th 33.8, longest 34.5; change from one to the next: median 0.0 ms, 95th per
+2026-12-30T16:04:37.439068Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 54% (38 of 38 readings usable, 6 us each, the longest 21 us); ticks without a sleep 0; frames that ke
+2026-12-30T16:04:37.439080Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (5.2 ms preparing: copies 0.1 ms 0.1 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 748 draws/frame; dropped per frame: 0 without a host pipe
+2026-12-30T16:04:39.472742Z  INFO larp_gpu::hostmem: streaming memory level=0 pool_mb=2469 pool_budget_mb=3977 budget_refused_total=0 space_refused_total=0 memory=local_mb=Some(4490) effective_budget_mb=Some(7188) target
+2026-12-30T16:04:40.139574Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=900 split_calls=0 small_calls=297 busy_calls=603 groups_per_frame=0.00 sent_early_per_fram
+2026-12-30T16:04:40.580063Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+2026-12-30T16:04:42.506790Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=0.977 flip_to_present_p95_ms=1.322 gate_held=151 gate_late=1 gate_overruns=7 reserve_ms=1.875508
+2026-12-30T16:04:42.506805Z  INFO larp_gpu::host: times between presents over 152 frames: shortest 33.1 ms, median 33.3, 95th percentile 33.4, 99th 33.6, longest 34.0; change from one to the next: median 0.0 ms, 95th per
+2026-12-30T16:04:42.506811Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 54% (38 of 38 readings usable, 6 us each, the longest 13 us); ticks without a sleep 0; frames that ke
+2026-12-30T16:04:42.506819Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (5.2 ms preparing: copies 0.1 ms 0.1 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 739 draws/frame; dropped per frame: 0 without a host pipe
+2026-12-30T16:04:44.975133Z  INFO larp_gpu::cardmem: card memory summary pools=Streamed 940, Textures 882, Geometry 736, AliasPool 552, Copies 327, FedHeap 174, RayTracing 141, Bind 116 idle_lowered=0 idle_raised=0 idle_
+2026-12-30T16:04:45.141785Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=900 split_calls=0 small_calls=261 busy_calls=639 groups_per_frame=0.00 sent_early_per_fram
+2026-12-30T16:04:45.609926Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=151 held=0 late=0
+2026-12-30T16:04:47.542707Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=0.956 flip_to_present_p95_ms=1.254 gate_held=150 gate_late=1 gate_overruns=11 reserve_ms=1.799502
+2026-12-30T16:04:47.542723Z  INFO larp_gpu::host: times between presents over 151 frames: shortest 32.9 ms, median 33.3, 95th percentile 33.5, 99th 34.1, longest 34.3; change from one to the next: median 0.0 ms, 95th per
+2026-12-30T16:04:47.542728Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 53% (38 of 38 readings usable, 5 us each, the longest 14 us); ticks without a sleep 0; frames that ke
+2026-12-30T16:04:47.542738Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (1.5 ms preparing: copies 0.1 ms 0.1 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 735 draws/frame; dropped per frame: 0 without a host pipe
+=== 4. account / bank / store / buck / net words ===
+5:2026-12-30T15:34:22.587092Z  INFO vodka::run: reflections: restored finite Ultra GI ranges in the prepared image
+7:2026-12-30T15:34:25.005690Z  INFO larp_hle::modules::dstorage::store: dstorage store: read dir=C:\Users\akclark\AppData\Roaming\app.skuza.vodka\cache\dstorage entries=57453 mb=7947 bcpack_cap_gb=16 zlib_store="off" zli
+91:2026-12-30T15:34:33.614839Z  INFO larp_gpu::pipeline::make: host pipeline workers: in-world concurrency cap in_world_cap=3 logical=24
+103:2026-12-30T15:34:38.175310Z  INFO larp_gpu::pipeline::make: pipelines: those of the title's creations in earlier runs are queued listed=89092 drawn_only=false related_preloads=0 selected=89092 stored_shaders=19099 qu
+393:2026-12-30T15:36:23.311444Z  INFO larp_hle::modules::xstore: store: add-ons the user owns (LARP_OWNED) owned=[]
+394:2026-12-30T15:36:23.311452Z  INFO larp_hle::modules::xstore: store: durable licence asked store_id=9PN4LLBR8RCH owned=false
+395:2026-12-30T15:36:23.311465Z  INFO larp_hle::modules::xstore: store: durable licence asked store_id=9PLVSSH8849X owned=false
+405:2026-12-30T15:36:29.250630Z  INFO larp_gpu::pipeline::blobs: pipelines: startup cache reuse checkpoint="startup" shader_hits=9980 shader_misses=0 shader_store_failures=0 loaded_with_blob=19223 made_without=0 no_entry
+459:2026-12-30T15:37:07.210610Z  INFO larp_gpu::pipeline::blobs: pipelines: render phases cache reuse checkpoint="render phases" shader_hits=9980 shader_misses=0 shader_store_failures=0 loaded_with_blob=19223 made_withou
+=== 5. WARN / ERROR census in the live log ===
+11
+2026-12-30T15:34:32.999493Z  WARN larp_hle::modules::kernel: host DLL: outside the host policy, refused dll="rpcrt4.dll"
+2026-12-30T15:34:41.003960Z  WARN larp_gpu::descriptor::host: host view heap: title slots past 606782 read a null slot count=1245184 end=606782
+2026-12-30T15:35:31.031040Z  WARN larp_gpu::pipeline::host::builder: host root signature: retrying over-budget layout shaders=[vertex ffffb523f2622ade, pixel 2dc83683113c95b0] root_dwords=66 next=Pixel
+2026-12-30T15:37:16.656243Z  WARN larp_gpu::host: hitch: frame interval exceeded threshold dt_ms=66.3 present_ms=0.2 dlssfg_ms=0.0 prep_ms=65.3 pre_prep_ms=0.2 gpu_wait_ms=0.0 thin_wait_ms=0.0 reflex_ms=0.0 frame_wait_ms
+2026-12-30T15:37:18.937685Z  WARN larp_gpu::host: hitch: frame interval exceeded threshold dt_ms=79.7 present_ms=0.2 dlssfg_ms=0.0 prep_ms=50.5 pre_prep_ms=0.5 gpu_wait_ms=0.0 thin_wait_ms=0.0 reflex_ms=0.0 frame_wait_ms
+2026-12-30T15:37:22.626232Z  WARN larp_gpu::descriptor::host: unordered buffer view: the host would refuse it, left null format=39 first=10841664 count=0 stride=0 raw=true width=182452224
+2026-12-30T15:37:24.076821Z  WARN larp_gpu::host: hitch: frame interval exceeded threshold dt_ms=1533.0 present_ms=3.3 dlssfg_ms=0.0 prep_ms=602.2 pre_prep_ms=7.4 gpu_wait_ms=0.0 thin_wait_ms=641.4 reflex_ms=0.0 frame_wa
+2026-12-30T15:37:24.371778Z  WARN larp_gpu::host: hitch: frame interval exceeded threshold dt_ms=264.6 present_ms=0.3 dlssfg_ms=0.0 prep_ms=26.9 pre_prep_ms=1.0 gpu_wait_ms=0.0 thin_wait_ms=82.6 reflex_ms=0.0 frame_wait_
+2026-12-30T15:37:24.680086Z  WARN larp_gpu::heapfeed: the fed graphics heap: a submission waited for title threads still copying (said once; LARP_OPT_FEED_UNLOCKED=0 takes the bytes under the lock instead, with no wait) 
+2026-12-30T15:37:30.185878Z  WARN larp_gpu::host: hitch: frame interval exceeded threshold dt_ms=76.1 present_ms=0.3 dlssfg_ms=0.0 prep_ms=7.3 pre_prep_ms=0.5 gpu_wait_ms=0.0 thin_wait_ms=7.9 reflex_ms=0.0 frame_wait_ms=
+2026-12-30T15:41:01.640125Z  WARN larp_gpu::shadow: buffer objects and taken buffers: a submission waited for closes still copying their bytes (said once; LARP_UNLOCK_COPY_OFFLOCK=0 copies them under the uploads' lock in
+=== 6. xnetworking lines ===
+61:2026-12-30T15:34:32.995868Z  INFO larp_hle::modules::xnetworking: networking: the title may reach the host network net=true setting="unset"
+134:2026-12-30T15:34:42.355484Z  INFO larp_hle::modules::net: net: the title may reach the host network net=true setting="unset"
+P123 DONE

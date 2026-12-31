@@ -1,0 +1,431 @@
+log=/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log  (3075138 bytes)
+
+=== A. launcher.log: every 'network:' line ===
+(count: 0)
+
+=== B. launcher.log: xuser / profile / gamertag / xuid / sign / live / account ===
+73:[stderr] 2026-12-30T07:02:00.295279Z  INFO larp_gpu::nvprofile: NVIDIA driver profile: the shader heap setting is set setting=0x001abc0f value=0x40000000
+128:[stderr] 2026-12-30T07:02:06.305318Z  INFO larp_gpu::shader_cache: shader cache: translation identity profile=Some(0) signature=8892bdbfcb91ac6f0846f912fd2dc641 reason="verified table"
+
+=== C. launcher.log: winhttp / ws2_32 / dns / getaddrinfo / connect ===
+
+=== D. net.rs 715-760 (WinHttpConnect) ===
+ 715| }
+ 716| 
+ 717| // WinHTTP.
+ 718| 
+ 719| /// The one door to a server: requests, uploads and WebSockets all hang off
+ 720| /// the handle this returns.
+ 721| pub extern "system" fn WinHttpConnect(
+ 722|     session: Handle,
+ 723|     server: *const u16,
+ 724|     port: u16,
+ 725|     reserved: u32,
+ 726| ) -> Handle {
+ 727|     if let Some(name) = wide(server)
+ 728|         && !loopback_name(&name)
+ 729|     {
+ 730|         once("HTTP connection blocked", format!("{name}:{port}"));
+ 731|         // SAFETY: no pointers.
+ 732|         unsafe { SetLastError(ERROR_WINHTTP_CANNOT_CONNECT) };
+ 733|         return std::ptr::null_mut();
+ 734|     }
+ 735|     host!("winhttp.dll", "WinHttpConnect": extern "system" fn(Handle, *const u16, u16, u32) -> Handle)(
+ 736|         session, server, port, reserved,
+ 737|     )
+ 738| }
+ 739| 
+ 740| /// Sessions never use a proxy: only loopback is reachable, and a proxy
+ 741| /// (named, or found by auto-detection) would carry it off the machine.
+ 742| pub extern "system" fn WinHttpOpen(
+ 743|     agent: *const u16,
+ 744|     access: u32,
+ 745|     _proxy: *const u16,
+ 746|     _bypass: *const u16,
+ 747|     flags: u32,
+ 748| ) -> Handle {
+ 749|     if access != WINHTTP_ACCESS_TYPE_NO_PROXY {
+ 750|         once("HTTP proxy ignored", format!("access type {access}"));
+ 751|     }
+ 752|     host!("winhttp.dll", "WinHttpOpen": extern "system" fn(*const u16, u32, *const u16, *const u16, u32) -> Handle)(
+ 753|         agent,
+ 754|         WINHTTP_ACCESS_TYPE_NO_PROXY,
+ 755|         std::ptr::null(),
+ 756|         std::ptr::null(),
+ 757|         flags,
+ 758|     )
+ 759| }
+ 760| 
+
+=== E. net.rs 140-215 (connect / lookup policy) ===
+ 140| 
+ 141| fn shown(addr: Option<impl ToString>) -> String {
+ 142|     addr.map_or_else(|| "not an IP address".into(), |a| a.to_string())
+ 143| }
+ 144| 
+ 145| /// True for a loopback `sockaddr`; otherwise logs it and sets
+ 146| /// `WSAENETUNREACH`. Other address families count as off the machine.
+ 147| fn reachable(what: &'static str, addr: *const u8, len: i32) -> bool {
+ 148|     match socket_addr(addr, len) {
+ 149|         Some(a) if loopback(a.ip()) => true,
+ 150|         a => {
+ 151|             once(what, shown(a));
+ 152|             wsa_error(WSAENETUNREACH);
+ 153|             false
+ 154|         }
+ 155|     }
+ 156| }
+ 157| 
+ 158| /// Connecting by name: only to loopback. A name would need a lookup
+ 159| /// (`WSAHOST_NOT_FOUND`), an address a route (`WSAENETUNREACH`).
+ 160| fn reachable_name(name: Option<String>) -> bool {
+ 161|     match name {
+ 162|         Some(name) if !loopback_name(&name) => {
+ 163|             let literal = name.parse::<IpAddr>().is_ok();
+ 164|             once("connect blocked", name);
+ 165|             wsa_error(if literal {
+ 166|                 WSAENETUNREACH
+ 167|             } else {
+ 168|                 WSAHOST_NOT_FOUND
+ 169|             });
+ 170|             false
+ 171|         }
+ 172|         // No name: the host rejects the call itself.
+ 173|         _ => true,
+ 174|     }
+ 175| }
+ 176| 
+ 177| /// Names answered without asking the network: none, `localhost`, IP
+ 178| /// literals (connecting to one is vetted separately).
+ 179| fn resolvable(name: Option<String>) -> bool {
+ 180|     match name {
+ 181|         Some(name)
+ 182|             if !(name.is_empty()
+ 183|                 || name.eq_ignore_ascii_case("localhost")
+ 184|                 || name.parse::<IpAddr>().is_ok()) =>
+ 185|         {
+ 186|             once("name lookup blocked", name);
+ 187|             wsa_error(WSAHOST_NOT_FOUND);
+ 188|             false
+ 189|         }
+ 190|         _ => true,
+ 191|     }
+ 192| }
+ 193| 
+ 194| /// Reverse lookups ask DNS unless the address is loopback.
+ 195| fn reverse_resolvable(ip: Option<IpAddr>) -> bool {
+ 196|     match ip {
+ 197|         Some(ip) if loopback(ip) => true,
+ 198|         ip => {
+ 199|             once("reverse lookup blocked", shown(ip));
+ 200|             false
+ 201|         }
+ 202|     }
+ 203| }
+ 204| 
+ 205| /// `getnameinfo` flags that keep a host name lookup on the machine: the
+ 206| /// numeric form, as without a network, or `None` if a name is required.
+ 207| fn name_info_flags(sa: *const u8, len: i32, host_wanted: bool, flags: i32) -> Option<i32> {
+ 208|     if !host_wanted
+ 209|         || flags & NI_NUMERICHOST != 0
+ 210|         || reverse_resolvable(socket_addr(sa, len).map(|a| a.ip()))
+ 211|     {
+ 212|         Some(flags)
+ 213|     } else if flags & NI_NAMEREQD != 0 {
+ 214|         wsa_error(WSAHOST_NOT_FOUND);
+ 215|         None
+
+=== F. save tree: profile / xuid path segments ===
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v26
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v24
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v859
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42
+
+=== G. xuser module: what profile does the title get? ===
+total 1116
+drwxrwxrwx 1 akclark akclark    512 Dec 23 11:08 .
+drwxrwxrwx 1 akclark akclark    512 Dec 23 11:08 ..
+drwxrwxrwx 1 akclark akclark    512 Dec 23 11:08 apu
+-rwxrwxrwx 1 akclark akclark  26345 Dec 23 11:08 apu.rs
+-rwxrwxrwx 1 akclark akclark  74413 Dec 23 11:08 audio.rs
+-rwxrwxrwx 1 akclark akclark   4014 Dec 23 11:08 d3d12x.rs
+-rwxrwxrwx 1 akclark akclark  11467 Dec 23 11:08 display.rs
+-rwxrwxrwx 1 akclark akclark  44466 Dec 23 11:08 dsp.rs
+drwxrwxrwx 1 akclark akclark    512 Dec 23 11:08 dstorage
+-rwxrwxrwx 1 akclark akclark 192418 Dec 23 11:08 dstorage.rs
+-rwxrwxrwx 1 akclark akclark  32154 Dec 23 11:08 files.rs
+drwxrwxrwx 1 akclark akclark    512 Dec 23 11:08 gameinput
+-rwxrwxrwx 1 akclark akclark 165824 Dec 23 11:08 gameinput.rs
+-rwxrwxrwx 1 akclark akclark  28811 Dec 23 11:08 kernel.rs
+-rwxrwxrwx 1 akclark akclark  22682 Dec 23 11:08 lifecycle.rs
+-rwxrwxrwx 1 akclark akclark  14305 Dec 23 11:08 media.rs
+-rwxrwxrwx 1 akclark akclark   1440 Dec 23 11:08 mod.rs
+-rwxrwxrwx 1 akclark akclark  28220 Dec 23 11:08 net.rs
+-rwxrwxrwx 1 akclark akclark  68432 Dec 23 11:08 placement.rs
+-rwxrwxrwx 1 akclark akclark   4123 Dec 23 11:08 speech.rs
+-rwxrwxrwx 1 akclark akclark   5044 Dec 23 11:08 storage.rs
+-rwxrwxrwx 1 akclark akclark   6768 Dec 23 11:08 waits.rs
+drwxrwxrwx 1 akclark akclark    512 Dec 23 11:08 xasync
+-rwxrwxrwx 1 akclark akclark  81980 Dec 23 11:08 xasync.rs
+-rwxrwxrwx 1 akclark akclark  21240 Dec 23 11:08 xg.rs
+-rwxrwxrwx 1 akclark akclark   5954 Dec 23 11:08 xgame.rs
+-rwxrwxrwx 1 akclark akclark   9624 Dec 23 11:08 xgameruntime.rs
+drwxrwxrwx 1 akclark akclark    512 Dec 23 11:08 xgamesave
+-rwxrwxrwx 1 akclark akclark  65493 Dec 23 11:08 xgamesave.rs
+-rwxrwxrwx 1 akclark akclark   9473 Dec 23 11:08 xgameui.rs
+drwxrwxrwx 1 akclark akclark    512 Dec 23 11:08 xmem
+-rwxrwxrwx 1 akclark akclark 107588 Dec 23 11:08 xmem.rs
+-rwxrwxrwx 1 akclark akclark   4912 Dec 23 11:08 xnetworking.rs
+-rwxrwxrwx 1 akclark akclark  10233 Dec 23 11:08 xpackage.rs
+-rwxrwxrwx 1 akclark akclark  15361 Dec 23 11:08 xstore.rs
+-rwxrwxrwx 1 akclark akclark   8651 Dec 23 11:08 xsystem.rs
+-rwxrwxrwx 1 akclark akclark  10578 Dec 23 11:08 xuser.rs
+--- xuser.rs head ---
+   1| //! XUser: one offline local user, signed in, never a guest, with every
+   2| //! privilege. Served as the user provider's objects from `QueryApiImpl`;
+   3| //! adding a user completes through `xasync` like any other async call. No
+   4| //! input device is associated with the user (there are none, `gameinput`).
+   5| #![allow(clippy::not_unsafe_ptr_arg_deref)]
+   6| 
+   7| use std::ffi::{c_char, c_void};
+   8| 
+   9| use super::xasync::{self, AsyncBlock, ProviderData};
+  10| use super::xgameruntime::{
+  11|     Guid, HRESULT, Interface, Methods, Object, S_OK, add_ref, missing, put, put_string, text, token,
+  12| };
+  13| 
+  14| /// The user provider.
+  15| pub const PROVIDER: Guid = Guid {
+  16|     data1: 0x01ac_d177,
+  17|     data2: 0x91f9,
+  18|     data3: 0x4763,
+  19|     data4: [0xa3, 0x8e, 0xcc, 0xbb, 0x55, 0xce, 0x32, 0xe0],
+  20| };
+  21| 
+  22| /// Its main interface.
+  23| pub const IID: Guid = Guid {
+  24|     data1: 0xeb9b_f948,
+  25|     data2: 0x18dc,
+  26|     data3: 0x4d82,
+  27|     data4: [0xbb, 0xcc, 0x40, 0xe0, 0xa8, 0x09, 0xc4, 0xc0],
+  28| };
+  29| 
+  30| /// The interface titles ask for to read a gamertag.
+  31| pub const GAMERTAG_IID: Guid = Guid {
+  32|     data1: 0xcef4_fac0,
+  33|     data2: 0x7676,
+  34|     data3: 0x4a94,
+  35|     data4: [0xa1, 0x19, 0x4c, 0x43, 0xf9, 0xeb, 0x5b, 0x74],
+  36| };
+  37| 
+  38| /// The user's devices and audio endpoints.
+  39| pub const DEVICE_PROVIDER: Guid = Guid::new(
+  40|     0x7d82_4997,
+  41|     0x10dc,
+  42|     0x45ab,
+  43|     [0x86, 0xb7, 0x27, 0x37, 0x76, 0x7c, 0x0b, 0xf1],
+  44| );
+  45| 
+  46| /// The device interface as Minecraft (2022) asks for it.
+  47| pub const DEVICE_IID: Guid = Guid::new(
+  48|     0x0cc6_a956,
+  49|     0xe7e1,
+  50|     0x4fdf,
+  51|     [0x93, 0x41, 0x9d, 0x5d, 0xa6, 0x49, 0xeb, 0xc8],
+  52| );
+  53| 
+  54| /// The documented "no such user" error.
+  55| pub const USER_NOT_FOUND: HRESULT = 0x8924_5104_u32 as i32;
+  56| 
+  57| pub const XUID: u64 = 0x0009_0000_0000_0001;
+  58| pub const LOCAL_ID: u64 = 1;
+  59| const GAMERTAG: &str = "Player";
+  60| 
+  61| /// The only user; a handle is its address, duplicating and closing are free.
+  62| pub struct User;
+  63| static USER: User = User;
+  64| type Handle = *const User;
+  65| 
+  66| fn user() -> Handle {
+  67|     &USER
+  68| }
+  69| 
+  70| fn found(found: bool, out: *mut Handle) -> HRESULT {
+  71|     if found {
+  72|         put(out, user())
+  73|     } else {
+  74|         USER_NOT_FOUND
+  75|     }
+  76| }
+  77| 
+  78| pub static OBJECT: Object = Object::new("user", &VTABLE);
+  79| pub static GAMERTAG_OBJECT: Object = Object::new("user gamertag", &GAMERTAG_VTABLE);
+  80| pub static DEVICE_OBJECT: Object = Object::new("user devices", &DEVICE_VTABLE);
+  81| 
+  82| pub const INTERFACES: &[Interface] = &[
+  83|     (PROVIDER, IID, &OBJECT),
+  84|     // The title (2026) asks with the provider's id; its thunks call
+  85|     // the same slots with the same arguments (0x108/0x110 change events).
+  86|     (PROVIDER, PROVIDER, &OBJECT),
+  87|     (PROVIDER, GAMERTAG_IID, &GAMERTAG_OBJECT),
+  88|     (DEVICE_PROVIDER, DEVICE_IID, &DEVICE_OBJECT),
+  89| ];
+  90| 
+
+=== H. strings in game exe: buck / bank / frozen ===
+AMBIENCE_BANK_MAP_AUTOGENERATED
+AMBIENCE_BANK_MAP_AUTOGENERATED_%s
+FreezeFrame
+SPEECH_VOCALIZATIONS_BANK_BREATHING_%02d
+SPEECH_VOCALIZATIONS_BANK_GENERIC_%02d
+SPEECH_VOCALIZATIONS_BANK_SPECIFIC_%02d
+
+=== I. strings in script.rpf / common.rpf: buckme ===
+--- script.rpf ---
+--- common.rpf ---
+--- appdata0.rpf ---
+--- resources.pri ---
+--- Catalog000.bin ---
+
+=== J. data/ and pack/ tree (names only, depth 3) ===
+/mnt/c/gta6-staging/Game/data
+/mnt/c/gta6-staging/Game/data/ttdb
+/mnt/c/gta6-staging/Game/data/ttdb/graphics
+/mnt/c/gta6-staging/Game/data/ttdb/graphics/ttdb_graphics.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/interiors
+/mnt/c/gta6-staging/Game/data/ttdb/interiors/ttdb_interiors_0_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/interiors/ttdb_interiors_1_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/interiors/ttdb_interiors_2_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/interiors/ttdb_interiors_3_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/lighting
+/mnt/c/gta6-staging/Game/data/ttdb/lighting/lighting.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_0_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_1_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_2_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_3_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_4_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_5_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_6_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/maps/ttdb_maps_7_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/peds
+/mnt/c/gta6-staging/Game/data/ttdb/peds/decorations_0_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/peds/decorations_1_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/peds/decorations_2_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/peds/decorations_3_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/peds/peds_loose.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/peds/ttdb_peds_0_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/peds/ttdb_peds_1_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/peds/ttdb_peds_2_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/peds/ttdb_peds_3_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/props
+/mnt/c/gta6-staging/Game/data/ttdb/props/octa_imposters.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/props/ttdb_props_0_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/props/ttdb_props_1_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/props/ttdb_props_2_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/props/ttdb_props_3_3.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/terrain
+/mnt/c/gta6-staging/Game/data/ttdb/terrain/ttdb_terrain_0_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/terrain/ttdb_terrain_1_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/terrain/ttdb_terrain_2_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/terrain/ttdb_terrain_3_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/terrain/ttdb_terrain_4_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/terrain/ttdb_terrain_5_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/terrain/ttdb_terrain_6_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/terrain/ttdb_terrain_7_7.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/terrain/ttdb_terrain_image_based_0_1.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/terrain/ttdb_terrain_image_based_1_1.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/ui
+/mnt/c/gta6-staging/Game/data/ttdb/ui/platform.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/ui/ttdb_ui.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/vehicles
+/mnt/c/gta6-staging/Game/data/ttdb/vehicles/ttdb_vehicles.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/vehicles/ttdb_vehicles_loose_0_1.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/vehicles/ttdb_vehicles_loose_1_1.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/vfx
+/mnt/c/gta6-staging/Game/data/ttdb/vfx/ttdb_vfx.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/weapons
+/mnt/c/gta6-staging/Game/data/ttdb/weapons/ttdb_weapons.ttpf
+/mnt/c/gta6-staging/Game/data/ttdb/weapons/weapon_liveries.ttpf
+/mnt/c/gta6-staging/Game/pack
+/mnt/c/gta6-staging/Game/pack/core_bvh4
+/mnt/c/gta6-staging/Game/pack/core_bvh4/core_bvh4.rpf
+/mnt/c/gta6-staging/Game/pack/core_licenses
+/mnt/c/gta6-staging/Game/pack/core_licenses/core_licenses_data.rpf
+/mnt/c/gta6-staging/Game/pack/core_restofworld
+/mnt/c/gta6-staging/Game/pack/core_restofworld/core_restofworld.rpf
+/mnt/c/gta6-staging/Game/pack/core_restofworld/data
+/mnt/c/gta6-staging/Game/pack/core_restofworld/data/ttdb
+/mnt/c/gta6-staging/Game/pack/core_restofworld001
+/mnt/c/gta6-staging/Game/pack/core_restofworld001/core_restofworld001.rpf
+/mnt/c/gta6-staging/Game/pack/core_restofworld001/data
+/mnt/c/gta6-staging/Game/pack/core_restofworld001/data/ttdb
+/mnt/c/gta6-staging/Game/pack/shared_minigame000
+/mnt/c/gta6-staging/Game/pack/shared_minigame000/data
+/mnt/c/gta6-staging/Game/pack/shared_minigame000/data/ttdb
+/mnt/c/gta6-staging/Game/pack/shared_minigame000/shared_minigame000.rpf
+/mnt/c/gta6-staging/Game/pack/shared_minigame000_bvh4
+/mnt/c/gta6-staging/Game/pack/shared_minigame000_bvh4/shared_minigame000_bvh4.rpf
+/mnt/c/gta6-staging/Game/pack/story000
+/mnt/c/gta6-staging/Game/pack/story000/data
+
+=== K. launcher.log tail (last 40 lines) ===
+[stderr] 2026-12-30T08:42:05.748051Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=147 held=0 late=0
+[stderr] 2026-12-30T08:42:05.799145Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=147 calls=1026 split_calls=0 small_calls=627 busy_calls=399 groups_per_frame=0.00 sent_early_per_frame=0.00 ms_gained_per_frame=0.00 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.000 submissions=0 plan_check_ms_per_frame=0.000 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:42:09.029802Z  INFO larp_gpu::cardmem: card memory summary pools=Streamed 1081, Textures 927, Geometry 856, AliasPool 604, Copies 337, RayTracing 308, Bind 179, FedHeap 174 idle_lowered=0 idle_raised=0 idle_max_us=0 host_textures_mb=2206 placed_textures=12 placed_textures_mb=1 evicted_held=0 evicted_held_mb=0 ram_mb=6822 committed_mb=20288 pc_ram_free_mb=9780 pc_commit_free_mb=7916 free_in_layer_heaps_mb=606 placed_card_free_mb=158 placed_fixed_tiles_free_mb=97 placed_geometry_tiles_free_mb=40 pool_free_mb=Some([100, 0, 71, 91, 46]) pool_order="medium,targets,4KiB,large,huge" card_mb=5760 budget_mb=7188 target_mb=6963 budget_samples=900 over_target_samples=0 at_budget_samples=0 min_headroom_mb=1418 window_refused=0 heaps_mb=1376 taken_mb=1065 kept_mb=277 moved=11842 moved_mb=739 dropped=20750 no_room=14 pool_mb=2737 pool_budget_mb=3977 refused=0 level=0 pipelines=19220 copies_owned_mb=674 copies_mapped_win_mb=0 copies_slab_live_mb=61 copies_slab_kept_mb=68 rt_slabs=116 rt_leased=56 rt_slab_count=60 rt_own_slabs=7 rt_title_in_slabs=7 rt_positions_held=132 rt_positions_used=89 rt_blocks_held=25 rt_transient=32 rt_live_tables=2 compact_unread=58856 title_compacted=39694 prebuilt_compacted=180810 compacted_from_mb=31032 compacted_to_mb=13011 compactions_abandoned=68940
+[stderr] 2026-12-30T08:42:09.796417Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=1.349 flip_to_present_p95_ms=2.097 gate_held=146 gate_late=6 gate_overruns=3 reserve_ms=2.917082
+[stderr] 2026-12-30T08:42:09.796469Z  INFO larp_gpu::host: times between presents over 152 frames: shortest 33.1 ms, median 33.3, 95th percentile 33.4, 99th 36.7, longest 37.9; change from one to the next: median 0.0 ms, 95th percentile 0.4, largest 4.4; total interval 5083269 us
+[stderr] 2026-12-30T08:42:09.796481Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 81% (38 of 38 readings usable, 10 us each, the longest 15 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 0, waits for the GPU 0, a blocked present 0, the frame cap 145 last=Ok(Reading { busy: 83, newest: 176816, behind: 1 }) next=32
+[stderr] 2026-12-30T08:42:09.796507Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (7.0 ms preparing: copies 0.2 ms 0.2 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 5433 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=20.0/frame card_barriers=40.0/frame
+[stderr] 2026-12-30T08:42:10.775204Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=151 held=0 late=0
+[stderr] 2026-12-30T08:42:10.798837Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=1052 split_calls=1 small_calls=336 busy_calls=715 groups_per_frame=0.01 sent_early_per_frame=0.01 ms_gained_per_frame=0.01 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=1.639 submissions=2 plan_check_ms_per_frame=0.000 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:42:14.863099Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=1.144 flip_to_present_p95_ms=2.056 gate_held=151 gate_late=1 gate_overruns=5 reserve_ms=2.950781
+[stderr] 2026-12-30T08:42:14.863127Z  INFO larp_gpu::host: times between presents over 152 frames: shortest 33.1 ms, median 33.3, 95th percentile 33.4, 99th 33.6, longest 33.7; change from one to the next: median 0.0 ms, 95th percentile 0.2, largest 0.5; total interval 5066934 us
+[stderr] 2026-12-30T08:42:14.863135Z  INFO larp_gpu::reflex: Reflex since the last line: 152 sleeps before a game tick, 0.5 ms on average, the longest 15.8 ms; presents with a tick's frame number 152 and with one of their own 0; built frames the render thread did not begin 0 and posted ones the submit thread did not 0; calls refused 0; ticks without a sleep 0 limit_us=0
+[stderr] 2026-12-30T08:42:14.863139Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 50% (38 of 38 readings usable, 8 us each, the longest 27 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 0, waits for the GPU 3, a blocked present 0, the frame cap 149 last=Ok(Reading { busy: 79, newest: 176967, behind: 2 }) next=32
+[stderr] 2026-12-30T08:42:14.863156Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (6.3 ms preparing: copies 0.2 ms 0.2 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 5638 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=20.6/frame card_barriers=41.3/frame
+[stderr] 2026-12-30T08:42:15.798724Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=703 split_calls=0 small_calls=279 busy_calls=424 groups_per_frame=0.00 sent_early_per_frame=0.00 ms_gained_per_frame=0.00 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.000 submissions=0 plan_check_ms_per_frame=0.000 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:42:15.806982Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=151 held=0 late=0
+[stderr] 2026-12-30T08:42:19.930402Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=0.971 flip_to_present_p95_ms=1.237 gate_held=152 gate_late=0 gate_overruns=6 reserve_ms=2.2553780000000003
+[stderr] 2026-12-30T08:42:19.930435Z  INFO larp_gpu::host: times between presents over 152 frames: shortest 32.9 ms, median 33.3, 95th percentile 33.3, 99th 33.6, longest 33.9; change from one to the next: median 0.0 ms, 95th percentile 0.3, largest 0.8; total interval 5067204 us
+[stderr] 2026-12-30T08:42:19.930447Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 79% (38 of 38 readings usable, 7 us each, the longest 9 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 0, waits for the GPU 0, a blocked present 0, the frame cap 152 last=Ok(Reading { busy: 80, newest: 177119, behind: 2 }) next=32
+[stderr] 2026-12-30T08:42:19.930465Z  INFO larp_gpu::host: 30.0 fps, 33.4 ms/frame (6.9 ms preparing: copies 0.2 ms 0.2 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 5486 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=20.0/frame card_barriers=40.0/frame
+[stderr] 2026-12-30T08:42:20.798940Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=1052 split_calls=0 small_calls=363 busy_calls=689 groups_per_frame=0.00 sent_early_per_frame=0.00 ms_gained_per_frame=0.00 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.000 submissions=0 plan_check_ms_per_frame=0.000 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:42:20.836984Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=151 held=0 late=0
+[stderr] 2026-12-30T08:42:24.999767Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=1.0 flip_to_present_p95_ms=1.338 gate_held=152 gate_late=0 gate_overruns=10 reserve_ms=1.921048
+[stderr] 2026-12-30T08:42:24.999793Z  INFO larp_gpu::host: times between presents over 152 frames: shortest 33.0 ms, median 33.3, 95th percentile 33.4, 99th 33.9, longest 34.2; change from one to the next: median 0.0 ms, 95th percentile 0.5, largest 0.9; total interval 5069369 us
+[stderr] 2026-12-30T08:42:24.999800Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 59% (38 of 38 readings usable, 6 us each, the longest 8 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 0, waits for the GPU 0, a blocked present 0, the frame cap 152 last=Ok(Reading { busy: 12, newest: 177271, behind: 2 }) next=32
+[stderr] 2026-12-30T08:42:24.999811Z  INFO larp_gpu::host: 29.9 fps, 33.4 ms/frame (0.5 ms preparing: copies 0.0 ms 0.1 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 83 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=0.0/frame card_barriers=0.0/frame
+[stderr] 2026-12-30T08:42:25.800252Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=652 split_calls=0 small_calls=195 busy_calls=457 groups_per_frame=0.00 sent_early_per_frame=0.00 ms_gained_per_frame=0.00 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.000 submissions=0 plan_check_ms_per_frame=0.000 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:42:25.867374Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=151 held=0 late=0
+[stderr] 2026-12-30T08:42:28.373022Z  INFO larp_hle::native_actions: keyboard controls: active pad sources seat=None sprint_or_handbrake=6 jump=7 crouch_or_horn=10 reload=5
+[stderr] 2026-12-30T08:42:30.021447Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=1.045 flip_to_present_p95_ms=1.777 gate_held=143 gate_late=6 gate_overruns=4 reserve_ms=2.8123229999999997
+[stderr] 2026-12-30T08:42:30.021486Z  INFO larp_gpu::host: times between presents over 149 frames: shortest 33.0 ms, median 33.3, 95th percentile 33.5, 99th 52.9, longest 56.7; change from one to the next: median 0.0 ms, 95th percentile 0.7, largest 23.2; total interval 5021336 us
+[stderr] 2026-12-30T08:42:30.021498Z  INFO larp_gpu::reflex: Reflex since the last line: 149 sleeps before a game tick, 0.3 ms on average, the longest 16.4 ms; presents with a tick's frame number 149 and with one of their own 0; built frames the render thread did not begin 0 and posted ones the submit thread did not 0; calls refused 0; ticks without a sleep 0 limit_us=0
+[stderr] 2026-12-30T08:42:30.021506Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 36% (37 of 37 readings usable, 7 us each, the longest 12 us); ticks without a sleep 0; frames that kept the sleep: frame generation or a limit 0, no reading 0, a busy GPU 4, waits for the GPU 2, a blocked present 0, the frame cap 140 last=Ok(Reading { busy: 81, newest: 177419, behind: 3 }) next=32
+[stderr] 2026-12-30T08:42:30.021533Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (8.0 ms preparing: copies 0.2 ms 0.2 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 5432 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=20.0/frame card_barriers=39.9/frame
+[stderr] 2026-12-30T08:42:30.821159Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=149 calls=568 split_calls=0 small_calls=225 busy_calls=343 groups_per_frame=0.00 sent_early_per_frame=0.00 ms_gained_per_frame=0.00 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.000 submissions=0 plan_check_ms_per_frame=0.000 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+[stderr] 2026-12-30T08:42:30.888344Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=149 held=0 late=0
+[stderr] 2026-12-30T08:42:31.661067Z  INFO larp_hle::modules::lifecycle: title: suspending (window closed) routines=2
+[stderr] 2026-12-30T08:42:32.663789Z  INFO larp_hle::modules::lifecycle: title: ending (did not finish suspending in time)
+[stderr] 2026-12-30T08:42:32.664407Z  INFO larp_hle::modules::lifecycle: title: calling TerminateProcess wine=false streamline=false frame_generation=false switch=None
+[launcher] Play finished
+=== END ===

@@ -1,0 +1,50 @@
+=== A can vodka.exe be run directly? (--help, 20s cap) ===
+[2m2026-12-30T10:33:09.940698Z[0m [32m INFO[0m [2mvodka[0m[2m:[0m vodka build [3mversion[0m[2m=[0m"0.9.2" [3mbuild[0m[2m=[0m"VODKA-BUILD-ID:dev;"
+VODKA - Run an Xbox Series title natively on Windows
+
+Usage: vodka.exe <COMMAND>
+
+Commands:
+  inspect          Summarise one PE image: headers, sections, imports, TLS, build id
+  census           Aggregate the imports of every PE image under the given paths and show which ones our runtime covers. Defaults to the game directory (`LARP_GAME_DIR`)
+  lib-exports      List the `dll!export` pairs an import library describes
+  shader-info      Find shader containers in files or directories (also inside engine archives, if uncompressed) and report their layout
+  translate        Run every shader found (containers, SGD5 files) through the translator and report what it cannot handle yet
+  shader-manifest  Generate and check all release translation profiles in isolated workers
+  shader-key       Verify the embedded translation manifest and optionally compare a prior set
+  prepare-shaders  Pre-warm the gameplay disk shader cache (`LARP_CACHE_DIR/shaders`) using the exact same host device limits and cache key as `vodka run`
+  run              Prepare, map and bind a title executable; with --execute, run it
+  config           Show the paths the environment gives (`LARP_GAME_DIR`, `LARP_CACHE_DIR`, `LARP_DATA_DIR`) and check them
+  nvprofile        Configure the NVIDIA shader heap for VODKA. Returns 0 on success, 1 on failure, 2 if administrator rights are required, or 3 if no NVIDIA driver settings are available [alias: nv-profile]
+  help             Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+  (--help rc=0)
+
+=== B write the corrected bat ===
+@echo off
+schtasks /create /tn "VodkaGTA6" /tr "\"C:\Users\akclark\source\repos\git.vodka.build\target\release\vodka-launcher.exe\"" /sc ONCE /st 23:59 /f
+schtasks /run /tn "VodkaGTA6"
+
+=== C create + run ===
+SUCCESS: The scheduled task "VodkaGTA6" has successfully been created.
+SUCCESS: Attempted to run the scheduled task "VodkaGTA6".
+
+=== D wait 100s ===
+"vodka-launcher.exe","30312","Console","1","45,332 K"
+  log size = 5195082  (was 5195082)
+
+=== E patch lines ===
+  host-network : 0
+  hint         : 0
+
+=== F last 6 log lines ===
+[stderr] 2026-12-30T10:26:45.913300Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=300 split_calls=0 small_calls=150 busy_calls=150 groups_per_f
+[stderr] 2026-12-30T10:26:46.915322Z  INFO larp_gpu::frame::cadence: frame pacing: flip release to gate arrival flip_to_present_ms=0.879 flip_to_present_p95_ms=1.238 gate_held=151 gate_late=0 gate_ove
+[stderr] 2026-12-30T10:26:46.915350Z  INFO larp_gpu::host: times between presents over 151 frames: shortest 33.0 ms, median 33.3, 95th percentile 33.5, 99th 34.1, longest 34.8; change from one to the 
+[stderr] 2026-12-30T10:26:46.915358Z  INFO larp_gpu::reflex: Reflex auto since the last line: mean driver GPU active/frame time 23% (37 of 37 readings usable, 4 us each, the longest 6 us); ticks witho
+[stderr] 2026-12-30T10:26:46.915372Z  INFO larp_gpu::host: 29.9 fps, 33.4 ms/frame (0.3 ms preparing: copies 0.0 ms 0.1 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 84 draws/frame; dropped per 
+[stderr] 2026-12-30T10:26:47.349191Z  INFO larp_gpu::frame::framepace: frame pacer: blocking flips title_us=33333 interval_us=0 frames=150 held=0 late=0
+END

@@ -1,0 +1,188 @@
+=== files.rs / xasync.rs http lines ===
+688:/// See [`_open`]; used by libHttpClient.
+--- xasync ---
+877:// libHttpClient's AsyncLib, the provider (including XAsyncRun) gets a stable
+=== xgamesave.rs size/head ===
+1719 /mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xgamesave.rs
+//! XGameSave: the user's game saves, kept on the host under the title's
+//! data directory, next to persistent local storage (`runtime::Title::
+//! saves`), never in the cache. A provider is a folder per user and
+//! service configuration, a container a folder in it.
+//!
+//! An update is all or nothing, as documented: each one writes a complete
+//! new version of the container (`v<N>.new/`, unchanged blobs hard-linked
+//! from the previous version), flushed to disk, and one directory rename
+//! commits it (`v<N>`); the highest committed version is the container.
+//! A crash leaves the old version or the new one, never a mix; leftovers
+//! are removed on sight. Deleting a container renames it away first.
+//!
+//! Names are exact: a version's `manifest` holds the container's name, its
+//! display name and the blob names (blob `i` is the file `i`), so case,
+//! characters the host forbids, reserved device names and length never
+//! reach a file name. A container's folder is its name made safe (and
+//! shortened) plus a hash of the exact name, so names differing only in
+//! case get different folders. Offline there is no cloud copy, so nothing
+//! ever needs a sync.
+#![allow(clippy::not_unsafe_ptr_arg_deref)]
+
+use std::ffi::{CString, c_char, c_void};
+use std::io::Write as _;
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, LazyLock};
+
+use super::xasync::{self, AsyncBlock, E_INVALIDARG};
+use super::xgameruntime::{
+    Guid, HRESULT, Interface, Methods, Object, S_OK, add_ref, missing, put, text,
+};
+use super::{storage, xuser};
+use crate::runtime;
+
+mod layout;
+mod order;
+#[cfg(test)]
+mod async_tests;
+#[cfg(test)]
+mod read_tests;
+use layout::{BLOB_COUNT, MANIFEST, QUOTA, container_dir, file_name, legacy_name, linked, manifest, version_number};
+
+pub const PROVIDER: Guid = Guid::new(
+    0x704c_3f58,
+    0xe629,
+    0x4cc2,
+    [0xb1, 0x97, 0x30, 0x51, 0x1b, 0x99, 0x6f, 0xe2],
+);
+/// As the title (2026) asks for it; every slot it calls takes
+/// the public API's arguments in the same order as under the provider's
+/// own id (older titles).
+pub const IID_2026: Guid = Guid::new(
+    0x1bff_f3af,
+    0xf14a,
+    0x40a3,
+    [0x8e, 0x35, 0x9a, 0xda, 0x90, 0x65, 0x93, 0xf9],
+);
+
+pub static OBJECT: Object = Object::new("game save", &VTABLE);
+pub const INTERFACES: &[Interface] =
+    &[(PROVIDER, PROVIDER, &OBJECT), (PROVIDER, IID_2026, &OBJECT)];
+
+// The public API's error codes.
+pub const INVALID_CONTAINER_NAME: HRESULT = 0x8083_0001_u32 as i32;
+pub const NO_ACCESS: HRESULT = 0x8083_0002_u32 as i32;
+pub const OUT_OF_LOCAL_STORAGE: HRESULT = 0x8083_0003_u32 as i32;
+pub const UPDATE_TOO_BIG: HRESULT = 0x8083_0005_u32 as i32;
+pub const QUOTA_EXCEEDED: HRESULT = 0x8083_0006_u32 as i32;
+pub const BUFFER_TOO_SMALL: HRESULT = 0x8083_0007_u32 as i32;
+pub const BLOB_NOT_FOUND: HRESULT = 0x8083_0008_u32 as i32;
+
+/// What one update may write in all, as documented.
+const MAX_UPDATE: usize = 16 << 20;
+static SAVES: LazyLock<Arc<order::Order>> = LazyLock::new(Arc::default);
+
+fn saves_lock() -> order::Turn<'static> {
+    SAVES.enter()
+}
+
+pub(super) fn flush_on_console_event() {
+    if !SAVES.flush(std::time::Duration::from_secs(3)) {
+        tracing::warn!("game save: console close timed out waiting for pending updates");
+    }
+}
+
+/// Allow accepted commits a shared grace period across orderly exit paths.
+/// A stalled writer can leave a .new directory. The previous committed
+/// version stays readable until the atomic rename publishes its replacement.
+pub(crate) fn shutdown() {
+    const GRACE: std::time::Duration = std::time::Duration::from_secs(3);
+    if !SAVES.shutdown(GRACE) {
+=== compression deps in Cargo.toml ===
+/mnt/c/Users/akclark/source/repos/git.vodka.build/Cargo.toml:44:# SIMD-accelerated pure-Rust zlib/deflate (Zlib license, runtime AVX2/SSE4.2 dispatch).
+/mnt/c/Users/akclark/source/repos/git.vodka.build/Cargo.toml:45:zlib-rs = { version = "0.6.8", default-features = false, features = ["std"] }
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-deflate/Cargo.toml:3:description = "libdeflate (Eric Biggers, MIT), its whole-buffer zlib decompression, built from its source folder, for the storage emulation (LARP_INFLATE=libdeflate)."
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-game/Cargo.toml:15:zlib-rs.workspace = true
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/Cargo.toml:11:serde = { version = "1", features = ["derive"] }
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/Cargo.toml:12:serde_json = "1"
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/Cargo.toml:14:zlib-rs.workspace = true
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/Cargo.toml:22:zlib-rs.workspace = true
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-shader/Cargo.toml:12:zlib-rs.workspace = true
+=== save_import.rs ===
+1406 /mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/save_import.rs
+//! Import a whole save tree on the destination volume. Only the final two
+//! renames touch active saves. A failed second rename rolls the first one back.
+
+use std::{
+    collections::BTreeMap,
+    fs, io,
+    path::{Path, PathBuf},
+    time::SystemTime,
+};
+
+use anyhow::{Context, Result, bail, ensure};
+
+// Share the runtime's read-only layout parser. Discovery cannot prune saves.
+#[allow(dead_code)]
+#[path = "../../../crates/larp-hle/src/modules/xgamesave/layout.rs"]
+pub(crate) mod save_layout;
+
+pub(crate) const TITLE: &str = "7952987A";
+
+// The game shows only the saves of its own profile and configuration.
+const PROFILE: &str = "0009000000000001";
+const CONFIGURATION: &str = "00000000-0000-0000-0000-00007952987a";
+// It copies this one over at its start while its own configuration is empty.
+const OLD_CONFIGURATION: &str = "00000000-0000-0000-0000-000000000000";
+
+use save_layout::linked;
+use serde::{Deserialize, Serialize};
+
+mod backup;
+pub(crate) mod commands;
+pub(crate) use backup::before_update;
+
+const IMPORT_BUSY: &str = "Stop the current operation before importing saves.";
+const SAVE_BUSY: &str = "Stop the current operation before changing saves.";
+const NOT_EMPTY: &str = "The data folder in use already has saves. Nothing was imported.";
+
+enum Reason {
+    Manual,
+    Import(String),
+    Restore,
+    Update(String),
+}
+
+impl Reason {
+    fn description(&self) -> String {
+        match self {
+            Self::Manual => "Manual backup".into(),
+            Self::Import(source) => format!("Before import from {source}"),
+            Self::Restore => "Before restore".into(),
+            Self::Update(version) => format!("Before update to v{version}"),
+        }
+    }
+
+    fn collision(&self) -> &'static str {
+        match self {
+            Self::Import(_) => "Backup already exists. Please retry the import.",
+            _ => "Backup already exists. Please retry.",
+        }
+    }
+}
+
+pub(crate) fn plain_dir(path: &Path) -> bool {
+    fs::symlink_metadata(path).is_ok_and(|m| m.is_dir() && !linked(&m))
+}
+
+fn data_file(path: &Path) -> bool {
+    fs::symlink_metadata(path).is_ok_and(|m| m.is_file() && !linked(&m) && m.len() > 0)
+}
+
+// Discovery is best effort. Import separately requires every entry to copy.
+fn entries(dir: &Path) -> impl Iterator<Item = fs::DirEntry> {
+    fs::read_dir(dir).into_iter().flatten().flatten()
+}
+
+fn modified_seconds(path: &Path) -> Option<u64> {
+    fs::metadata(path)
+        .ok()?
+        .modified()
+        .ok()?
+        .duration_since(SystemTime::UNIX_EPOCH)

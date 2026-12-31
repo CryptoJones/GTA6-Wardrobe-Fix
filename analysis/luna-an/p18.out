@@ -1,0 +1,1010 @@
+=== A. does luna have outbound internet AT ALL? (the decisive question) ===
+--- from WSL ---
+23.43.220.160   rockstargames.com
+http_code=200 connect=0.091469s total=0.198251s
+http_code=403
+--- default route ---
+default via 172.28.48.1 dev eth0 proto kernel onlink 
+172.28.48.0/20 dev eth0 proto kernel scope link src 172.28.49.54 
+
+=== B. rust toolchain on the Windows box (can we rebuild vodka?) ===
+C:\Users\akclark\.cargo\bin\cargo.exe
+C:\Users\akclark\.cargo\bin\rustc.exe
+/mnt/c/Users/akclark/source/repos/git.vodka.build/target/release
+/mnt/c/Users/akclark/source/repos/git.vodka.build/target/release/vodka-launcher.exe
+/mnt/c/Users/akclark/source/repos/git.vodka.build/target/release/vodka.exe
+--- repo HEAD / dirty? ---
+fatal: not a git repository (or any parent up to mount point /mnt)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /mnt)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+--- Cargo.toml workspace members ---
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+# Internal crates
+larp-core = { path = "crates/larp-core" }
+larp-pe = { path = "crates/larp-pe" }
+larp-loader = { path = "crates/larp-loader" }
+larp-hle = { path = "crates/larp-hle" }
+larp-gpu = { path = "crates/larp-gpu" }
+larp-shader = { path = "crates/larp-shader" }
+larp-formats = { path = "crates/larp-formats" }
+larp-pipeline = { path = "crates/larp-pipeline" }
+larp-game = { path = "crates/larp-game" }
+larp-tracy = { path = "crates/larp-tracy" }
+larp-ultrawide = { path = "crates/larp-ultrawide" }
+larp-deflate = { path = "crates/larp-deflate" }
+larp-opus = { path = "crates/larp-opus" }
+
+# External crates
+# BCPack, AVX2 with scalar fallback (MIT OR Apache-2.0). Verify cache parity before updating.
+fast-bcpack = "=0.2.0"
+anyhow = "1.0.104"
+thiserror = "2.0.21"
+clap = { version = "4.6.9", features = ["derive"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+object = { version = "0.41.0", default-features = false, features = ["read_core", "pe", "coff", "archive", "std"] }
+windows-sys = "0.61.2"
+windows = "0.62.2"
+windows-core = "0.62.2"
+blake3 = "1.8.7"
+memchr = "2.8.3"
+# x86-64 instruction decoding, for the loader's search of title code (MIT).
+iced-x86 = { version = "1.22.0", default-features = false, features = ["std", "decoder", "instr_info"] }
+# SIMD-accelerated pure-Rust zlib/deflate (Zlib license, runtime AVX2/SSE4.2 dispatch).
+zlib-rs = { version = "0.6.8", default-features = false, features = ["std"] }
+walkdir = "2.5.1"
+# Opus decoding for the console's audio decoder (BSD-3-Clause, pure Rust).
+opus-pure = "0.2.4"
+# The `larp` binary's global allocator (MIT; Microsoft's mimalloc, built
+# from C++ source with the host compiler, no malloc override).
+mimalloc = { version = "0.1.52", default-features = false }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+type_complexity = "allow"
+needless_range_loop = "allow"
+
+=== C. every place net.rs / xnetworking.rs decide 'offline' (patch sites) ===
+8://!   `WSAENETUNREACH`.
+10://!   `WSAHOST_NOT_FOUND`; reverse lookups of other addresses come back
+13://!   `ERROR_WINHTTP_CANNOT_CONNECT`, so no request (or WebSocket) handle can
+35:const WSAENETUNREACH: i32 = 10051;
+37:const WSAHOST_NOT_FOUND: i32 = 11001;
+38:const ERROR_WINHTTP_CANNOT_CONNECT: u32 = 12029;
+136:fn loopback_name(name: &str) -> bool {
+146:/// `WSAENETUNREACH`. Other address families count as off the machine.
+152:            wsa_error(WSAENETUNREACH);
+159:/// (`WSAHOST_NOT_FOUND`), an address a route (`WSAENETUNREACH`).
+162:        Some(name) if !loopback_name(&name) => {
+166:                WSAENETUNREACH
+168:                WSAHOST_NOT_FOUND
+187:            wsa_error(WSAHOST_NOT_FOUND);
+214:        wsa_error(WSAHOST_NOT_FOUND);
+547:        return WSAHOST_NOT_FOUND;
+561:        return WSAHOST_NOT_FOUND;
+581:        return WSAHOST_NOT_FOUND;
+601:        return WSAHOST_NOT_FOUND;
+657:        wsa_error(WSAHOST_NOT_FOUND);
+675:        wsa_error(WSAHOST_NOT_FOUND);
+693:        return WSAHOST_NOT_FOUND;
+710:        return WSAHOST_NOT_FOUND;
+728:        && !loopback_name(&name)
+732:        unsafe { SetLastError(ERROR_WINHTTP_CANNOT_CONNECT) };
+--- xnetworking verify_certificate + security_info ---
+34:/// `HRESULT_FROM_WIN32(ERROR_NETWORK_UNREACHABLE)`: what needs the service.
+35:pub const UNREACHABLE: HRESULT = 0x8007_04CF_u32 as i32;
+54:const OFFLINE: ConnectivityHint = ConnectivityHint {
+83:extern "system" fn security_info_async(
+92:    xasync::finished(block, (&raw const SECURITY).cast(), UNREACHABLE)
+94:extern "system" fn security_info_size(_: This, block: *mut AsyncBlock, out: *mut usize) -> HRESULT {
+97:extern "system" fn security_info_result(
+115:extern "system" fn verify_certificate(
+120:    UNREACHABLE
+124:    put(out, OFFLINE)
+150:    security_info_async as *const (),  // 0x40
+151:    security_info_size as *const (),   // 0x48
+152:    security_info_result as *const (), // 0x50
+156:    verify_certificate as *const (),   // 0x70
+
+=== D. is there an env var that already lets the title out? ===
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs:3://! those named in `LARP_OWNED` (durables the user bought on their console
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs:147:/// (`LARP_OWNED`: ids separated by commas, as the store names them, such as
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs:154:        let ids: Vec<String> = std::env::var("LARP_OWNED")
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs:160:        tracing::info!(owned = ?ids, "store: add-ons the user owns (LARP_OWNED)");
+--- repo-wide LARP_ inventory (p12 section K, redone here) ---
+LARP_ABI_WIDE_LOADS
+LARP_ADAPTIVE_MIP_LIMITS
+LARP_ADA_FEEDBACK
+LARP_AFTERMATH
+LARP_AFTERMATH_PATH
+LARP_AIM_VIGNETTE
+LARP_ALIAS_DIRECT
+LARP_ALIAS_LET_GO
+LARP_ALIAS_OVERLAP_LIMIT
+LARP_ALIAS_OWN
+LARP_ALIAS_POOL_DUMP
+LARP_ALIAS_SHARE
+LARP_ALIAS_SHARE_MIN
+LARP_ALIAS_TILED
+LARP_ALIAS_WHOLE
+LARP_ALLOCATOR_RESETS
+LARP_ALLOW_TAA_OFF
+LARP_AMD_FAST_FP
+LARP_AMD_GLASS_PREPASS
+LARP_ANISO_16
+LARP_ARENA_KEEP
+LARP_ARRAY_VIEWS
+LARP_ASK_WHY
+LARP_ASYNC_CLOSE
+LARP_ASYNC_COMPUTE
+LARP_ASYNC_PRELUDE_SPLIT
+LARP_ASYNC_RESIDENT
+LARP_AUDIO_ASYNC
+LARP_AUDIO_BUFFER_MS
+LARP_AUDIO_CORES
+LARP_AUDIO_LOGICAL_CAP
+LARP_AUDIO_MMCSS
+LARP_AUDIO_PRIORITY
+LARP_AUDIO_TIMING
+LARP_AUDIT_DIR
+LARP_AUDIT_MAX_WAVE
+LARP_AUDIT_OUT
+LARP_BARRIER_MERGE
+LARP_BCPACK_OLD_BC7
+LARP_BG_ECORES
+LARP_BINDLESS_WIDE
+LARP_BIND_SPARE_TRIM
+LARP_BIND_UNIFIED
+LARP_BORDERLESS_COMPOSED
+LARP_BORDERLESS_EXACT
+LARP_BORDERLESS_STRETCH
+LARP_BOUNDED_ROOT_BYTES
+LARP_BUFFER_SEQ_ISOLATE
+LARP_BUNDLE_RECORD_CACHE
+LARP_BUNDLE_RUNS
+LARP_BUNDLE_SUBRANGES
+LARP_BUNDLE_TABLE_SRVS
+LARP_BURY_LAG
+LARP_BVH_FENCES
+LARP_CACHE_DIR
+LARP_CACHE_GC
+LARP_CACHE_GC_GRACE_DAYS
+LARP_CAPTURE
+LARP_CAPTUREX
+LARP_CAPTURE_FRAMES
+LARP_CAPTURE_FULLRES
+LARP_CAPTURE_SCENE
+LARP_CAPTURE_UNKNOWN
+LARP_CAPTURE_WORLD
+LARP_CAPTURE_WORLD_EVERY
+LARP_CAPTURE_WORLD_UNKNOWN
+LARP_CARD_CLOCK
+LARP_CARD_HEAP_MB
+LARP_CARD_PRELUDE
+LARP_CARD_TIMES
+LARP_CARD_WAIT
+LARP_CARD_WAIT_BOUND_S
+LARP_CARRIERS
+LARP_CARRIER_MAX_SEGMENTS
+LARP_CARRIER_MAX_WORDS
+LARP_CARRIER_RUN_WORDS
+LARP_CARRIER_SMALL_WORDS
+LARP_CARRY_STREAM_ISOLATE
+LARP_CBV_SCRATCH_REUSE
+LARP_CLAMP_HOIST
+LARP_CLASSIFIER_UINT
+LARP_CLEAN_EXIT
+LARP_CLEAN_EXIT_TIMEOUT_MS
+LARP_CLZERO_STATS
+LARP_COALESCE_LIST_BARRIERS
+LARP_COALESCE_MIXED_BARRIERS
+LARP_COALESCE_SENDS
+LARP_COHERENT_VIEWS
+LARP_COLD_SKIP
+LARP_COLOR_FILTER
+LARP_COMPACT_TEXTURES
+LARP_COMPACT_TIMING
+LARP_COMPACT_TRANSIENT_CACHE
+LARP_COMPILER_GUARD
+LARP_COMPUTE_RUN
+LARP_CONTROLS
+LARP_COPY_ADMIT_RESERVE_MB
+LARP_COPY_QUEUE_PARALLEL
+LARP_COPY_SIMPLE_FAST_WRITE
+LARP_COPY_SLAB
+LARP_COPY_SLAB_BINS
+LARP_COPY_SLAB_BUDGET
+LARP_COPY_SLAB_REUSE
+LARP_CORES
+LARP_CORPUS_DXBC_DIR
+LARP_CROWD_DENSITY
+LARP_CUBE_ARRAYS
+LARP_CULL_FIRST
+LARP_CUT_PSO_PRELOAD
+LARP_D3D12MA_INFO_CACHE
+LARP_D3D12MA_NARROW_SEARCH
+LARP_D3D12_BG_MODE
+LARP_D3D12_DEBUG
+LARP_D3D12_DRED
+LARP_D3D12_GBV
+LARP_DARK_EDGES
+LARP_DATA_DIR
+LARP_DEFER_CLOSE
+LARP_DEFER_LISTS
+LARP_DEFLATE_SRC
+LARP_DENORMALS
+LARP_DEPTH_OF_FIELD
+LARP_DEPTH_READ_STICKY
+LARP_DESCRIPTOR_COARSE_STRIPES
+LARP_DESCRIPTOR_SINGLE_PASS
+LARP_DESC_READ_YIELD
+LARP_DIRTY_4K
+LARP_DISABLE_ECOQOS
+LARP_DISPLAY
+LARP_DISPLAY_MODE
+LARP_DLSS_BIAS_MASK
+LARP_DLSS_INT8
+LARP_DLSS_INT8_DIR
+LARP_DLSS_INT8_FG
+LARP_DLSS_JITTER
+LARP_DLSS_KEEP_SR
+LARP_DLSS_LOG
+LARP_DLSS_MASK_COMBINE
+LARP_DLSS_PATH
+LARP_DLSS_PRESET
+LARP_DRAW_SCALE
+LARP_DRIVER_CACHE_TRIM
+LARP_DRIVER_CACHE_WARM
+LARP_DROP_UNBUILT_RT
+LARP_DSP_SIMD
+LARP_DSTORAGE_BARRIER_PRIO
+LARP_DSTORAGE_CACHE_CHECK
+LARP_DSTORAGE_CACHE_GB
+LARP_DSTORAGE_LAND_PROTECT
+LARP_DSTORAGE_PRIORITY
+LARP_DSTORAGE_SHIELD
+LARP_DSTORAGE_STARVATION_GUARD
+LARP_DSTORAGE_STORE_ZLIB
+LARP_DSTORAGE_TOPOLOGY_V2
+LARP_DSTORAGE_WORKERS
+LARP_DSTORAGE_ZLIB_CAP_MB
+LARP_DSTORAGE_ZLIB_RECLAIM
+LARP_DSTORAGE_ZLIB_ROTATE
+LARP_DS_BT_BUFFER
+LARP_DS_BT_HAPTICS
+LARP_DS_GAME_AUDIO
+LARP_DS_HAPTICS
+LARP_DS_LIGHTBAR
+LARP_DS_LINK
+LARP_DS_SDL
+LARP_DS_SPEAKER
+LARP_DS_SPEAKER_GAIN_DB
+LARP_DS_TOUCHPAD
+LARP_DS_TRIGGERS
+LARP_DS_TRIGGER_RUMBLE
+LARP_DS_TRIGGER_STRENGTH
+LARP_DS_UNKNOWN
+LARP_DUALSENSE
+LARP_DUALSENSE_UNKNOWN
+LARP_DUMP_DRAW_BYTES
+LARP_DUMP_TARGETS
+LARP_DXIL
+LARP_DXIL_VALIDATE_CACHE
+LARP_EARLY_DEPTH_RECOVER
+LARP_EMIT_DUMP
+LARP_ENTRY_BUSY_DIRECT
+LARP_ENV_KEYS
+LARP_EPOCH_SHIFT
+LARP_EVIDENCE_INVENTORY
+LARP_EVIDENCE_TELEMETRY
+LARP_EVIDENCE_TEST_SOURCE_FALLBACK
+LARP_EXACT_VIEW_ID
+LARP_EXEC_CLEANUP
+LARP_EXEC_EDGES
+LARP_F16_NATIVE
+LARP_FED_DIRECT
+LARP_FG_SPIN_US
+LARP_FG_SPIN_US_EXTRA
+LARP_FILLED_LEVELS
+LARP_FIRST_PERSON
+LARP_FLIP_REBASE
+LARP_FORWARD_RAW_LANES
+LARP_FRAME_BATCH_POOL
+LARP_FRAME_BATCH_RECOVERY
+LARP_FRAME_CATCH_UP
+LARP_FRAME_FLIP_CAP_ONLY
+LARP_FRAME_GENERATION
+LARP_FRAME_GENERATOR
+LARP_FRAME_PACING
+LARP_FRAME_PACING_UNKNOWN
+LARP_FRAME_RATE
+LARP_FRAME_RATE_UNKNOWN
+LARP_FRAME_WAITABLE_TIMER
+LARP_FRAME_WARP
+LARP_FRAME_WARP_
+LARP_FRAME_WARP_EDGE_PAD
+LARP_FRAME_WARP_FG_FIELD
+LARP_FRAME_WARP_INPUT_DELAY_MS
+LARP_FRAME_WARP_MAX_DEG
+LARP_FRAME_WARP_ORBIT
+LARP_FRAME_WARP_PITCH
+LARP_FRAME_WARP_TRACE
+LARP_FRAME_WARP_WITH_FG
+LARP_FSR_PATH
+LARP_FSR_PATH_EXTRA
+LARP_FULL_REFLECTIONS
+LARP_GAME_DIR
+LARP_GAME_EXE
+LARP_GAME_LANGUAGE
+LARP_GEOMETRY_CHUNK_MB
+LARP_GEOMETRY_FULLEST_FIRST
+LARP_GFX_REG_OPT
+LARP_GPU_DETILE
+LARP_GPU_TIMING
+LARP_GUARD_HOT
+LARP_GUARD_RT_DISPATCH
+LARP_HALF_INDEX
+LARP_HAPTICS_GAIN_DB
+LARP_HAPTICS_LOG
+LARP_HDR
+LARP_HDR_MAX_NITS
+LARP_HDR_PAPER_WHITE
+LARP_HDR_REFRESH
+LARP_HEAP_CHECK
+LARP_HEAP_COALESCE
+LARP_HEAP_DIRECT
+LARP_HEAP_DIRECT_SHARDED
+LARP_HEAP_DIRECT_SHARDED_EXTRA
+LARP_HEAP_FIRST_LANE
+LARP_HEAP_GAP
+LARP_HEAP_GROW_ONE
+LARP_HEAP_NONUNIFORM
+LARP_HEAP_PASS_DEFER_WAIT
+LARP_HEAP_SCATTER
+LARP_HEAT_HAZE
+LARP_HELPER_AT_ENTRY
+LARP_HIDE_PAD_CURSOR
+LARP_HIDE_PIPELINE_BANNER
+LARP_HITCH_MS
+LARP_HOST_FLOAT
+LARP_HOST_MAX_WAVE
+LARP_HOST_NVIDIA
+LARP_HOST_RAM_FLOOR_MB
+LARP_HOT_FLAGS_CACHE
+LARP_IDLE_INDIRECT_CAP_MB
+LARP_INDIRECT_ADAPTIVE_SPLIT
+LARP_INFLATE
+LARP_INFLATE_CACHE_MB
+LARP_INFLATE_STATS
+LARP_INLINE_COMPUTE_BIND
+LARP_INLINE_COMPUTE_V2
+LARP_INLINE_GRAPHICS_BIND
+LARP_INLINE_TEST_CONTAINERS
+LARP_INLINE_TEST_LIMIT
+LARP_INLINE_TEST_VERBOSE
+LARP_INLINE_TEST_WAVE64
+LARP_INPUT_CASTS
+LARP_INPUT_SCRIPT
+LARP_INPUT_SCRIPT_2
+LARP_INSTANCE_LIST_GUARD
+LARP_INTERP_HIGH_HALF
+LARP_IN_WORLD_PIPELINE_WORKERS
+LARP_JOINED_TABLES
+LARP_JOIN_EDGES
+LARP_KEEP_DRAWN_PIPELINES
+LARP_KEEP_GRAPHICS_PIPELINES
+LARP_KEEP_MIN_FREE_MB
+LARP_KEEP_WORLD_LOAD
+LARP_KEPT_CHECK
+LARP_KEPT_HOLES_CREDIT
+LARP_KEPT_MIPS_MB
+LARP_KILLS_GO_ON
+LARP_LATEWARP_PATH
+LARP_LAZY_DRAWN_REPLAY
+LARP_LAZY_PIPELINES
+LARP_LEAN_SHADERS
+LARP_LEAVE_OUT
+LARP_LIGHTING_3WAY_SYNC
+LARP_LIGHTING_A1_SYNC
+LARP_LIGHTING_BOOST
+LARP_LIGHTING_GATES
+LARP_LIGHTING_PROF
+LARP_LIGHTING_SPLIT
+LARP_LIGHTING_SPLIT_3WAY
+LARP_LIGHTING_SPLIT_4WAY
+LARP_LIGHT_REFRESH
+LARP_LINUX_CACHE
+LARP_LINUX_DATA
+LARP_LOADED_DETILE
+LARP_LOCAL_INPUTS
+LARP_LOCAL_LANE_READS
+LARP_LOCAL_WAVE_BODY
+LARP_LOG
+LARP_LOG_
+LARP_LOG_FENCE_WAITS
+LARP_LOG_FILE
+LARP_LOG_HITCH_DETAIL
+LARP_LOG_STREAM_PRESSURE
+LARP_LOG_TICKS
+LARP_LOOP_EXIT
+LARP_LOOP_LIGHTING_GATES
+LARP_LOOP_REPORT
+LARP_LOOP_SHAPE
+LARP_LOOP_SHAPE_DEMOTE
+LARP_LOOP_SHAPE_OFF
+LARP_LPT_DYNAMIC_POP
+LARP_LPT_HOIST_DEP
+LARP_MATERIAL_READS
+LARP_MEM_LOG
+LARP_MEM_LOG_UNKNOWN
+LARP_MENU_SCALE
+LARP_MESH_DRAIN
+LARP_MESH_EDGE_FLAGS
+LARP_MESH_EXACT
+LARP_MESH_THREAD_BOUNDS
+LARP_MFG_STREAMLINE_MOST
+LARP_MFG_UNLOCKER
+LARP_MIPS_READ_POOL
+LARP_MIP_BIAS
+LARP_MIXER_CADENCE
+LARP_MIXER_CADENCE_UNKNOWN
+LARP_MMCSS_RELAY
+LARP_MNK
+LARP_MNK_BINDINGS
+LARP_MODS_DIR
+LARP_MODS_DIR_ONLY
+LARP_MOUSE_RAW_BATCH
+LARP_MOUSE_RAW_THREAD
+LARP_NAME_OBJECTS
+LARP_NEW_SWITCH
+LARP_NEXTGEN_CODEGEN
+LARP_NOTE_BUFFERS
+LARP_NO_LETTERBOX
+LARP_NO_LIVE_QUADS
+LARP_NO_MODS
+LARP_NO_TEARING
+LARP_NR_DIRECT_LEGACY
+LARP_NV_COMPILER_PRIO
+LARP_OBJECT_DIRECT
+LARP_ONE_QUEUE
+LARP_OPT_FEED_UNLOCKED
+LARP_OPT_FENCE_WAIT
+LARP_OPT_RELEASE_HELD
+LARP_OPT_VIEW_MIRROR
+LARP_OPUS
+LARP_OPUS_AVX2_SILK
+LARP_OPUS_SRC
+LARP_OVERLAY_OPACITY
+LARP_OVERLAY_THEME
+LARP_OWNED
+LARP_P11_SPLIT
+LARP_PACKED_SHIFTS
+LARP_PAD_EFFECTS_LOG
+LARP_PAD_SECONDS
+LARP_PAIRED_SHADOWS
+LARP_PANEL_KEY
+LARP_PANEL_POSITION
+LARP_PANEL_SCALE
+LARP_PARACHUTE_GUARD
+LARP_PATCH_CLZERO
+LARP_PERF_OVERLAY
+LARP_PIECES_READ_IN_PLACE
+LARP_PINGPONG_EXCHANGE
+LARP_PIPELINE_BANNER
+LARP_PIPELINE_BLOBS
+LARP_PIPELINE_BLOBS_MEMORY_MB
+LARP_PIPELINE_HOLD_PRIORITY
+LARP_PIPELINE_RECOVERY
+LARP_PIPELINE_RECOVERY_UNKNOWN
+LARP_PIPELINE_WAIT_MS
+LARP_PIPELINE_WORKERS
+LARP_PIX
+LARP_PIXEL_WAVE_SKIP
+LARP_PLACED_DROP_EVICT
+LARP_PLACED_UNMAP_EVICT
+LARP_PLACE_MOVE
+LARP_PLACE_VALUES
+LARP_PLAIN_INTS
+LARP_PLANE_RANGES
+LARP_POOL_PACK
+LARP_PRELOAD
+LARP_PRELOADX
+LARP_PRELOAD_
+LARP_PRELOAD_CPU
+LARP_PRELOAD_FLUSH_S
+LARP_PRELOAD_NO_DEPTH
+LARP_PRELOAD_THREADS
+LARP_PRELUDE_UPLOADS
+LARP_PREPARE_FORCE_PIPELINES
+LARP_PRESENT_GATE
+LARP_PRESENT_GATE_UNKNOWN
+LARP_PRESENT_MAX_INFLIGHT
+LARP_PRIORITY_BOOST
+LARP_PROMOTED_CBV_SHIFT
+LARP_PROMOTED_CONTENT_REPLAY
+LARP_PROMOTED_STAGE_CACHE
+LARP_PROMOTE_BINDINGS
+LARP_PROMOTE_CBVS
+LARP_PROMOTE_SAMPLERS
+LARP_PROMOTE_SRVS
+LARP_PROMOTE_TABLE_SRVS
+LARP_PROMOTE_TABLE_UAVS
+LARP_PROMPTS
+LARP_PROMPTS_LIVE_SYMBOLS
+LARP_PSO_ACTIVITY
+LARP_PSO_BIND_TRACE_US
+LARP_PSO_FIRST_BIND_LOCK
+LARP_PSO_PREBIND
+LARP_QUAD_PREWARM
+LARP_QUAD_VARIANT_WAIT
+LARP_QUEUE_COALESCE
+LARP_RAIN_FIX
+LARP_RECORD
+LARP_RECORD_BACKLOG_MB
+LARP_RECORD_CHUNK_MB
+LARP_RECORD_CONSTANTS
+LARP_RECORD_COPIES
+LARP_RECORD_CROP
+LARP_RECORD_DEPTH
+LARP_RECORD_FIRST
+LARP_RECORD_FLASH
+LARP_RECORD_POOL
+LARP_RECORD_POOL_MB
+LARP_RECORD_PRIORITY
+LARP_RECORD_RING_MB
+LARP_RECORD_TOGGLE_GB
+LARP_REFLEX
+LARP_REFLEX_CPU_SLEEP
+LARP_REFLEX_WITH_XEFG
+LARP_RELAUNCHED_FROM
+LARP_REMATERIALIZE
+LARP_REPLAY_AFTER
+LARP_REPLAY_CAPTURE
+LARP_REPLAY_LIVE
+LARP_REPLAY_UNKNOWN
+LARP_REPLAY_UNPACED
+LARP_RESET_TARGET_VIEWS
+LARP_RESIDENCY_ALIAS_POOL
+LARP_RESIDENCY_IDLE_LOW
+LARP_RESOLUTION
+LARP_ROAD_CONTAINER
+LARP_ROOT_BUDGET_GUARD
+LARP_ROUNDED_POINT_SAMPLES
+LARP_RR
+LARP_RR_
+LARP_RR_CAMERA
+LARP_RR_CHECK
+LARP_RR_FRESH_FRAMES
+LARP_RR_GBUFFER
+LARP_RR_HIT
+LARP_RR_HOLD_FRAMES
+LARP_RR_IN_ORDER
+LARP_RR_MENU_PLAIN
+LARP_RR_PRESET
+LARP_RR_PREWARM_SR
+LARP_RR_PROBE
+LARP_RR_PROBE_DIR
+LARP_RR_RAW
+LARP_RR_RAW_ARM
+LARP_RR_RAW_BLOCKED
+LARP_RR_RAW_COMPUTE_FORM
+LARP_RR_RAW_DITHER
+LARP_RR_RAW_FAULT
+LARP_RR_RAW_HOST_PASS
+LARP_RR_RAW_INDIRECT
+LARP_RR_RAW_KEEP
+LARP_RR_RAW_KEEP_REFUSED
+LARP_RR_RAW_POOLED
+LARP_RR_RAW_REFUSED
+LARP_RR_RAW_REQUIRE
+LARP_RR_RAW_SIBLING
+LARP_RR_RAW_SPECMV
+LARP_RR_RAW_STAMP_VERDICT
+LARP_RR_RAW_SURFACE
+LARP_RR_RAW_SURFACES
+LARP_RR_RAW_SURFACE_DROPPED
+LARP_RR_RAW_TAINT
+LARP_RR_RAW_TRACE_OTHER_VIEW
+LARP_RR_RAW_UNEXPLAINED
+LARP_RR_RAW_WORDS
+LARP_RR_SPECULAR_MOTION
+LARP_RR_TRANSLATION
+LARP_RR_WATER
+LARP_RT
+LARP_RTAS_COPY_BARRIER
+LARP_RT_BUILD_LOG
+LARP_RT_COMPACT_MOST
+LARP_RT_COMPACT_PREBUILT
+LARP_RT_COMPACT_SEGREGATE
+LARP_RT_FAST_TRACE
+LARP_RT_FULL_TLAS
+LARP_RT_MAX_BATCH
+LARP_RT_ORDER_POSITION_COPIES
+LARP_RT_PHASE_BOOST
+LARP_RT_POSITIONS_MB
+LARP_RT_PREBUILD_MEMO
+LARP_RT_SCOPED_BARRIERS
+LARP_RT_SERIAL_BUILDS
+LARP_RT_SLAB_HEAPS
+LARP_RT_STAGE_POST_BUILD
+LARP_RT_TRANSIENT_POOL
+LARP_RT_WHOLE
+LARP_SAFECOPY_COMPACT
+LARP_SAFECOPY_SSE2_CUTOFF
+LARP_SCHED_LOADS
+LARP_SCRIPT_GUARD
+LARP_SDL
+LARP_SDL_PATH
+LARP_SECONDARY_MIP_BIAS
+LARP_SEND_AS_PREPARED
+LARP_SEND_AS_PREPARED_MAX_INFLIGHT
+LARP_SEND_AS_PREPARED_MIN_WEIGHT
+LARP_SEND_AS_PREPARED_PARTS
+LARP_SEND_AS_PREPARED_UNKNOWN
+LARP_SHADER_LOOP_LIMIT
+LARP_SHADER_NAMES
+LARP_SHADER_OPT
+LARP_SHADER_PROFILES
+LARP_SHADER_RELEASE
+LARP_SHADER_REPLACE
+LARP_SHADER_SAVE
+LARP_SHADER_SOURCES_DIGEST
+LARP_SHADOW_CS_RELIEF
+LARP_SHADOW_PAD_ELIDE
+LARP_SHADOW_SLABS
+LARP_SHAPE_POLICY
+LARP_SHARPENER
+LARP_SHARPENING
+LARP_SHARPEN_RCAS_TILE
+LARP_SHED_DXIL
+LARP_SKIP_PIPELINES
+LARP_SKIP_TITLE_CLWB
+LARP_SLFG_NO_CAMERA
+LARP_SL_BUFFERS
+LARP_SL_PRELOAD
+LARP_SL_REFLEX_LIMIT
+LARP_SL_REFLEX_MARKERS_OPT
+LARP_SL_REFLEX_SLEEP
+LARP_SNAPSHOT_SCATTER
+LARP_SNAPSHOT_WIPE
+LARP_STACKS
+LARP_STACKS_AT_KILL
+LARP_STAGED_MEMO
+LARP_STAGE_ISOLATED
+LARP_STAGE_QUICK_META
+LARP_STAGE_WEIGHTS
+LARP_STALL_S
+LARP_STAND_PREFETCH
+LARP_STREAMED_FINAL_CHECK
+LARP_STREAMLINE_DIR
+LARP_STREAMLINE_DIR_EXTRA
+LARP_STREAM_KEEP_COMMIT
+LARP_STREAM_SCORE
+LARP_STREAM_SPEED_RULE
+LARP_STRIPED_SWEEP
+LARP_SUBMERGED_VOLUME_COLUMNS
+LARP_SUBMIT_AHEAD
+LARP_SUBMIT_AHEAD_TRANSLATE
+LARP_SUBRENDER_A2_FIRST
+LARP_SUBRENDER_BOOST_PRIORITY
+LARP_SUBRENDER_DEFER_WAKE
+LARP_SUBRENDER_FAST_POP
+LARP_SUBRENDER_LATE_PRODUCER
+LARP_SUBRENDER_LPT
+LARP_SUBRENDER_SKIP_YIELD
+LARP_SUBRENDER_TARGETED_WAKE
+LARP_SUBRENDER_WAVE_BOOST
+LARP_SUBRENDER_WORKERS
+LARP_SUN_TILE_PACK
+LARP_SWAPCHAIN_BUFFERS
+LARP_SWAP_BUFFERS
+LARP_SWEEP
+LARP_SYNC_LOG
+LARP_TABLE_REPLAY_AFTER
+LARP_TABLE_REPLAY_CAPTURE
+LARP_TABLE_REPLAY_UNKNOWN
+LARP_TEST
+LARP_TEST_BINDING_HOTKEYS
+LARP_TEST_BLUETOOTH_LOOP
+LARP_TEST_COMPUTE_CONTAINER
+LARP_TEST_CONTROLLER_FEEDBACK
+LARP_TEST_DIRECTSLAB_CHILD
+LARP_TEST_DSTORAGE_COLD_BCPACK
+LARP_TEST_DSTORAGE_PRESSURE
+LARP_TEST_FED_PRELUDE
+LARP_TEST_HEAP_CORRUPTION_LOG
+LARP_TEST_HEAP_CORRUPTION_THEN_FAULT_LOG
+LARP_TEST_HEATHAZE_DIR
+LARP_TEST_HOTKEYS
+LARP_TEST_INFLATE_PARKED
+LARP_TEST_INFLATE_SHARED
+LARP_TEST_INFLATE_SPARES
+LARP_TEST_LOG_FLUSH
+LARP_TEST_LOW4G
+LARP_TEST_MENU_CHILD
+LARP_TEST_MENU_CONTROLS
+LARP_TEST_PACKAGED_ROAD
+LARP_TEST_PANEL_SCALE
+LARP_TEST_PERF_ALERTS
+LARP_TEST_PERF_SET_SIZE
+LARP_TEST_PREPARED_ANISO16
+LARP_TEST_PREPARED_RAW
+LARP_TEST_PREP_INTERRUPTED
+LARP_TEST_PROMPTS_CHILD
+LARP_TEST_RAW_HOLDS
+LARP_TEST_RAW_MATERIAL
+LARP_TEST_REBIND_ESCAPE
+LARP_TEST_REMAP
+LARP_TEST_REPLACEMENT_LOOKUP
+LARP_TEST_ROAD_CACHE
+LARP_TEST_ROAD_SWITCH
+LARP_TEST_RR_RAW_BOOT_WORDS
+LARP_TEST_RR_RAW_DEFERRED
+LARP_TEST_RR_RAW_DISCARDED
+LARP_TEST_RR_RAW_INDIRECT_SLOTS
+LARP_TEST_RR_RAW_INDIRECT_TRACE
+LARP_TEST_RR_RAW_LAYER_OUTPUTS
+LARP_TEST_RR_RAW_NO_RESET
+LARP_TEST_RR_RAW_OVERDUE
+LARP_TEST_RR_RAW_PAUSED_READER
+LARP_TEST_RR_RAW_POOL
+LARP_TEST_RR_RAW_READS
+LARP_TEST_RR_RAW_RING
+LARP_TEST_RR_RAW_SECOND_RESET
+LARP_TEST_RR_RAW_STAND_DOWN
+LARP_TEST_RR_RAW_TARGETS
+LARP_TEST_SAMPLER_OPTIONS
+LARP_TEST_SEH_LOG
+LARP_TEST_SETTINGS_MOUSE
+LARP_TEST_STALL_REMOVAL_CHILD
+LARP_TEST_STICK_RESPONSE
+LARP_TEST_STUCK_REMOVAL_CHILD
+LARP_TEST_UPSCALER_PROFILES
+LARP_TEST_WARM_INTERRUPTED
+LARP_TEST_WARP_UI
+LARP_TEST_WHOLE_BIAS
+LARP_TEST_ZLIB_RECLAIM_OFF
+LARP_TEST_ZLIB_RECLAIM_ON
+LARP_TEXEVENTS_DEFER_BLOCKED
+LARP_TEXEVENTS_WAIT_LOG
+LARP_TEXEVENT_THREADS
+LARP_TEXHEAP_FAST_SEARCH
+LARP_TEXTURE_ALLOC_INFO_CACHE
+LARP_TEXTURE_ASYNC_UPLOAD
+LARP_TEXTURE_AT_CACHE
+LARP_TEXTURE_DETAIL
+LARP_TEX_BLOCK_MB
+LARP_THIN_ADAPTIVE_SHED
+LARP_THIN_BACKGROUND_MAX
+LARP_THIN_BACKGROUND_PHASE
+LARP_THIN_BOOST_CAP_STREAMING
+LARP_THIN_CAP_16T
+LARP_THIN_CORES
+LARP_THIN_EARLY_LARGE
+LARP_THIN_EARLY_PRIORITY
+LARP_THIN_LARGEST_FIRST
+LARP_THIN_PREFIX_FLUSH
+LARP_THIN_PRIORITY
+LARP_THIN_PRIORITY_HOLD
+LARP_THIN_SPIN_US
+LARP_THIN_STEAL_SMALLEST
+LARP_THIN_STREAM_YIELD
+LARP_THIN_TAIL_BOOST
+LARP_THIN_THREADS
+LARP_THIN_TRACE_MS
+LARP_THROTTLE_NV_COMPILER
+LARP_TILES_AFTER_COPIES
+LARP_TITLE_DENOISERS
+LARP_TITLE_PRIORITY_MAX
+LARP_TITLE_WATCHDOG
+LARP_TRACE_FOV
+LARP_TRACY_FINE
+LARP_TRACY_WAIT
+LARP_TRAFFIC_DENSITY
+LARP_TRANSIENT_KEEP_ON_STREAM
+LARP_TRANSIENT_SKIP_RETIRED
+LARP_TRANSIENT_TABLE_CACHE
+LARP_TRANSITION_RUNS
+LARP_TURN_LIMIT
+LARP_TWIN_STRIPS
+LARP_TWIN_VERSIONING
+LARP_UHD_PACK
+LARP_ULTRAWIDE
+LARP_UNCAPPED_VIEWS
+LARP_UNIFIED_ABI_PLANNER
+LARP_UNIFORM_FIRST_LANE
+LARP_UNLOCK_COPY_OFFLOCK
+LARP_UNLOCK_SKIP_UNCHANGED
+LARP_UPLOAD_ARENA_AHEAD
+LARP_UPLOAD_ARENA_SHARED
+LARP_UPLOAD_HEAP_RETAIN
+LARP_UPLOAD_TAILS
+LARP_UPSCALER
+LARP_UPSCALER_SCALE
+LARP_UW_MAP
+LARP_UW_MAP_UNKNOWN
+LARP_VIEW_AGE
+LARP_VIEW_CACHE_HOST_KEY
+LARP_VIEW_LIMIT
+LARP_VIEW_SHAPES
+LARP_VIEW_SHAPES_FRAMES
+LARP_VIEW_STRIPES
+LARP_VIEW_STRIPES_EXTRA
+LARP_VIGNETTE
+LARP_VSYNC
+LARP_WAIT_PIPELINES
+LARP_WARM_MANIFEST
+LARP_WARM_SIBLINGS
+LARP_WARP
+LARP_WATCH_PICKS
+LARP_WATER_TAPS
+LARP_WAVE32_INTRINSICS
+LARP_WAVE_FAST_SKIP
+LARP_WAVE_UNIFORM_OPT
+LARP_WCHEAP_FINAL_CHECK
+LARP_WEATHER
+LARP_WEATHER_FIX
+LARP_WINDOW_FENCE
+LARP_WINDOW_MEMORY
+LARP_WINE_NO_SPARSE
+LARP_WINE_RESERVED_PAGES
+LARP_WINE_STATIC_SAMPLER_ORDER
+LARP_WORKER_STACK_MB
+LARP_WRITERS
+LARP_X
+LARP_X1
+LARP_XESS_FG
+LARP_XESS_JITTER
+LARP_XESS_PATH
+LARP_XMA_HOLD_MS
+LARP_XMA_REFILL
+LARP_XMA_SIMD
+
+=== E. SARC payload: magic-byte scan for embedded compression ===
+--- Player~333dc56ddffd8ea0 v31: payload@0x170 len=1644 stored=0 logical=2012
+    payload head 64: 10 00 00 00 03 00 00 00 02 88 ba 20 be 00 00 00 1c 00 00 00 c8 00 00 00 00 0c 00 00 bf 00 00 00 1c 00 00 00 e6 00 00 00 20 00 00 00 cc 00 00 00 00 42 00 00 d8 00 00 00 00 00 40 00 b0 04 00 00
+    payload ascii : ........... ............................ ........B........@.....
+    entropy(first4096)=0.337
+    magic hits: {}  first offsets: {}
+    zlib-decodable at 0 offsets: []
+    distinct byte values in payload: 33
+--- SARC0000~f3a9b4e1a0576c96 v26: payload@0x170 len=509248 stored=509572 logical=1663984
+    payload head 64: 7b ae 14 82 25 e5 8d 9d 4b 3e b1 b2 d2 f5 0c ad cf 28 1e c0 fa 4d 65 55 d6 1f c6 f5 66 a1 a9 f1 92 c6 83 b8 1b 76 b3 42 b9 9d 2e 9b 06 75 c7 ee 8a 7a e1 04 72 d1 00 23 a5 2d 70 8f 2f 18 99 16
+    payload ascii : {...%...K>.......(...MeU....f........v.B.....u...z..r..#.-p./...
+    entropy(first4096)=7.949
+    magic hits: {'gzip': 6}  first offsets: {'gzip': '0x5912'}
+    zlib-decodable at 0 offsets: []
+    distinct byte values in payload: 256
+--- SARC0015~f3ad35e1a05a7da0 v910: payload@0x170 len=507504 stored=507826 logical=1664688
+    payload head 64: 7b ae 14 82 25 e5 8d 9d 4b 3e b1 b2 d2 f5 0c ad cf 28 1e c0 fa 4d 65 55 d6 1f c6 f5 66 a1 a9 f1 92 c6 83 b8 1b 76 b3 42 b9 9d 2e 9b 06 75 c7 ee 8a 7a e1 04 72 d1 00 23 a5 2d 70 8f 2f 1a 99 16
+    payload ascii : {...%...K>.......(...MeU....f........v.B.....u...z..r..#.-p./...
+    entropy(first4096)=7.948
+    magic hits: {'gzip': 4}  first offsets: {'gzip': '0x80c3'}
+    zlib-decodable at 0 offsets: []
+    distinct byte values in payload: 256
+--- SettingsProfileSettings~0b4e25fca06268d0 v42: payload@0x170 len=6973 stored=0 logical=7341
+    payload head 64: 7b 0d 0a 09 22 24 30 78 38 63 31 63 33 39 34 38 22 3a 20 7b 0d 0a 09 09 22 24 30 78 31 31 34 31 64 34 34 33 22 3a 20 36 2c 0d 0a 09 09 22 24 30 78 31 31 32 62 35 38 30 33 22 3a 20 30 2c 0d 0a
+    payload ascii : {..."$0x8c1c3948": {...."$0x1141d443": 6,...."$0x112b5803": 0,..
+    entropy(first4096)=4.449
+    magic hits: {}  first offsets: {}
+    zlib-decodable at 0 offsets: []
+    distinct byte values in payload: 35
+
+=== F. the 4-byte 'blobs' file and the manifest — what do they say? ===
+--- /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/blobs (4 bytes) ---
+0000000 02 00 00 00                                      >....<
+0000004
+--- /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/manifest (58 bytes) ---
+0000000 06 00 00 00 50 6c 61 79 65 72 06 00 00 00 50 6c  >....Player....Pl<
+0000016 61 79 65 72 0e 00 00 00 53 61 76 65 20 47 61 6d  >ayer....Save Gam<
+0000032 65 20 44 61 74 61 10 00 00 00 53 61 76 65 20 47  >e Data....Save G<
+0000048 61 6d 65 20 48 65 61 64 65 72                    >ame Header<
+0000058
+--- /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26/blobs (4 bytes) ---
+0000000 02 00 00 00                                      >....<
+0000004
+--- /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26/manifest (62 bytes) ---
+0000000 08 00 00 00 53 41 52 43 30 30 30 30 08 00 00 00  >....SARC0000....<
+0000016 53 41 52 43 30 30 30 30 0e 00 00 00 53 61 76 65  >SARC0000....Save<
+0000032 20 47 61 6d 65 20 44 61 74 61 10 00 00 00 53 61  > Game Data....Sa<
+0000048 76 65 20 47 61 6d 65 20 48 65 61 64 65 72        >ve Game Header<
+0000062
+--- /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910/blobs (4 bytes) ---
+0000000 02 00 00 00                                      >....<
+0000004
+--- /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910/manifest (62 bytes) ---
+0000000 08 00 00 00 53 41 52 43 30 30 31 35 08 00 00 00  >....SARC0015....<
+0000016 53 41 52 43 30 30 31 35 0e 00 00 00 53 61 76 65  >SARC0015....Save<
+0000032 20 47 61 6d 65 20 44 61 74 61 10 00 00 00 53 61  > Game Data....Sa<
+0000048 76 65 20 47 61 6d 65 20 48 65 61 64 65 72        >ve Game Header<
+0000062
+--- /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/blobs (4 bytes) ---
+0000000 02 00 00 00                                      >....<
+0000004
+--- /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/manifest (92 bytes) ---
+0000000 17 00 00 00 53 65 74 74 69 6e 67 73 50 72 6f 66  >....SettingsProf<
+0000016 69 6c 65 53 65 74 74 69 6e 67 73 17 00 00 00 53  >ileSettings....S<
+0000032 65 74 74 69 6e 67 73 50 72 6f 66 69 6c 65 53 65  >ettingsProfileSe<
+0000048 74 74 69 6e 67 73 0e 00 00 00 53 61 76 65 20 47  >ttings....Save G<
+0000064 61 6d 65 20 44 61 74 61 10 00 00 00 53 61 76 65  >ame Data....Save<
+0000080 20 47 61 6d 65 20 48 65 61 64 65 72              > Game Header<
+0000092
+
+=== G. LARP_OWNED: how does vodka grant content? ===
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-344-    "LARP_DS_SDL",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-345-    "LARP_DUALSENSE",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-346-    // Store entitlements, the DirectStorage cap and queue/thread layout.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs:347:    "LARP_OWNED",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-348-    "LARP_DSTORAGE_CACHE_GB",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-349-    "LARP_DSTORAGE_PRIORITY",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-350-    "LARP_DSTORAGE_WORKERS",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-351-    "LARP_DSTORAGE_BARRIER_PRIO",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-352-    "LARP_DSTORAGE_LAND_PROTECT",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-353-    "LARP_DSTORAGE_TOPOLOGY_V2",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-354-    "LARP_INFLATE_CACHE_MB",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-355-    "LARP_INFLATE_STATS",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-356-    "LARP_ARENA_KEEP",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-357-    // How long streamed title memory stays committed between hand-outs.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-358-    "LARP_STREAM_KEEP_COMMIT",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-359-    "LARP_SUBRENDER_WORKERS",
+--
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1377-            "LARP_NO_TEARING", "LARP_NO_LETTERBOX", "LARP_PERF_OVERLAY", "LARP_PANEL_SCALE", "LARP_PANEL_KEY", "LARP_COLOR_FILTER", "LARP_OVERLAY_THEME", "LARP_DLSS_PRESET", "LARP_RR_PRESET",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1378-            "LARP_FG_SPIN_US", "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1379-            "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs:1380:            "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_DSTORAGE_PRIORITY",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1381-            "LARP_DSTORAGE_WORKERS", "LARP_DSTORAGE_BARRIER_PRIO", "LARP_DSTORAGE_LAND_PROTECT",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1382-            "LARP_DSTORAGE_TOPOLOGY_V2",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1383-            "LARP_DSTORAGE_ZLIB_ROTATE",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1384-            "LARP_FRAME_BATCH_POOL",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1385-            "LARP_FRAME_BATCH_RECOVERY",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1386-            "LARP_SUBRENDER_WORKERS", "LARP_ADAPTIVE_MIP_LIMITS",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1387-            "LARP_ASYNC_COMPUTE", "LARP_HOST_RAM_FLOOR_MB", "LARP_RECORD_PRIORITY", "LARP_TEXTURE_AT_CACHE",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1388-            "LARP_PRIORITY_BOOST", "LARP_TITLE_PRIORITY_MAX", "LARP_CORES", "LARP_AUDIO_CORES", "LARP_AUDIO_LOGICAL_CAP",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1389-            "LARP_AUDIO_BUFFER_MS", "LARP_AUDIO_MMCSS", "LARP_AUDIO_TIMING",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1390-            "LARP_MIXER_CADENCE", "LARP_PIPELINE_RECOVERY", "LARP_RAIN_FIX",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1391-            "LARP_PIPELINE_WORKERS", "LARP_IN_WORLD_PIPELINE_WORKERS", "LARP_PRELOAD_THREADS", "LARP_PRELOAD_CPU",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pipeline/manifest.rs-1392-            "LARP_CONTROLS", "LARP_NV_COMPILER_PRIO", "LARP_LAZY_PIPELINES", "LARP_LAZY_DRAWN_REPLAY",
+--
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-1-//! XStore as an offline console answers it: the game's own licence is
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-2-//! local and active (a full, owned game); the user owns no add-ons but
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs:3://! those named in `LARP_OWNED` (durables the user bought on their console
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-4-//! account, whose licences are then valid); what
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-5-//! needs the store service (catalog, consumables, purchase and update
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-6-//! pages, collection ids, update checks) fails with the documented store
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-7-//! network error.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-8-#![allow(clippy::not_unsafe_ptr_arg_deref)]
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-9-
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-10-use std::ffi::{c_char, c_void};
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-11-
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-12-use super::xasync::{self, AsyncBlock, E_ILLEGAL_METHOD_CALL};
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-13-use super::xgameruntime::{
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-14-    Guid, HRESULT, Interface, Methods, Object, S_OK, add_ref, missing, put, put_string, text, token,
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-15-};
+--
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-144-    license_for(ours, block)
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-145-}
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-146-/// The store ids of add-ons the user owns on their console account
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs:147:/// (`LARP_OWNED`: ids separated by commas, as the store names them, such as
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-148-/// `9PN4LLBR8RCH`, the Ultimate Edition Upgrade). Not set: none, as before.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-149-/// Only durables named here get a valid licence; nothing is granted by
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-150-/// pattern or to every id asked.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-151-fn owned_ids() -> &'static [String] {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-152-    static OWNED: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs-153-    OWNED.get_or_init(|| {
+=== END ===

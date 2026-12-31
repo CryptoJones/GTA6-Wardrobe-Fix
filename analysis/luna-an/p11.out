@@ -1,0 +1,246 @@
+=== MicrosoftGame.Config ===
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Game configVersion="1">
+  <MSAAppId>000000004060F900</MSAAppId>
+  <TitleId>7952987A</TitleId>
+  <StoreId>9NL3WWNZLZZN</StoreId>
+  <Identity Name="RockstarGamesInc.28872443D20A7" Publisher="CN=3164F9C2-2C28-4832-BBE3-A642A4EF0054" Version="1.0.2.1" />
+  <ShellVisuals DefaultDisplayName="Grand Theft Auto VI" PublisherDisplayName="Rockstar Games" Square150x150Logo="xbs_logo_150.png" Square480x480Logo="xbs_logo_480.png" Square44x44Logo="xbs_logo_44.png" Description="Grand Theft Auto VI" ForegroundText="light" BackgroundColor="#000000" SplashScreenImage="xbs_splash.png" StoreLogo="xbs_logo_store.png" />
+  <ExecutableList>
+    <Executable Name="game_scarlett_master.exe" Id="GTAO" TargetDeviceFamily="Scarlett" OverrideDisplayName="Grand Theft Auto VI" IsDevOnly="false" />
+  </ExecutableList>
+  <PersistentLocalStorage>
+    <SizeMB>2048</SizeMB>
+  </PersistentLocalStorage>
+  <VirtualMachine>
+    <SMTEnabled>true</SMTEnabled>
+    <XboxLockhartTitleMemory>Advanced</XboxLockhartTitleMemory>
+    <XboxAnacondaTitleMemory>Advanced</XboxAnacondaTitleMemory>
+  </VirtualMachine>
+  <Resources>
+    <Resource Language="en-US" />
+    <Resource Language="en-GB" />
+    <Resource Language="en-AU" />
+    <Resource Language="en-CA" />
+    <Resource Language="en-NZ" />
+    <Resource Language="en-IE" />
+    <Resource Language="en-HK" />
+    <Resource Language="en-SG" />
+    <Resource Language="en-IN" />
+    <Resource Language="en-SA" />
+    <Resource Language="en-ZA" />
+    <Resource Language="en-AE" />
+    <Resource Language="en-IL" />
+    <Resource Language="en-CZ" />
+    <Resource Language="en-HU" />
+    <Resource Language="en-SK" />
+    <Resource Language="en-GR" />
+    <Resource Language="zh-HK" />
+    <Resource Language="zh-TW" />
+    <Resource Language="zh-SG" />
+    <Resource Language="fr-FR" />
+    <Resource Language="fr-CA" />
+    <Resource Language="fr-BE" />
+    <Resource Language="fr-CH" />
+    <Resource Language="de-DE" />
+    <Resource Language="de-AT" />
+    <Resource Language="de-CH" />
+    <Resource Language="it-IT" />
+    <Resource Language="ko-KR" />
+    <Resource Language="pl-PL" />
+    <Resource Language="pt-PT" />
+    <Resource Language="pt-BR" />
+    <Resource Language="ru-RU" />
+    <Resource Language="es-MX" />
+    <Resource Language="es-ES" />
+    <Resource Language="es-US" />
+    <Resource Language="es-AR" />
+    <Resource Language="es-CL" />
+    <Resource Language="es-CO" />
+  </Resources>
+</Game>
+=== appxmanifest.xml ===
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:uap7="http://schemas.microsoft.com/appx/manifest/uap/windows10/7" xmlns:wincap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/windowscapabilities" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap uap7 wincap rescap" xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10">
+  <Identity Name="RockstarGamesInc.28872443D20A7" Publisher="CN=3164F9C2-2C28-4832-BBE3-A642A4EF0054" Version="1.0.2.1" />
+  <Properties>
+    <DisplayName>Grand Theft Auto VI</DisplayName>
+    <PublisherDisplayName>Rockstar Games</PublisherDisplayName>
+    <Logo>xbs_logo_store.png</Logo>
+    <Description>Grand Theft Auto VI</Description>
+    <uap:SupportedUsers>multiple</uap:SupportedUsers>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.18362.0" MaxVersionTested="10.0.18362.0" />
+    <uap7:OSPackageDependency Name="Microsoft.GameOs" Version="10.0.18362.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-US" />
+    <Resource Language="en-GB" />
+    <Resource Language="en-AU" />
+    <Resource Language="en-CA" />
+    <Resource Language="en-NZ" />
+    <Resource Language="en-IE" />
+    <Resource Language="en-HK" />
+    <Resource Language="en-SG" />
+    <Resource Language="en-IN" />
+    <Resource Language="en-SA" />
+    <Resource Language="en-ZA" />
+    <Resource Language="en-AE" />
+    <Resource Language="en-IL" />
+    <Resource Language="en-CZ" />
+    <Resource Language="en-HU" />
+    <Resource Language="en-SK" />
+    <Resource Language="en-GR" />
+    <Resource Language="zh-HK" />
+    <Resource Language="zh-TW" />
+    <Resource Language="zh-SG" />
+    <Resource Language="fr-FR" />
+    <Resource Language="fr-CA" />
+    <Resource Language="fr-BE" />
+    <Resource Language="fr-CH" />
+    <Resource Language="de-DE" />
+    <Resource Language="de-AT" />
+    <Resource Language="de-CH" />
+    <Resource Language="it-IT" />
+    <Resource Language="ko-KR" />
+    <Resource Language="pl-PL" />
+    <Resource Language="pt-PT" />
+    <Resource Language="pt-BR" />
+    <Resource Language="ru-RU" />
+    <Resource Language="es-MX" />
+    <Resource Language="es-ES" />
+    <Resource Language="es-US" />
+    <Resource Language="es-AR" />
+    <Resource Language="es-CL" />
+    <Resource Language="es-CO" />
+  </Resources>
+  <Applications>
+    <Application Id="GTAO" Executable="game_scarlett_master.exe" EntryPoint="GamingProxyApp.Application.EntryPoint">
+      <uap:VisualElements DisplayName="Grand Theft Auto VI" Square150x150Logo="xbs_logo_150.png" Square44x44Logo="xbs_logo_44.png" Description="Grand Theft Auto VI" ForegroundText="light" BackgroundColor="#000000">
+        <uap:SplashScreen Image="xbs_splash.png" />
+        <uap:DefaultTile Wide310x150Logo="xbs_logo_480.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="ms-xbl-7952987a" />
+        </uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <DeviceCapability Name="microphone" />
+  </Capabilities>
+</Package>
+=== bindings.ini ===
+# Save to reload bindings while playing, or use Settings -> Key bindings.
+# Restart to change Enabled, NativeAim, MenuMouse or prompt icons.
+# Live hotkeys: F5 = on-foot mode, F6 = cursor lock, F8 = auto-center, [/] = AimSensitivity
+Sensitivity = 0.135
+NativeAim = 1
+AimSensitivity = 0.0015
+InvertY = 0
+MenuMouse = 1
+Prompts = auto
+# Set to 0 when your on-foot bindings already match the game controller layout.
+AutoPadLayout = 1
+KeyboardDriving = 1
+VehicleAutoCenter = on
+# Keyboard gas ramp: milliseconds for W to reach full throttle (0 = off, full gas at once).
+# 700 is a good starting point.
+GasRiseMs = 0
+# Milliseconds for the gas to ease back to zero after release (0 = at once).
+GasFallMs = 250
+NativeActions = 1
+AircraftTenkeyless = 0
+WheelWeaponSwitch = 1
+Headlights = H
+QuickThrow = G
+SwitchShoulder = X
+Dive = Ctrl
+VehicleAim = Mouse2
+Horn = N
+Handbrake = Space
+AircraftYawLeft = Q
+AircraftYawRight = E
+AircraftPitchForward = Shift
+AircraftPitchBack = Ctrl
+AircraftGear = G
+Focus = CapsLock, Mouse4
+RightStickMouse = Alt
+MoveUp = W
+MoveDown = S
+MoveLeft = A
+MoveRight = D
+Sprint = none
+
+=== launcher.log: network / http / online lines ===
+log=/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/logs/launcher.log
+25:[stdout] title dll      libhttpclient.gdk.dll at 0x7ff950ea0000
+29:[stdout] bound          libhttpclient.gdk.dll: 27 hle, 171 host, 0 title, 0 missing
+585:[stderr] 2026-12-30T07:04:29.521019Z  INFO larp_gpu::draw::water: water reflections: temporal resolve traced=(640, 400) written=(1280, 800) full_record=false split_grid=false ray_ids=Some((640, 400)) packed_output=Some((1280, 800))
+
+=== vodka repo: curl / xcurl / winhttp ===
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/host.rs:35:            "winhttp.dll",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/files.rs:688:/// See [`_open`]; used by libHttpClient.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:3://! Every way out of Winsock and WinHTTP a title can import or look up by
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:12://! * `WinHttpConnect` to a host that is not loopback fails with
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:13://!   `ERROR_WINHTTP_CANNOT_CONNECT`, so no request (or WebSocket) handle can
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:15://!   downloads) fails with `ERROR_WINHTTP_AUTODETECTION_FAILED`.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:38:const ERROR_WINHTTP_CANNOT_CONNECT: u32 = 12029;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:39:const ERROR_WINHTTP_AUTODETECTION_FAILED: u32 = 12180;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:46:const WINHTTP_ACCESS_TYPE_NO_PROXY: u32 = 1;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:47:const WINHTTP_OPTION_PROXY: u32 = 38;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:439:/// so does a stream socket whatever `to` says (Winsock ignores it there).
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:717:// WinHTTP.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:721:pub extern "system" fn WinHttpConnect(
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:732:        unsafe { SetLastError(ERROR_WINHTTP_CANNOT_CONNECT) };
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:735:    host!("winhttp.dll", "WinHttpConnect": extern "system" fn(Handle, *const u16, u16, u32) -> Handle)(
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:742:pub extern "system" fn WinHttpOpen(
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:749:    if access != WINHTTP_ACCESS_TYPE_NO_PROXY {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:752:    host!("winhttp.dll", "WinHttpOpen": extern "system" fn(*const u16, u32, *const u16, *const u16, u32) -> Handle)(
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:754:        WINHTTP_ACCESS_TYPE_NO_PROXY,
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:761:/// See [`WinHttpOpen`]: a proxy set later is accepted and not used.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:762:pub extern "system" fn WinHttpSetOption(
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:768:    if option == WINHTTP_OPTION_PROXY {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:769:        once("HTTP proxy ignored", "WINHTTP_OPTION_PROXY".into());
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:772:    host!("winhttp.dll", "WinHttpSetOption": extern "system" fn(Handle, u32, *const c_void, u32) -> i32)(
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:780:    ERROR_WINHTTP_AUTODETECTION_FAILED
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:783:pub extern "system" fn WinHttpDetectAutoProxyConfigUrl(_flags: u32, _url: *mut *mut u16) -> i32 {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:789:pub extern "system" fn WinHttpGetProxyForUrl(
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:800:pub extern "system" fn WinHttpGetProxyForUrlEx(
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:809:pub extern "system" fn WinHttpGetProxyForUrlEx2(
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:820:pub extern "system" fn WinHttpGetProxySettingsEx(
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:829:/// Winsock imports by ordinal; the Winsock 1.1 numbers are fixed.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:837:        dlls: &["ws2_32.dll", "winhttp.dll"],
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:862:            hle_export!(WinHttpConnect),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:863:            hle_export!(WinHttpOpen),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:864:            hle_export!(WinHttpSetOption),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:865:            hle_export!(WinHttpDetectAutoProxyConfigUrl),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:866:            hle_export!(WinHttpGetProxyForUrl),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:867:            hle_export!(WinHttpGetProxyForUrlEx),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:868:            hle_export!(WinHttpGetProxyForUrlEx2),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/net.rs:869:            hle_export!(WinHttpGetProxySettingsEx),
+
+=== title dll bind summary from launcher.log ===
+27:[stdout] bound          xboxbvhbuilder.dll: 9 hle, 48 host, 0 title, 0 missing
+28:[stdout] bound          amd_fidelityfx_loader_xbox.dll: 4 hle, 18 host, 0 title, 0 missing
+29:[stdout] bound          libhttpclient.gdk.dll: 27 hle, 171 host, 0 title, 0 missing
+30:[stdout] bound          bink2scarlett.dll: 10 hle, 50 host, 0 title, 0 missing
+31:[stdout] bound          game_scarlett_master.exe: 97 hle, 418 host, 72 title, 0 missing
+266:[stderr] 2026-12-30T07:02:20.232261Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_SCOPED_DETONATE" source=0x1025 kind="plain" active=true
+267:[stderr] 2026-12-30T07:02:20.232280Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_HUD_QUICK_SELECT_PREV_ITEM" source=0x1023 kind="plain" active=false
+268:[stderr] 2026-12-30T07:02:20.232284Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_VEH_FLY_YAW_LEFT" source=0x1029 kind="plain" active=false
+269:[stderr] 2026-12-30T07:02:20.232288Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_SWITCH_SHOULDER" source=0x1026 kind="plain" active=true
+270:[stderr] 2026-12-30T07:02:20.232291Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_VEH_HEADLIGHT_NEXT" source=0x2204 kind="steps" active=false
+271:[stderr] 2026-12-30T07:02:20.232293Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_HUD_QUICK_SELECT_NEXT_ITEM" source=0x1022 kind="plain" active=false
+272:[stderr] 2026-12-30T07:02:20.232294Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_VEH_PLANE_YAW_RIGHT" source=0x102a kind="plain" active=false
+273:[stderr] 2026-12-30T07:02:20.232297Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_VEH_PLANE_YAW_LEFT" source=0x1029 kind="plain" active=false
+274:[stderr] 2026-12-30T07:02:20.232300Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_DETONATE" source=0x1025 kind="plain" active=true
+275:[stderr] 2026-12-30T07:02:20.232302Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_DIVE" source=0x1027 kind="plain" active=false
+276:[stderr] 2026-12-30T07:02:20.232303Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_VEH_BOAT_AIM" source=0x1028 kind="plain" active=false
+277:[stderr] 2026-12-30T07:02:20.232305Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_VEH_CAR_AIM" source=0x1028 kind="plain" active=false
+278:[stderr] 2026-12-30T07:02:20.232307Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_QUICK_THROW_AIM" source=0x1025 kind="plain" active=true
+279:[stderr] 2026-12-30T07:02:20.232317Z  INFO larp_hle::native_actions: native actions: bound action action="INPUT_VEH_FLY_YAW_RIGHT" source=0x102a kind="plain" active=false
+546:[stderr]   script guard: handles of a missing object skipped 0 and 0 times, entity searches without a model answered 0 times, repeats given up 0

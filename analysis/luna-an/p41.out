@@ -1,0 +1,59 @@
+=== A. vodka scheduled tasks ===
+TaskName:      \VodkaGTA6
+TaskName:      \VodkaHeadless
+TaskName:      \VodkaShot
+TaskName:      \VodkaWin
+=== B. launch ===
+SUCCESS: Attempted to run the scheduled task "VodkaHeadless".
+=== C. process ===
+"vodka-launcher.exe","26724","Console","1","42,100 K"
+"vodka.exe","28460","Console","1","7,993,068 K"
+"vodka.exe","37556","Console","1","4,140,208 K"
+=== D. the two NEW instrumentation lines ===
+--- security_info_async URLs (was debug!, invisible until now):
+   count: 0
+--- hostnames the title looked up:
+2026-12-30T11:33:42.511753Z  INFO larp_hle::modules::net: net: the title looked up a name host=luna
+   count: 1
+=== E. network gate status ===
+hint polls          : 7189
+may reach the host  : 2
+2026-12-30T11:33:32.448164Z  INFO larp_hle::modules::xnetworking: networking: the title may reach the host network net=true setting="unset"
+2026-12-30T11:33:42.511729Z  INFO larp_hle::modules::net: net: the title may reach the host network net=true setting="unset"
+--- last hint sample:
+2026-12-30T11:34:56.106023Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:56.106087Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+=== F. sockets owned by vodka ===
+pid=28460
+socket count: 0
+netstat total lines: 155
+=== G. caption / screen ===
+2026-12-30T11:34:31.185842Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (0.3 ms preparing: copies 0.0 ms 0.0 MB; 0.0 ms on the GPU; 0.1 ms copying back 0.0 MB), 1 draws/frame; dropped per frame: 0 without a host pipeline (101809 being made), 0 indirect executions; card_copies=0.0/frame card_barriers=0.0/frame
+2026-12-30T11:34:37.962752Z  INFO larp_gpu::host: 4.4 fps, 228.6 ms/frame (0.8 ms preparing: copies 0.0 ms 0.0 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 1 draws/frame; dropped per frame: 0 without a host pipeline (101756 being made), 0 indirect executions; card_copies=0.0/frame card_barriers=0.0/frame
+2026-12-30T11:34:43.062918Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (0.3 ms preparing: copies 0.0 ms 0.0 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 11 draws/frame; dropped per frame: 0 without a host pipeline (101748 being made), 0 indirect executions; card_copies=0.0/frame card_barriers=0.0/frame
+2026-12-30T11:34:48.163469Z  INFO larp_gpu::host: 30.0 fps, 33.4 ms/frame (0.4 ms preparing: copies 0.0 ms 0.0 MB; 0.0 ms on the GPU; 0.3 ms copying back 0.0 MB), 11 draws/frame; dropped per frame: 0 without a host pipeline (101745 being made), 0 indirect executions; card_copies=0.0/frame card_barriers=0.0/frame
+2026-12-30T11:34:53.263762Z  INFO larp_gpu::host: 31.0 fps, 32.3 ms/frame (0.3 ms preparing: copies 0.0 ms 0.0 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 11 draws/frame; dropped per frame: 0 without a host pipeline (101732 being made), 0 indirect executions; card_copies=0.0/frame card_barriers=0.0/frame
+2026-12-30T11:34:58.331710Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (0.3 ms preparing: copies 0.0 ms 0.0 MB; 0.0 ms on the GPU; 0.2 ms copying back 0.0 MB), 11 draws/frame; dropped per frame: 0 without a host pipeline (101689 being made), 0 indirect executions; card_copies=0.0/frame card_barriers=0.0/frame
+=== H. log tail ===
+2026-12-30T11:34:58.520848Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.538040Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.538070Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.554356Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.554389Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.573056Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.573819Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.594123Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.594193Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.611453Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.611533Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.629356Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.629395Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.646787Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.646923Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.664873Z  INFO larp_gpu::host::sendprep: send as prepared (LARP_SEND_AS_PREPARED=1) last 5 s: frames=150 calls=150 split_calls=0 small_calls=150 busy_calls=0 groups_per_frame=0.00 sent_early_per_frame=0.00 ms_gained_per_frame=0.00 (early groups on the queue ahead of their call's last) outside_steps_ms_per_submission=0.000 submissions=0 plan_check_ms_per_frame=0.000 later_groups_waited_for_flights=0 unmatched=0; cut-offs: named_twice=0 run=0 title_write=0 read_refresh=0 read_fill=0 read_host=0 read_copy=0 targets_missed=0 readback=0; must be zero: order_violations=0 sent_with_unsent_dependency=0
+2026-12-30T11:34:58.665114Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.665132Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.682199Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-30T11:34:58.682223Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 0, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+log bytes: 2139204
+(end p41)

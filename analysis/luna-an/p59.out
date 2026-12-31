@@ -1,0 +1,38 @@
+ERROR: The system cannot find the file specified.
+SUCCESS: The scheduled task "VodkaEnter5" has successfully been created.
+SUCCESS: Attempted to run the scheduled task "VodkaEnter5".
+--- enter5.out ---
+=== vodka processes ===
+  pid=35904 ws=1862483968K
+  total visible: 24
+=== game hwnd=25888596 area=1327104 via=sgaWindowClass cls='sgaWindowClass' title='Americas | VODKA 30 fps 33.3 ms/frame 3069 draws/frame' rect=(0,48)-(1536,912) ===
+log offset at start: 205282092
+baseline fg=25888596 match=True title='Americas | VODKA 30 fps 33.3 ms/frame 3075 draws/frame'
+  captured e5-base.png (861435 bytes)
+=== s1-enter fg-forced=True ===
+  fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.4 ms/frame 3074 draws/frame'
+  captured e5-s1-enter.png (862051 bytes)
+=== s2-enter fg-forced=True ===
+  fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.4 ms/frame 3071 draws/frame'
+  captured e5-s2-enter.png (857847 bytes)
+=== s3-click fg-forced=True ===
+  fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.4 ms/frame 3073 draws/frame'
+  captured e5-s3-click.png (858456 bytes)
+=== s4-enter fg-forced=True ===
+  fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.4 ms/frame 3074 draws/frame'
+  captured e5-s4-enter.png (858541 bytes)
+=== settling 60s ===
+final fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.3 ms/frame 3073 draws/frame'
+  captured e5-final.png (853900 bytes)
+log offset at end: 210957050 (delta 5674958)
+done
+
+--- task result ---
+Last Result:                          0
+--- captures ---
+-rwxrwxrwx 1 akclark akclark 861435 Dec 30 04:58 /mnt/c/Users/akclark/e5-base.png
+-rwxrwxrwx 1 akclark akclark 853900 Dec 30 05:00 /mnt/c/Users/akclark/e5-final.png
+-rwxrwxrwx 1 akclark akclark 862051 Dec 30 04:58 /mnt/c/Users/akclark/e5-s1-enter.png
+-rwxrwxrwx 1 akclark akclark 857847 Dec 30 04:58 /mnt/c/Users/akclark/e5-s2-enter.png
+-rwxrwxrwx 1 akclark akclark 858456 Dec 30 04:59 /mnt/c/Users/akclark/e5-s3-click.png
+-rwxrwxrwx 1 akclark akclark 858541 Dec 30 04:59 /mnt/c/Users/akclark/e5-s4-enter.png

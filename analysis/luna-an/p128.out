@@ -1,0 +1,24 @@
+=== reset ===
+ERROR: The process "powershell.exe" not found.
+SUCCESS: The scheduled task "VodkaScrp" has been terminated successfully.
+SUCCESS: Attempted to run the scheduled task "VodkaScrp".
+=== scrp.out ===
+pid=36236 game=174065362 win=1536x864
+caption BEFORE = [Americas | VODKA 30 fps 33.3 ms/frame 5158 draws/frame]
+fg=False
+base ok=True
+round1 (+20s, t=+20s from task start) = changed=1038200 of 1327104 maxDelta=698 bbox=(0,48)-(1535,815)
+round2 (+20s, t=+40s from task start) = changed=1029805 of 1327104 maxDelta=702 bbox=(0,48)-(1535,815)
+round3 (+20s, t=+60s from task start) = changed=266126 of 1327104 maxDelta=601 bbox=(0,48)-(1535,815)
+round4 (+20s, t=+80s from task start) = changed=1035191 of 1327104 maxDelta=713 bbox=(0,48)-(1535,815)
+round5 (+20s, t=+100s from task start) = changed=1024888 of 1327104 maxDelta=711 bbox=(0,48)-(1535,815)
+caption AFTER  = [Americas | VODKA 30 fps 33.3 ms/frame 5337 draws/frame]
+saved C:\Users\akclark\scrp-out.jpg
+saved C:\Users\akclark\scrp-full.jpg
+=== images ===
+-rwxrwxrwx 1 akclark akclark 169966 Dec 30 08:17 /mnt/c/Users/akclark/scrp-full.jpg
+-rwxrwxrwx 1 akclark akclark  47810 Dec 30 08:17 /mnt/c/Users/akclark/scrp-out.jpg
+=== proc ===
+========================= ======== ================ =========== ============
+vodka.exe                    36236 Console                    1  4,930,292 K
+P128 DONE

@@ -1,0 +1,19 @@
+foregrounded pid=34148 hwnd=1509272
+sampled=368640 meanLuma=32.1 brightest=255 pctAbove40=24.0%
+New-Object : Exception calling ".ctor" with "1" argument(s): "Index was outside the bounds of the array."
+At C:\Users\akclark\shot.ps1:59 char:21
++ ... SetColorMatrix((New-Object System.Drawing.Imaging.ColorMatrix(,$cm)))
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [New-Object], MethodInvocationException
+    + FullyQualifiedErrorId : ConstructorInvokedThrowException,Microsoft.PowerShell.Commands.NewObjectCommand
+ 
+Cannot convert argument "destPoints", with value: "{X=0,Y=0,Width=1536,Height=960}", for "DrawImage" to type 
+"System.Drawing.Point[]": "Cannot convert the "{X=0,Y=0,Width=1536,Height=960}" value of type 
+"System.Drawing.Rectangle" to type "System.Drawing.Point[]"."
+At C:\Users\akclark\shot.ps1:63 char:1
++ $g2.DrawImage($bmp, (New-Object System.Drawing.Rectangle 0,0,$b.Width ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodException
+    + FullyQualifiedErrorId : MethodArgumentConversionInvalidCastArgument
+ 
+raw=609676B boost=5846B screen=1536x960

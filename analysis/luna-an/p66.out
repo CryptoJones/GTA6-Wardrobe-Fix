@@ -1,0 +1,48 @@
+vodka.exe running: 1
+ERROR: The system cannot find the file specified.
+SUCCESS: The scheduled task "VodkaEnter7" has successfully been created.
+SUCCESS: The scheduled task "VodkaEnter7" has been terminated successfully.
+SUCCESS: Attempted to run the scheduled task "VodkaEnter7".
+--- enter7.out ---
+=== vodka processes ===
+  pid=35904 ws=1758228480B
+  total visible: 24
+=== vodka-pid windows ===
+  hwnd=25888596 pid=35904 cls='sgaWindowClass' rect=(0,48)-(1536,912) title='Americas | VODKA 30 fps 33.3 ms/frame 3073 draws/frame'
+  hwnd=2099154 pid=35904 cls='larp-backdrop' rect=(0,0)-(1536,960) title=''
+=== game hwnd=25888596 area=1327104 via=sgaWindowClass cls='sgaWindowClass' title='Americas | VODKA 30 fps 33.3 ms/frame 3073 draws/frame' rect=(0,48)-(1536,912) ===
+log offset at start: 306589793
+baseline fg=25888596 match=True title='Americas | VODKA 30 fps 33.4 ms/frame 3075 draws/frame'
+  captured e7-base.png (857675 bytes)
+  sig[base] = b546e776c803e2ee
+=== down fg-forced=True ===
+  fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.3 ms/frame 3071 draws/frame'
+  captured e7-down.png (860884 bytes)
+  sig[down] = decfba8c7c119a6f
+=== f10 fg-forced=True ===
+  fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.4 ms/frame 3071 draws/frame'
+  captured e7-f10.png (858538 bytes)
+  sig[f10] = 8513fae306de2196
+=== enter fg-forced=True ===
+  fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.3 ms/frame 3073 draws/frame'
+  captured e7-enter.png (854467 bytes)
+  sig[enter] = a6a7108edb7a46f2
+=== enter2 fg-forced=True ===
+  fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.4 ms/frame 3071 draws/frame'
+  captured e7-enter2.png (860877 bytes)
+  sig[enter2] = eae4f4139ea22cb5
+=== settling 60s ===
+final fg=25888596 is-game=True title='Americas | VODKA 30 fps 33.4 ms/frame 3073 draws/frame'
+  captured e7-final.png (861716 bytes)
+  sig[final] = 1480a83cb2c1fa32
+log offset at end: 312188195 (delta 5598402)
+done
+
+Last Result:                          0
+--- captures ---
+-rwxrwxrwx 1 akclark akclark 857675 Dec 30 05:28 /mnt/c/Users/akclark/e7-base.png
+-rwxrwxrwx 1 akclark akclark 860884 Dec 30 05:28 /mnt/c/Users/akclark/e7-down.png
+-rwxrwxrwx 1 akclark akclark 854467 Dec 30 05:28 /mnt/c/Users/akclark/e7-enter.png
+-rwxrwxrwx 1 akclark akclark 860877 Dec 30 05:28 /mnt/c/Users/akclark/e7-enter2.png
+-rwxrwxrwx 1 akclark akclark 858538 Dec 30 05:28 /mnt/c/Users/akclark/e7-f10.png
+-rwxrwxrwx 1 akclark akclark 861716 Dec 30 05:29 /mnt/c/Users/akclark/e7-final.png

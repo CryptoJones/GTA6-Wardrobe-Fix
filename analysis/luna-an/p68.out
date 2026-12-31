@@ -1,0 +1,30 @@
+vodka pid = [35904]
+
+=== 1. netstat for the vodka pid (is the netfix making real sockets?) ===
+--- counts ---
+0
+0
+
+=== 2. vodka data dir, top level only (no recursive find) ===
+total 4
+drwxrwxrwx 1 akclark akclark  512 Dec 30 03:43 .
+drwxrwxrwx 1 akclark akclark  512 Dec 24 22:25 ..
+drwxrwxrwx 1 akclark akclark  512 Dec 25 10:42 cache
+drwxrwxrwx 1 akclark akclark  512 Dec 29 21:08 data
+-rwxrwxrwx 1 akclark akclark 1669 Dec 26 12:14 launcher-config.json
+-rwxrwxrwx 1 akclark akclark   80 Dec 25 08:42 launcher-window.json
+drwxrwxrwx 1 akclark akclark  512 Dec 30 03:09 logs
+-rwxrwxrwx 1 akclark akclark   61 Dec 30 03:43 playtime.json
+drwxrwxrwx 1 akclark akclark  512 Dec 25 07:49 webview
+--- data subdir ---
+total 0
+drwxrwxrwx 1 akclark akclark 512 Dec 29 21:08 .
+drwxrwxrwx 1 akclark akclark 512 Dec 30 03:43 ..
+drwxrwxrwx 1 akclark akclark 512 Dec 30 05:37 7952987A
+drwxrwxrwx 1 akclark akclark 512 Dec 29 21:08 7952987A.bak-20261229
+drwxrwxrwx 1 akclark akclark 512 Dec 29 13:13 screenshots
+
+=== 3. where does vodka persist settings? grep the repo for the config filename ===
+
+=== 4. log tail: every line that is NOT xnetworking and NOT gpu ===
+ title hint=ConnectivityHint { level: 4, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }

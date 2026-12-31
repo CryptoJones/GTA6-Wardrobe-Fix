@@ -1,0 +1,206 @@
+### dirs
+7952987A
+7952987A.bak-20261229
+screenshots
+### python
+/usr/bin/python3
+Python 3.14.4
+### probe
+BASE /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data True
+===== 7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v26/0 size 2012
+   +000 1447121729 0x56415341
+   +004 2 0x00000002
+   +008 3 0x00000003
+   +012 1 0x00000001
+   +016 0 0x00000000
+   +020 368 0x00000170
+   +024 0 0x00000000
+   +028 2012 0x000007dc
+   +032 1798603508 0x6b3482f4
+   +036 0 0x00000000
+   utf16 [b'P\x00l\x00a\x00y\x00e\x00r\x00']
+   entropy 0.470
+===== 7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v24/0 size 493952
+   +000 1447121729 0x56415341
+   +004 2 0x00000002
+   +008 1 0x00000001
+   +012 3 0x00000003
+   +016 384 0x00000180
+   +020 368 0x00000170
+   +024 493915 0x0007895b
+   +028 1589152 0x00183fa0
+   +032 1798593042 0x6b345a12
+   +036 0 0x00000000
+   utf16 [b'D\x00u\x00b\x00i\x00o\x00u\x00s\x00 \x00P\x00r\x00o\x00v\x00e\x00n\x00a\x00n\x00c\x00e\x00']
+   entropy 8.000
+===== 7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v859/0 size 499120
+   +000 1447121729 0x56415341
+   +004 2 0x00000002
+   +008 1 0x00000001
+   +012 3 0x00000003
+   +016 384 0x00000180
+   +020 368 0x00000170
+   +024 499079 0x00079d87
+   +028 1631808 0x0018e640
+   +032 1798599570 0x6b347392
+   +036 0 0x00000000
+   utf16 [b'(\x00A\x00u\x00t\x00o\x00s\x00a\x00v\x00e\x00)\x00 \x00D\x00u\x00b\x00i\x00o\x00u\x00s\x00 \x00P\x00r\x00o\x00v\x00e\x00n\x00a\x00n\x00c\x00e\x00']
+   entropy 8.000
+===== 7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/0 size 7341
+   +000 1447121729 0x56415341
+   +004 2 0x00000002
+   +008 2 0x00000002
+   +012 1 0x00000001
+   +016 0 0x00000000
+   +020 368 0x00000170
+   +024 0 0x00000000
+   +028 7341 0x00001cad
+   +032 1798604011 0x6b3484eb
+   +036 0 0x00000000
+   utf16 [b'P\x00r\x00o\x00f\x00i\x00l\x00e\x00 \x00S\x00e\x00t\x00t\x00i\x00n\x00g\x00s\x00']
+   entropy 4.616
+===== 7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/0 size 2012
+   +000 1447121729 0x56415341
+   +004 2 0x00000002
+   +008 3 0x00000003
+   +012 1 0x00000001
+   +016 0 0x00000000
+   +020 368 0x00000170
+   +024 0 0x00000000
+   +028 2012 0x000007dc
+   +032 1798615425 0x6b34b181
+   +036 0 0x00000000
+   utf16 [b'P\x00l\x00a\x00y\x00e\x00r\x00']
+   entropy 0.469
+===== 7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v25/0 size 493056
+   +000 1447121729 0x56415341
+   +004 2 0x00000002
+   +008 1 0x00000001
+   +012 3 0x00000003
+   +016 384 0x00000180
+   +020 368 0x00000170
+   +024 493022 0x000785de
+   +028 1609568 0x00188f60
+   +032 1798614573 0x6b34ae2d
+   +036 0 0x00000000
+   utf16 [b'D\x00u\x00b\x00i\x00o\x00u\x00s\x00 \x00P\x00r\x00o\x00v\x00e\x00n\x00a\x00n\x00c\x00e\x00']
+   entropy 8.000
+===== 7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v879/0 size 509488
+   +000 1447121729 0x56415341
+   +004 2 0x00000002
+   +008 1 0x00000001
+   +012 3 0x00000003
+   +016 384 0x00000180
+   +020 368 0x00000170
+   +024 509440 0x0007c600
+   +028 1666512 0x00196dd0
+   +032 1798615571 0x6b34b213
+   +036 0 0x00000000
+   utf16 [b'(\x00A\x00u\x00t\x00o\x00s\x00a\x00v\x00e\x00)\x00 \x00H\x00e\x00a\x00d\x00l\x00i\x00n\x00e\x00r\x00s\x00']
+   entropy 8.000
+===== 7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/0 size 7341
+   +000 1447121729 0x56415341
+   +004 2 0x00000002
+   +008 2 0x00000002
+   +012 1 0x00000001
+   +016 0 0x00000000
+   +020 368 0x00000170
+   +024 0 0x00000000
+   +028 7341 0x00001cad
+   +032 1798604011 0x6b3484eb
+   +036 0 0x00000000
+   utf16 [b'P\x00r\x00o\x00f\x00i\x00l\x00e\x00 \x00S\x00e\x00t\x00t\x00i\x00n\x00g\x00s\x00']
+   entropy 4.616
+===== 7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v26/1 size 296
+   hex 06000000dc070000f3c9c5c98c5030fcf482346b000000000000000000000000dc07000050006c0061007900650072000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+===== 7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v24/1 size 296
+   hex 06000000808907005d2cc860c8f96987125a346b00000000007278695b890700a03f180044007500620069006f00750073002000500072006f00760065006e0061006e00630065000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+===== 7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v859/1 size 296
+   hex 06000000b09d0700d70d82d833a158a29273346b000000000072786b879d070040e6180028004100750074006f0073006100760065002900200044007500620069006f00750073002000500072006f00760065006e0061006e006300650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+===== 7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/1 size 296
+   hex 06000000ad1c00007d94b5a308a1ffdeeb84346b000000000000000000000000ad1c0000500072006f00660069006c0065002000530065007400740069006e0067007300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+===== 7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/1 size 296
+   hex 06000000dc07000040f9c4ea1571768381b1346b000000000000000000000000dc07000050006c0061007900650072000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+===== 7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v25/1 size 296
+   hex 0600000000860700a69fd3e48d0801e52dae346b000000000072786bde850700608f180044007500620069006f00750073002000500072006f00760065006e0061006e00630065000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+===== 7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v879/1 size 296
+   hex 0600000030c607008d6e38d03e10726e13b2346b000000000053d08100c60700d06d190028004100750074006f0073006100760065002900200048006500610064006c0069006e006500720073000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+===== 7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/1 size 296
+   hex 06000000ad1c00007d94b5a308a1ffdeeb84346b000000000000000000000000ad1c0000500072006f00660069006c0065002000530065007400740069006e0067007300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+### compression markers in save tree
+    7952987A.bak-20261229/storage/GA412_2020339889 [('aes', 1), ('AES', 1)]
+    7952987A.bak-20261229/storage/GA412_600643400 [('aes', 1), ('AES', 1)]
+   SKIP /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/nr-session.owner [Errno 13] Permission denied: '/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/nr-session.owner'
+    7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v25/0 [('lz4', 1)]
+    7952987A/storage/GA412_2020339889 [('aes', 1), ('AES', 1)]
+    7952987A/storage/GA412_600643400 [('aes', 1), ('AES', 1)]
+### launcher.log 1457369 bytes
+   lines 4180
+   keyword line counts: {'WARN': 51, 'fail': 2}
+   FIRST 3:
+       b'[launcher] Play \xe2\x80\xa2 C:\\Users\\akclark\\source\\repos\\git.vodka.build\\target\\release\\vodka.exe'
+       b'[launcher] GPU: NVIDIA GeForce RTX 4060 Laptop GPU | Arch: ada | VRAM (MiB): 7956 | Driver: 32.0.16.2147 (NVIDIA 621.47)'
+       b'[launcher] Additional GPU: Intel(R) UHD Graphics | Arch: unknown | VRAM (MiB): 128 | Driver: 31.0.101.3425'
+   non-larp_gpu lines: 391
+       b'[launcher] Play \xe2\x80\xa2 C:\\Users\\akclark\\source\\repos\\git.vodka.build\\target\\release\\vodka.exe'
+       b'[launcher] GPU: NVIDIA GeForce RTX 4060 Laptop GPU | Arch: ada | VRAM (MiB): 7956 | Driver: 32.0.16.2147 (NVIDIA 621.47)'
+       b'[launcher] Additional GPU: Intel(R) UHD Graphics | Arch: unknown | VRAM (MiB): 128 | Driver: 31.0.101.3425'
+       b'[launcher] Memory: 32 GB, 2 modules, 2 channels populated, 4800 MT/s'
+       b'[launcher] RAM module: Controller0-ChannelA-DIMM0 | Bank: BANK 0 | 16384 MiB | 4800 MT/s | DDR5'
+       b'[launcher] RAM module: Controller1-ChannelA-DIMM0 | Bank: BANK 0 | 16384 MiB | 4800 MT/s | DDR5'
+       b'[stderr] 2026-12-30T07:01:57.856848Z  INFO vodka: vodka build version="0.9.2" build="VODKA-BUILD-ID:dev;"'
+       b'[stderr] 2026-12-30T07:01:57.857241Z  INFO larp_hle::modules::xmem: xmem: reserved low address space for 32-bit title allocations at the start mb=512'
+       b'[stderr] 2026-12-30T07:01:57.859982Z  INFO vodka::mods: ultrawide on res=1920x1200 patching=true toggled=false hosted=true'
+       b'[stderr] Resolution 1920x1200 requests the built-in VI-Ultrawide patches by outcome. This preset ignores uw-options.ini.'
+       b'[stderr] Mod DiVIne loaded (C:\\Users\\akclark\\source\\repos\\git.vodka.build\\target\\release\\mods\\DiVIne.asi).'
+       b'[stderr] 2026-12-30T07:01:57.863326Z  INFO vodka::mods: mod loaded mod_name=DiVIne path=C:\\Users\\akclark\\source\\repos\\git.vodka.build\\target\\release\\mods\\DiVIne.asi'
+       b'[stdout] build          Series X 1.0.2.1 (b99f876b74d4a77f03af5f878223b27bd647b5c35a79d5decd9f716504239e93)'
+       b'[stderr] 2026-12-30T07:01:58.364969Z  INFO vodka::run: reflections: restored finite Ultra GI ranges in the prepared image'
+       b'[stderr] 2026-12-30T07:01:59.481745Z  INFO larp_hle::modules::dstorage::store: dstorage store: read dir=C:\\Users\\akclark\\AppData\\Roaming\\app.skuza.vodka\\cache\\dstorage entries=56464 mb=7810 bcpack_cap_gb=16 zlib_store="o'
+       b'[stderr] uw: game version 1.0.2.1'
+       b'[stderr] uw: patched the game in memory at 0x7ff8ec090000 (115 patches)'
+       b'[stderr] 2026-12-30T07:01:59.628057Z  INFO larp_loader::console_insn: clzero: patched zeroing loops into native thunks patched=6 stats=false'
+       b'[stdout] mapped at      0x7ff8ec090000 (preferred 0x140000000)'
+       b'[stdout] title          7952987A, storage C:\\Users\\akclark\\AppData\\Roaming\\app.skuza.vodka\\data\\7952987A/storage (2048 MB)'
+       b'[stdout] console        Xbox Series S'
+       b'[stdout] title dll      xboxbvhbuilder.dll at 0x7ff9a9640000'
+       b'[stdout] title dll      amd_fidelityfx_loader_xbox.dll at 0x7ff9b4180000'
+       b'[stdout] title dll      libhttpclient.gdk.dll at 0x7ff950ea0000'
+       b'[stdout] title dll      bink2scarlett.dll at 0x7ff98a390000'
+       b'[stdout] bound          xboxbvhbuilder.dll: 9 hle, 48 host, 0 title, 0 missing'
+       b'[stdout] bound          amd_fidelityfx_loader_xbox.dll: 4 hle, 18 host, 0 title, 0 missing'
+       b'[stdout] bound          libhttpclient.gdk.dll: 27 hle, 171 host, 0 title, 0 missing'
+       b'[stdout] bound          bink2scarlett.dll: 10 hle, 50 host, 0 title, 0 missing'
+       b'[stdout] bound          game_scarlett_master.exe: 97 hle, 418 host, 72 title, 0 missing'
+       b'[stderr] 2026-12-30T07:01:59.727785Z  INFO larp_hle::modules::gameinput::mnk: mouse and keyboard: on, as bindings.ini binds them file=C:\\gta6-staging\\Game\\bindings.ini buttons=20 sensitivity=0.13500000536441803 sprint=Ta'
+       b'[stderr] 2026-12-30T07:01:59.732021Z  INFO larp_hle::modules::gameinput::sdl: host pads: asked SDL to leave PlayStation pads to the HID reader (adaptive triggers, light bar, rumble). LARP_DS_SDL=1 selects SDL in Auto or '
+       b'[stderr] 2026-12-30T07:01:59.855235Z  INFO larp_hle::modules::gameinput::sdl: host pads: from SDL 3.4.20 (C:\\Users\\akclark\\source\\repos\\git.vodka.build\\target\\release\\SDL3.dll)'
+       b'[stdout] prompts        live auto (KBM / PlayStation / Xbox): hook placed'
+       b'[stderr] 2026-12-30T07:01:59.858837Z  INFO larp_hle::modules::gameinput::playstation: adaptive triggers: hooks ready in standby (will activate automatically when a PlayStation pad connects; LARP_DS_TRIGGERS=0 disables)'
+       b"[stderr] 2026-12-30T07:01:59.858899Z  INFO larp_hle::modules::gameinput::playstation: PS5 rumble: the motors get the PS5 build's levels while a PlayStation pad is connected"
+       b'[stderr] 2026-12-30T07:01:59.858939Z  INFO larp_hle::modules::gameinput::haptics: haptics: gain: as on the PS5'
+       b'[stderr] 2026-12-30T07:01:59.858940Z  INFO larp_hle::modules::gameinput::haptics: haptics: engine settings: as on the PS5'
+       b'[stderr] 2026-12-30T07:01:59.859002Z  INFO larp_hle::modules::gameinput::haptics: controller speaker: ready (phone, calls and police radio play on a DualSense; LARP_DS_SPEAKER=both adds the main output, 0 disables)'
+       b'[stderr] 2026-12-30T07:01:59.859274Z  INFO larp_hle::modules::gameinput::haptics: haptics: mixer hook ready in standby (will start automatically when a DualSense connects; LARP_DS_HAPTICS=0 disables)'
+      ... last 20:
+       b'[stderr] 2026-12-30T07:42:55.264433Z  INFO larp_hle::mouselook: mouse aiming: LookInputBlock camera-look lock state changed locked=true'
+       b'[stderr] 2026-12-30T07:42:55.301765Z  INFO larp_hle::mouselook: mouse aiming: LookInputBlock camera-look lock state changed locked=false'
+       b'[stdout] settings       menu: first_person off -> on, at once, by the layer; written to C:\\Users\\akclark\\AppData\\Roaming\\app.skuza.vodka\\data\\7952987A\\settings.ini'
+       b'[stderr] 2026-12-30T07:43:40.900210Z  INFO larp_hle::mouselook: mouse aiming: LookInputBlock camera-look lock state changed locked=true'
+       b'[stderr] 2026-12-30T07:43:42.300874Z  INFO larp_hle::mouselook: mouse aiming: LookInputBlock camera-look lock state changed locked=false'
+       b'[stdout] settings       menu: first_person on -> off, at once, by the layer; written to C:\\Users\\akclark\\AppData\\Roaming\\app.skuza.vodka\\data\\7952987A\\settings.ini'
+       b'[stderr] 2026-12-30T07:44:47.509166Z  INFO larp_hle::mouselook: mouse aiming: LookInputBlock camera-look lock state changed locked=true'
+       b'[stdout] settings       menu: first_person off -> on, at once, by the layer; written to C:\\Users\\akclark\\AppData\\Roaming\\app.skuza.vodka\\data\\7952987A\\settings.ini'
+       b'[stderr] 2026-12-30T07:45:01.177729Z  INFO larp_hle::mouselook: mouse aiming: LookInputBlock camera-look lock state changed locked=false'
+       b'[stdout] settings       menu: first_person on -> off, at once, by the layer; written to C:\\Users\\akclark\\AppData\\Roaming\\app.skuza.vodka\\data\\7952987A\\settings.ini'
+       b'[stderr] 2026-12-30T07:45:25.777267Z  INFO larp_hle::mouselook: mouse aiming: LookInputBlock camera-look lock state changed locked=true'
+       b'[stderr] 2026-12-30T07:45:47.648835Z  INFO larp_hle::mouselook: mouse aiming: LookInputBlock camera-look lock state changed locked=false'
+       b'[stderr] 2026-12-30T07:46:26.066947Z  INFO larp_hle::native_actions: native actions: right-stick minigame context switched active=false context=Inferred control_hash=0xd234fbfa'
+       b'[stderr] 2026-12-30T07:46:26.232733Z  INFO larp_hle::native_actions: native actions: right-stick minigame context switched active=false context=Idle control_hash=0x00000000'
+       b'[stderr] 2026-12-30T07:46:27.267260Z  INFO larp_hle::native_actions: native actions: right-stick minigame context switched active=false context=Inferred control_hash=0xd234fbfa'
+       b'[stderr] 2026-12-30T07:46:28.065385Z  INFO larp_hle::native_actions: native actions: right-stick minigame context switched active=false context=Idle control_hash=0x00000000'
+       b'[stdout] settings       menu: first_person off -> on, at once, by the layer; written to C:\\Users\\akclark\\AppData\\Roaming\\app.skuza.vodka\\data\\7952987A\\settings.ini'
+       b'[stderr] 2026-12-30T07:46:53.817096Z  INFO vodka::hooks: hook: title fence wait counters fast_hits=50986 spin_hits=90 wake_hits=28672 timeout_hits=0 timeouts=31 fallbacks=0'
+       b'[stderr] 2026-12-30T07:47:28.030496Z  INFO larp_hle::mouselook: mouse aiming: LookInputBlock camera-look lock state changed locked=true'
+       b'[stderr] 2026-12-30T07:47:32.799870Z  INFO larp_hle::mouselook: mouse aiming: LookInputBlock camera-look lock state changed locked=false'
+### done

@@ -1,0 +1,276 @@
+=== is vodka running ===
+"Image Name","PID","Session Name","Session#","Mem Usage"
+"vodka.exe","25544","Console","1","11,455,572 K"
+
+=== DiVIne.log FULL (final) ===
+-rwxrwxrwx 1 akclark akclark 2469 Dec 30 16:45 /mnt/c/Users/akclark/source/repos/git.vodka.build/target/release/mods/DiVIne/DiVIne.log
+[     0.00] DiVIne 2.3
+[     0.02] mod shop: 23230 part names, 830 colours, 327 models
+[     0.02] guns: 85 can be customised, 1 without a name
+[     0.02] items: 1627
+[     0.03] markers: 3139 spots, 609 known by item
+[     0.03] locked: 5703 names
+[     0.04] closet: 6186 pieces
+[     0.04] catalogue: 327 vehicles, 2535 people, 289 weapons, 1414 places
+[     0.04] waiting for the game image
+[     0.55] game image at 7FFEC2D80000
+[     0.70] natives: 6810 handlers indexed
+[     0.78] script hook installed
+[   108.62] script TLS slot: 18
+[   112.48] fitness: searched 13312 KB in 0.01 s, 0 and 0 to look at
+[   112.57] unlocks: hooked
+[   112.57] native 09692FFDAAB262AC faulted (C0000005): switched off until restart
+[   112.57] markers: the game had room for 0
+[   113.50] opened: 1D68E3EF 20804B92 6AC4901F
+[   114.52] opened: FB488E67
+[   115.46] native 09692FFDAAB262AC is not available
+[   116.60] opened: 6C8E9CD4 BB7EEDED 3ADB11E6 2891BFCC FDC63D86 BB75EDDF 1DBF68A3 8053CBF3 C6D9590B 04D370A8 813BB5B8 0E0AC767 19129EC4 474DB6D9 9DEE5781 469E81EC B92C5887 B4D6E48E F57F51BF 980126F2 B5FE376F 2429A411 FDE0F9EE
+[   116.60] opened: 853F816F 64957D65 FBC312FD 5B9E0288 65F55E03 5B080184 D0A22D4C 92817186 91E96F1E 7F287FC1 A8D04890 6F326B08 9CD9EBEF 58AA0CBE A7AD0FDA 35FBEA7B 7EC5C8FF 6CD2A519 90676C42 008ED056 CA39875F 298F1645 A43F93F2
+[   116.60] opened: D5998D92 F1BBDA66 E13DE1D8 1E0527B4 26404EC9 2F1E4968 AA4633E9 6A5DE5C5 9B194B6F 17F89863 F0623E2A 8D026B8A D32171B5 BB1B89C4 139E9B12 AFBB1143 D6B40416
+[   118.68] opened: D7979F08 E0FB4976 54B80379
+[   118.70] fitness: searched 13312 KB in 0.01 s, 63 and 63 to look at
+[   119.74] opened: 31DA7953 47094AF7 F27F1787 C24A963E C6558264 42CF9475 E70C60AC D92CA95E A16902B2 FC2EDB2C 644A2F68 062FF891 490134E2 DAC773B8
+[   120.79] opened: 01BAD7D5 381809F8
+[   129.47] fitness: searched 13312 KB in 0.01 s, 63 and 64 to look at
+[   133.50] closet: 0 pieces to add for Jason, 630 there now
+[   135.69] closet: 0 asked for, 0 without a place, wardrobe 630 -> 630
+[   135.69] closet: 0 watches counted as found
+[   135.70] fitness: searched 13312 KB in 0.01 s, 63 and 64 to look at
+[   140.60] fitness: searched 13312 KB in 0.01 s, 63 and 64 to look at
+[   148.10] fitness: searched 13312 KB in 0.01 s, 63 and 64 to look at
+[   157.40] fitness: searched 13312 KB in 0.02 s, 63 and 64 to look at
+[   173.53] fitness: searched 13312 KB in 0.01 s, 63 and 64 to look at
+
+=== DiVIne.log: any revert / closet / dress line ever ===
+7:[     0.04] closet: 6186 pieces
+29:[   133.50] closet: 0 pieces to add for Jason, 630 there now
+30:[   135.69] closet: 0 asked for, 0 without a place, wardrobe 630 -> 630
+31:[   135.69] closet: 0 watches counted as found
+(end)
+
+=== DiVIne.ini current keep_clothes line ===
+2:fitness_keep=1
+3:rest_save=1
+4:keep_clothes=0
+
+=== p50-run.log size / mtime ===
+-rwxrwxrwx 1 akclark akclark 6230341 Dec 30 16:45 /mnt/c/Users/akclark/p50-run.log
+
+=== p50-run.log: clothing / outfit / ped component lines ===
+47:2026-12-31T00:42:14.320454Z  INFO larp_gpu::host: host device: selected hardware adapter name=NVIDIA GeForce RTX 4060 Laptop GPU luid=00000000:00014b27 usage=Gameplay driver_umd=32.0.16.2147 driver_source="CheckInterfaceSupport" nvidia="621.47" vendor=0x10de device=0x28e0 vram_mib=7956 rdna2=false
+95:2026-12-31T00:42:19.789537Z  INFO larp_gpu::texheap: placed textures: host textures cut from D3D12 Memory Allocator's size-segregated pools (top block 32 MiB)
+122:2026-12-31T00:42:21.172764Z  INFO larp_gpu::host: display mode: borderless fullscreen active left=0 top=60 width=1920 height=1080 letterboxed=true topmost=true foreground=true
+(end)
+
+=== p50-run.log tail 40 ===
+2026-12-31T00:45:19.848373Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.865231Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.865249Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.882387Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.882514Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.899262Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.899282Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.915882Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.915904Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.932136Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.932157Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.948477Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.948519Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.965388Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.965412Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.981699Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.981750Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.998401Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:19.998442Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.014841Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.014899Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.017989Z  WARN larp_gpu::host: hitch: frame interval exceeded threshold dt_ms=565.5 present_ms=0.4 dlssfg_ms=0.0 prep_ms=7.6 pre_prep_ms=0.6 gpu_wait_ms=248.1 thin_wait_ms=17.8 reflex_ms=0.0 frame_wait_ms=0.0 heapfeed_ms=0.5 pso_wait_ms=0.0 residency_ms=0.0 copies_ms=0.3 copies_mb=0.17 copyback_ms=0.1 copyback_mb=0.00 fg_lock_ms=0.0 fg_submit_ms=0.0 fg_present_ms=0.0 draws=6828 card_copies=20 card_barriers=40 making=0
+2026-12-31T00:45:20.032141Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.032161Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.048565Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.048588Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.064741Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.064758Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.082271Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.082290Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.099072Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.099110Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.115921Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.115944Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.132481Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.132500Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.149046Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.149166Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.165812Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.165831Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.182377Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+2026-12-31T00:45:20.182398Z  INFO larp_hle::modules::xnetworking: networking: connectivity hint reported to the title hint=ConnectivityHint { level: 3, cost: 0, interface_type: 1, initialized: true, approaching_data_limit: false, over_data_limit: false, roaming: false }
+
+=== VODKA hooks.rs: size + hook registrations ===
+-rwxrwxrwx 1 akclark akclark 124060 Dec 23 11:08 /mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-game/src/hooks.rs
+2644
+8:pub struct Function {
+10:    pub rva: usize,
+13:    pub entry: &'static [u8],
+16:    pub rip_relative: &'static [usize],
+27:pub struct Pieces {
+33:    pub create: Function,
+38:    pub lock: Function,
+42:    pub graphics_root_view: Function,
+43:    pub compute_root_view: Function,
+46:    pub bvh_geometry: Function,
+49:    pub uav_alias: Function,
+52:    pub loads: &'static [Load],
+53:    pub calls: PiecesCalls,
+54:    pub globals: PiecesGlobals,
+59:    pub graphics_address_at: usize,
+60:    pub graphics_size_at: usize,
+61:    pub graphics_dirty_at: usize,
+62:    pub graphics_page_at: usize,
+63:    pub compute_address_at: usize,
+64:    pub compute_size_at: usize,
+65:    pub compute_dirty_at: usize,
+71:pub struct Load {
+72:    pub rva: usize,
+73:    pub old: &'static [u8],
+74:    pub new: &'static [u8],
+79:pub struct PiecesCalls {
+81:    pub alloc_gpu_memory: usize,
+83:    pub free_gpu_memory: usize,
+85:    pub wants_d3d_resource: usize,
+87:    pub check_hresult: usize,
+90:    pub view_pool_alloc: usize,
+92:    pub transient_page_release: usize,
+97:    pub plane_layout: usize,
+99:    pub bits_per_element: usize,
+102:    pub new_rw: usize,
+105:    pub alias_make_views: usize,
+106:    pub alias_views_release: usize,
+107:    pub buffer_release: usize,
+112:pub struct PiecesGlobals {
+116:    pub device: usize,
+117:    pub device_main: usize,
+121:    pub resource_iid: usize,
+122:    pub buffer_desc: usize,
+124:    pub window_a: usize,
+125:    pub window_size: usize,
+126:    pub window_b: usize,
+130:    pub placed_vtable: usize,
+131:    pub vertex_vtable: usize,
+137:pub struct StreamedChunks {
+147:    pub place: Function,
+151:    pub release: Function,
+157:    pub release_map: Function,
+160:    pub window_a: usize,
+161:    pub window_size: usize,
+162:    pub window_b: usize,
+171:    pub vertex_copy_fills: [Function; 3],
+185:pub struct WcHeapWrites {
+190:    pub ring_lock: Function,
+193:    pub unlock: Function,
+196:    pub release: Function,
+201:    pub ring_fill: Function,
+230:    pub taken_rings: [Function; 4],
+247:    pub object_rings: [Function; 1],
+252:    pub buffer_release: Function,
+254:    pub watched_rings: WatchedRings,
+261:pub struct WatchedRings {
+264:    pub rings: &'static [usize],
+265:    /// The thread's flags byte in the title's static TLS block, and the
+267:    pub thread_flags: usize,
+268:    pub thread_mask: u8,
+271:    pub live_counter: usize,
+272:    pub snapshot_counter: usize,
+280:pub struct Viewports {
+282:    pub table: usize,
+283:    pub record: usize,
+287:    pub index: [usize; 2],
+288:    /// The thread's flags in the title's static TLS block.
+289:    pub thread_flags: usize,
+290:    pub thread_mask: u32,
+294:    pub camera: usize,
+
+=== VODKA: where hooks are installed / registered ===
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-game/src/mips.rs:8:use crate::hooks::Function;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-game/src/settings.rs:481:    /// The darker vignette when aiming or moving fast (`apps/larp` `hooks::aim_vignette`).
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/fence.rs:118:            test_hooks::on_rewind_drain_wait();
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/fence.rs:294:            test_hooks::after_fast_load();
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/fence.rs:355:        test_hooks::after_fast_load();
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/fence.rs:360:                test_hooks::before_fast_set_event();
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/fence.rs:437:                test_hooks::before_unlocked_set_signal();
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/fence.rs:843:            let _hook = test_hooks::on_after_fast_load(move || {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/fence.rs:891:            let _hook = test_hooks::on_before_fast_set_event(move || {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/fence.rs:907:            let _hook = test_hooks::on_drain_wait(move || {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/fence.rs:959:                let _hook = test_hooks::on_after_fast_load(move || {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/fence.rs:999:                let _hook = test_hooks::on_after_fast_load(move || {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/fence.rs:1040:            let _hook = test_hooks::on_before_unlocked_set_signal(move || {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/fence.rs:1054:            let _hook = test_hooks::on_drain_wait(move || {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/hostmem.rs:481:/// `larp_game::hooks::Capacities::wc_heap_allocator`), for the line's
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/pager.rs:10://! `hooks::stream_pager`) and they call this module. `xmem_pager_init`
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/firstperson.rs:2://! (`larp_game::hooks::FirstPerson`): the settings' `first_person`, its
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/playstation.rs:853:pub(super) fn install_hook(exact: bool) {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/playstation.rs:958:    // SAFETY: the slot held this function until [`install_hook`] replaced it.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput.rs:269:        playstation::install_hook(exact);
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/population.rs:1://! Live crowd/traffic population scaling (`larp_game::hooks::Population`) for
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/rainrange.rs:20://! their table: `larp_game::hooks::RainHeightRange`.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/rainrange.rs:25:use larp_game::hooks::RainHeightRange;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/settings.rs:38:use larp_game::hooks::SettingsManager;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/settings.rs:991:    use larp_game::hooks::SettingsManager;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/spatial_fallback.rs:2://! initializer (`larp_game::hooks::SpatialAudioInit`, `0x1E7_F580` on 1.0.2.1).
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/spatial_fallback.rs:47:/// Installs the detour for [`larp_game::hooks::SpatialAudioInit`] before any
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/spatial_fallback.rs:55:    spec: &larp_game::hooks::SpatialAudioInit,
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-loader/src/lib.rs:60:pub use hooks::watchdog_heartbeat;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/copyback.rs:44:use larp_game::hooks::{CallSite, CopyBack, Function};
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/copyback.rs:115:            let block = crate::hooks::title_tls_block();
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/copyback.rs:602:    let Some(c) = larp_game::hooks::hooks(blake3_hex).and_then(|h| h.copy_back) else {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/heap_events.rs:5://! for the build is `larp_game::hooks::HeapEvents`. What the feed does
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/heap_events.rs:13:use larp_game::hooks::{Function, HeapEvents, ViewItems};
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/heap_events.rs:1660:    let Some(events) = larp_game::hooks::hooks(blake3_hex).and_then(|h| h.heap_events) else {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks/stream_speed.rs:94:    let Some((f, m)) = larp_game::hooks::hooks(hash).and_then(|h| h.stream_speed.zip(h.mip_counts)) else {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:36:    let Some(hook) = larp_game::hooks::hooks(blake3_hex).and_then(|h| h.fence_wait) else {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:195:/// (`larp_game::hooks::SpatialAudioInit`) to diagnose COM failures on the
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:199:    let Some(spec) = larp_game::hooks::hooks(blake3_hex).and_then(|h| h.spatial_audio_init.as_ref()) else {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:223:    let Some(p) = larp_game::hooks::hooks(blake3_hex).and_then(|h| h.audio_mix_unlock) else {
+
+=== VODKA: game function name table (_q suffixed) ===
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/copyback.rs:609:        ("tex_rtgt_cpu_view_init_q", &c.view_init, view_init as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/copyback.rs:610:        ("tex_water_query_cpu_views_setup_q", &c.views_setup, views_setup as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/copyback.rs:611:        ("tex_water_uav_target_create_cpu_view_q", &c.target_create, target_create as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/copyback.rs:612:        ("tex_water_targets_a_clear_cpu_q", &c.targets_a_clear, targets_a_clear as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/copyback.rs:613:        ("gctx_copy_from_texture_memory_q", &c.copy_from_texture, copy_from_texture as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/copyback.rs:614:        ("tex_readback_item_free_copy_dest_q", &c.free_copy_dest, free_copy_dest as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/copyback.rs:662:            ("tex_water_region_map_sample_q", &c.region_sample, region_sampled as *const () as usize, &REGION_SAMPLE),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/copyback.rs:664:            ("tex_water_query_sample_set_a_q", &c.set_a_sample, set_a_sampled as *const () as usize, &SET_A_SAMPLE),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/heap_events.rs:1674:            "frame_gpuqueue_discard_batch_items_q",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/heap_events.rs:1679:        ("gctx_kick_q", &e.kick, kicking as *const () as usize, KICK),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/heap_events.rs:1681:        ("cctx_kick_async_q", &e.kick_async, kicking_async as *const () as usize, KICK_ASYNC),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/heap_events.rs:1684:        ("gbuf_material_cb_instances_create_q", &e.material_create, material_created as *const () as usize, MATERIAL_CREATE),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/heap_events.rs:1685:        ("gbuf_material_set_cb_param_q", &e.material_set_param, material_param_set as *const () as usize, MATERIAL_SET_PARAM),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/heap_events.rs:1687:            "gbuf_material_copy_param_q",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/heap_events.rs:1693:            "gbuf_material_set_texture_index_q",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/heap_events.rs:1699:            "gbuf_material_rebuild_texture_indices_q",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/heap_events.rs:1704:        ("gbuf_material_bind_instances_q", &e.material_bind, material_binding as *const () as usize, MATERIAL_BIND),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/heap_events.rs:1705:        ("gpupool_record48_rebuild_q", &e.record_rebuild, record_rebuilt as *const () as usize, RECORD_REBUILD),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:963:        ("gbuf_vertex_copy_fill_q", vertex_copy_filled_0 as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:964:        ("gbuf_vertex_copy_fill_from_editor_q", vertex_copy_filled_1 as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:965:        ("gbuf_vertex_copy_fill_b_q", vertex_copy_filled_2 as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:982:        ("xmem_stream_free_single_chunk_q", &chunks.release, chunk_released as *const () as usize, &RELEASE),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:983:        ("xmem_resource_map_release_q", &chunks.release_map, map_released as *const () as usize, &RELEASE_MAP),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:1237:        ("xmem_readback_item_alloc_dest_q", p.readback_dest, readback_dest as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:1441:        ("frame_game_state_ingame_tick_q", hooks.and_then(|h| h.ingame_tick), ingame_ticking as *const () as usize, &INGAME_TICK, NO_TICK),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:1686:        ("desc_global_table_bind_gfx_q", global_table_bound_gfx as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:1687:        ("desc_global_table_bind_compute_q", global_table_bound_compute as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:3495:    let eligible = ("tex_mip_request_eligible_q", &m.eligible, mip_eligible as *const () as usize);
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:3501:        ("tex_mip_job_add_entry_q", &m.add_entry, mip_add_entry as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:3503:        ("tex_stream_records_expire_q", &m.expire, mip_expire as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:3505:        ("tex_stream_record_init_q", &m.record_init, mip_record_init as *const () as usize),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:3738:        ("aud_speech_line_play_q", s.line_play, speech_line_play as *const () as usize, &LINE_PLAY),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:3739:        ("aud_speech_prepare_sound_q", s.prepare_sound, speech_prepare_sound as *const () as usize, &PREPARE_SOUND),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/hooks.rs:3740:        ("aud_speech_prepare_with_dsp_q", s.prepare_with_dsp, speech_prepare_with_dsp as *const () as usize, &PREPARE_WITH_DSP),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/mips.rs:2473:    ("tex_cpu_view_fill_rgba8_256x128_q", fill0),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/mips.rs:2474:    ("tex_cpu_view_fill_heightmap_bc7_q", fill1),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/mips.rs:2475:    ("tex_cpu_view_fill_watersystemheightmap_q", fill2),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/mips.rs:2476:    ("tex_cpu_view_fill_efc05bbf_q", fill3),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/mips.rs:2477:    ("tex_cpu_view_fill_9eaefcc6_q", fill4),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/mips.rs:2478:    ("tex_cpu_view_fill_98d5b7cd_q", fill5),
+(end)

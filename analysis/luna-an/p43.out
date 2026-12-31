@@ -1,0 +1,34 @@
+=== A. kill every vodka/larp process ===
+"vodka-launcher.exe","26724","Console","1","41,472 K"
+"vodka.exe","28460","Console","1","6,601,812 K"
+"vodka.exe","37556","Console","1","4,489,436 K"
+ERROR: Invalid argument/option - '//F'.
+Type "TASKKILL /?" for usage.
+ERROR: Invalid argument/option - '//F'.
+Type "TASKKILL /?" for usage.
+--- survivors:
+"vodka-launcher.exe","26724","Console","1","41,472 K"
+"vodka.exe","28460","Console","1","6,603,760 K"
+"vodka.exe","37556","Console","1","4,505,072 K"
+=== B. memory before launch ===
+=== C. launch ONE instance ===
+INFO: scheduled task "VodkaHeadless" is currently running.
+SUCCESS: Attempted to run the scheduled task "VodkaHeadless".
+=== D. process + memory ===
+"vodka-launcher.exe","26724","Console","1","41,344 K"
+"vodka.exe","28460","Console","1","6,964,436 K"
+"vodka.exe","37556","Console","1","1,872,392 K"
+vodka processes: 3
+=== E. dstorage opened this time? ===
+dstorage "cannot be opened" : === F. pipeline backlog: first vs last, and worker throttle ===
+=== G. network: sockets for EVERY vodka pid ===
+pids: 26724 28460 37556 
+--- pid 26724: 0 sockets
+--- pid 28460: 0 sockets
+--- pid 37556: 0 sockets
+=== H. the instrumentation lines ===
+looked up a name      : security information  : may reach the host    : === I. fps / draws / copies ===
+=== J. WARN/ERROR this run ===
+log bytes: 
+(end p43)
+/mnt/c/Users/akclark/p43.sh: line 62: /mnt/c/Users/akclark/p43-run.log: No such file or directory

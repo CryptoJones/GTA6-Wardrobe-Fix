@@ -1,0 +1,268 @@
+=== A. repo files matching httpclient ===
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/files.rs
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xasync.rs
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/crash.rs
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/tests_evidence.rs
+
+=== B. repo files matching libhttp ===
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/files.rs
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xasync.rs
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/crash.rs
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/tests_evidence.rs
+
+=== C. any file (any ext) mentioning HttpOpenRequest/HttpSendRequest/HttpQueryInfo ===
+/mnt/c/Users/akclark/source/repos/git.vodka.build/target/release/mfg/MFGUnlocker.dll
+
+=== D. title dll list in repo ===
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/run.rs:465:    const DLL: &str = "xboxbvhbuilder";
+/mnt/c/Users/akclark/source/repos/git.vodka.build/apps/larp/src/run.rs:515:    const DLL: &str = "amd_fidelityfx_loader_xbox";
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/dlss.rs:5://! `amd_fidelityfx_loader_xbox.dll`; `apps/larp` puts [`create_context`],
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/ffx.rs:2://! `amd_fidelityfx_loader_dx12.dll` and the effect libraries beside it
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/ffx.rs:3://! (`amd_fidelityfx_upscaler_dx12.dll`, `amd_fidelityfx_framegeneration_dx12.dll`),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/ffx.rs:277:/// violation reading 0 in `amd_fidelityfx_framegeneration_dx12.dll`, with
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/ffx.rs:370:        .ok_or("LARP_FSR_PATH unset (the folder of amd_fidelityfx_loader_dx12.dll)")?;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-gpu/src/ffx.rs:371:    let path = format!(r"{}\amd_fidelityfx_loader_dx12.dll", folder.trim_end_matches(['\\', '/']));
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/mouselook.rs:244:        && loader("amd_fidelityfx_loader_xbox_original.dll")
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/mouselook.rs:245:            .zip(loader("amd_fidelityfx_loader_xbox.dll"))
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/mouselook.rs:2468:        put("amd_fidelityfx_loader_xbox.dll", "theirs");
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/mouselook.rs:2471:        put("amd_fidelityfx_loader_xbox_original.dll", "");
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/mouselook.rs:2473:        put("amd_fidelityfx_loader_xbox_original.dll", "the game's");
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/mouselook.rs:2476:        put("amd_fidelityfx_loader_xbox.dll", "the game's");
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/mods.rs:210:        || ["nvngx_dlss", "libxess", "sl.", "amd_fidelityfx_"]
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/crash.rs:146:    Rule("frame-gen", |e| e.code == ACCESS && matches!(e.module, Some("nvwgf2umx.dll" | "sl.interposer.dll" | "mfgunlocker.dll" | "amd_fidelityfx_framegeneration_dx12.dll")), Likely, "The crash occurred in a graphics driver or frame generation component.", &[FRAME_GEN, SYSTEM]),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/crash.rs:373:        let fault = "larp: unhandled exception 0xc0000005 at amd_fidelityfx_framegeneration_dx12.dll+0x29ae (read 0x0)";
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/crash.rs:376:        assert_eq!(crash.faulting_module.as_deref(), Some("amd_fidelityfx_framegeneration_dx12.dll"));
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/crash.rs:379:        let stack = [other, "  #1  amd_fidelityfx_framegeneration_dx12.dll+0x29ae"];
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/diagnose.rs:442:            } else if module == "amd_fidelityfx_framegeneration_dx12.dll" {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/diagnose.rs:595:mod fidelityfx_tests {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/diagnose.rs:601:        let fault = "larp: unhandled exception 0xc0000005 at amd_fidelityfx_framegeneration_dx12.dll+0x29ae (read 0x0)";
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/diagnose.rs:605:        let stack = "larp: unhandled exception 0xc0000005 at other.dll+0x10\n#1 amd_fidelityfx_framegeneration_dx12.dll+0x29ae";
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/environment.rs:13:    let original = game_dir.join("amd_fidelityfx_loader_xbox_original.dll");
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/environment.rs:14:    let active = game_dir.join("amd_fidelityfx_loader_xbox.dll");
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/environment.rs:374:        "amd_fidelityfx_loader_dx12.dll",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/tests_contract.rs:215:        ("fsr", "amd_fidelityfx_loader_dx12.dll"),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/tests_launch.rs:59:    let original = game.join("amd_fidelityfx_loader_xbox_original.dll");
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/tests_launch.rs:60:    let loader = game.join("amd_fidelityfx_loader_xbox.dll");
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/tests_launch.rs:100:        "amd_fidelityfx_loader_xbox_original.dll",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/process/tests_launch.rs:101:        "amd_fidelityfx_loader_xbox.dll",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/runtimes/tests_contract.rs:32:            "amd_fidelityfx_loader_dx12.dll amd_fidelityfx_upscaler_dx12.dll amd_fidelityfx_framegeneration_dx12.dll",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/runtimes.rs:269:                "amd_fidelityfx_loader_dx12.dll",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/runtimes.rs:274:                "amd_fidelityfx_upscaler_dx12.dll",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/launcher/src-tauri/src/runtimes.rs:279:                "amd_fidelityfx_framegeneration_dx12.dll",
+
+=== E. xgamesave.rs head (first 120 lines) ===
+//! XGameSave: the user's game saves, kept on the host under the title's
+//! data directory, next to persistent local storage (`runtime::Title::
+//! saves`), never in the cache. A provider is a folder per user and
+//! service configuration, a container a folder in it.
+//!
+//! An update is all or nothing, as documented: each one writes a complete
+//! new version of the container (`v<N>.new/`, unchanged blobs hard-linked
+//! from the previous version), flushed to disk, and one directory rename
+//! commits it (`v<N>`); the highest committed version is the container.
+//! A crash leaves the old version or the new one, never a mix; leftovers
+//! are removed on sight. Deleting a container renames it away first.
+//!
+//! Names are exact: a version's `manifest` holds the container's name, its
+//! display name and the blob names (blob `i` is the file `i`), so case,
+//! characters the host forbids, reserved device names and length never
+//! reach a file name. A container's folder is its name made safe (and
+//! shortened) plus a hash of the exact name, so names differing only in
+//! case get different folders. Offline there is no cloud copy, so nothing
+//! ever needs a sync.
+#![allow(clippy::not_unsafe_ptr_arg_deref)]
+
+use std::ffi::{CString, c_char, c_void};
+use std::io::Write as _;
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, LazyLock};
+
+use super::xasync::{self, AsyncBlock, E_INVALIDARG};
+use super::xgameruntime::{
+    Guid, HRESULT, Interface, Methods, Object, S_OK, add_ref, missing, put, text,
+};
+use super::{storage, xuser};
+use crate::runtime;
+
+mod layout;
+mod order;
+#[cfg(test)]
+mod async_tests;
+#[cfg(test)]
+mod read_tests;
+use layout::{BLOB_COUNT, MANIFEST, QUOTA, container_dir, file_name, legacy_name, linked, manifest, version_number};
+
+pub const PROVIDER: Guid = Guid::new(
+    0x704c_3f58,
+    0xe629,
+    0x4cc2,
+    [0xb1, 0x97, 0x30, 0x51, 0x1b, 0x99, 0x6f, 0xe2],
+);
+/// As the title (2026) asks for it; every slot it calls takes
+/// the public API's arguments in the same order as under the provider's
+/// own id (older titles).
+pub const IID_2026: Guid = Guid::new(
+    0x1bff_f3af,
+    0xf14a,
+    0x40a3,
+    [0x8e, 0x35, 0x9a, 0xda, 0x90, 0x65, 0x93, 0xf9],
+);
+
+pub static OBJECT: Object = Object::new("game save", &VTABLE);
+pub const INTERFACES: &[Interface] =
+    &[(PROVIDER, PROVIDER, &OBJECT), (PROVIDER, IID_2026, &OBJECT)];
+
+// The public API's error codes.
+pub const INVALID_CONTAINER_NAME: HRESULT = 0x8083_0001_u32 as i32;
+pub const NO_ACCESS: HRESULT = 0x8083_0002_u32 as i32;
+pub const OUT_OF_LOCAL_STORAGE: HRESULT = 0x8083_0003_u32 as i32;
+pub const UPDATE_TOO_BIG: HRESULT = 0x8083_0005_u32 as i32;
+pub const QUOTA_EXCEEDED: HRESULT = 0x8083_0006_u32 as i32;
+pub const BUFFER_TOO_SMALL: HRESULT = 0x8083_0007_u32 as i32;
+pub const BLOB_NOT_FOUND: HRESULT = 0x8083_0008_u32 as i32;
+
+/// What one update may write in all, as documented.
+const MAX_UPDATE: usize = 16 << 20;
+static SAVES: LazyLock<Arc<order::Order>> = LazyLock::new(Arc::default);
+
+fn saves_lock() -> order::Turn<'static> {
+    SAVES.enter()
+}
+
+pub(super) fn flush_on_console_event() {
+    if !SAVES.flush(std::time::Duration::from_secs(3)) {
+        tracing::warn!("game save: console close timed out waiting for pending updates");
+    }
+}
+
+/// Allow accepted commits a shared grace period across orderly exit paths.
+/// A stalled writer can leave a .new directory. The previous committed
+/// version stays readable until the atomic rename publishes its replacement.
+pub(crate) fn shutdown() {
+    const GRACE: std::time::Duration = std::time::Duration::from_secs(3);
+    if !SAVES.shutdown(GRACE) {
+        tracing::warn!(
+            operation = "shutdown",
+            category = "commit_timeout",
+            "game save: shutdown grace expired, pending updates may be lost"
+        );
+    }
+}
+
+// Discovery and quota checks can revisit the same bad slot on every poll.
+// Warn once per failure site. Only log fixed labels, ErrorKind and public codes.
+macro_rules! save_warning {
+    ($operation:literal, $category:expr $(, $hr:expr)?) => {{
+        use std::sync::atomic::{AtomicBool, Ordering};
+        static REPORTED: AtomicBool = AtomicBool::new(false);
+        if !REPORTED.swap(true, Ordering::Relaxed) {
+            tracing::warn!(
+                operation = $operation,
+                category = %$category,
+                $(hresult = format_args!("0x{:08X}", $hr as u32),)?
+                "game save: operation failed"
+            );
+        }
+    }};
+}
+
+/// Documented: the path part (up to the last `/`) letters, digits, `_` and
+/// `/`; the file part letters, digits, `_`, `.` and `-`, not empty, not
+/// ending in `.`, no `..`; 256 characters at most.
+fn valid_container(name: &str) -> bool {
+    let (path, file) = name.rsplit_once('/').unwrap_or(("", name));
+
+=== F. xgamesave dir ===
+total 48
+drwxrwxrwx 1 akclark akclark   512 Dec 23 11:08 .
+drwxrwxrwx 1 akclark akclark   512 Dec 23 11:08 ..
+-rwxrwxrwx 1 akclark akclark 10340 Dec 23 11:08 async_tests.rs
+-rwxrwxrwx 1 akclark akclark  7924 Dec 23 11:08 layout.rs
+-rwxrwxrwx 1 akclark akclark 17319 Dec 23 11:08 order.rs
+-rwxrwxrwx 1 akclark akclark  7105 Dec 23 11:08 read_tests.rs
+
+=== G. save_import.rs head ===
+//! Import a whole save tree on the destination volume. Only the final two
+//! renames touch active saves. A failed second rename rolls the first one back.
+
+use std::{
+    collections::BTreeMap,
+    fs, io,
+    path::{Path, PathBuf},
+    time::SystemTime,
+};
+
+use anyhow::{Context, Result, bail, ensure};
+
+// Share the runtime's read-only layout parser. Discovery cannot prune saves.
+#[allow(dead_code)]
+#[path = "../../../crates/larp-hle/src/modules/xgamesave/layout.rs"]
+pub(crate) mod save_layout;
+
+pub(crate) const TITLE: &str = "7952987A";
+
+// The game shows only the saves of its own profile and configuration.
+const PROFILE: &str = "0009000000000001";
+const CONFIGURATION: &str = "00000000-0000-0000-0000-00007952987a";
+// It copies this one over at its start while its own configuration is empty.
+const OLD_CONFIGURATION: &str = "00000000-0000-0000-0000-000000000000";
+
+use save_layout::linked;
+use serde::{Deserialize, Serialize};
+
+mod backup;
+pub(crate) mod commands;
+pub(crate) use backup::before_update;
+
+const IMPORT_BUSY: &str = "Stop the current operation before importing saves.";
+const SAVE_BUSY: &str = "Stop the current operation before changing saves.";
+const NOT_EMPTY: &str = "The data folder in use already has saves. Nothing was imported.";
+
+enum Reason {
+    Manual,
+    Import(String),
+    Restore,
+    Update(String),
+}
+
+impl Reason {
+    fn description(&self) -> String {
+        match self {
+            Self::Manual => "Manual backup".into(),
+            Self::Import(source) => format!("Before import from {source}"),
+            Self::Restore => "Before restore".into(),
+            Self::Update(version) => format!("Before update to v{version}"),
+        }
+    }
+
+    fn collision(&self) -> &'static str {
+        match self {
+            Self::Import(_) => "Backup already exists. Please retry the import.",
+            _ => "Backup already exists. Please retry.",
+        }
+    }
+}
+
+pub(crate) fn plain_dir(path: &Path) -> bool {
+    fs::symlink_metadata(path).is_ok_and(|m| m.is_dir() && !linked(&m))
+}
+
+fn data_file(path: &Path) -> bool {
+    fs::symlink_metadata(path).is_ok_and(|m| m.is_file() && !linked(&m) && m.len() > 0)
+}
+
+// Discovery is best effort. Import separately requires every entry to copy.
+fn entries(dir: &Path) -> impl Iterator<Item = fs::DirEntry> {
+    fs::read_dir(dir).into_iter().flatten().flatten()
+}
+
+fn modified_seconds(path: &Path) -> Option<u64> {
+    fs::metadata(path)
+        .ok()?
+        .modified()
+        .ok()?
+        .duration_since(SystemTime::UNIX_EPOCH)
+
+=== H. grep repo for 'compress' / codec names ===
+
+=== I. Cargo.toml dependencies (compression-related) ===

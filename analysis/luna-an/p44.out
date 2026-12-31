@@ -1,0 +1,58 @@
+=== A. kill every vodka/larp process ===
+"vodka-launcher.exe","26724","Console","1","41,344 K"
+"vodka.exe","28460","Console","1","6,897,956 K"
+"vodka.exe","37556","Console","1","2,076,616 K"
+SUCCESS: The process with PID 39200 (child process of PID 28460) has been terminated.
+SUCCESS: The process with PID 28460 (child process of PID 26724) has been terminated.
+SUCCESS: The process with PID 37556 (child process of PID 39492) has been terminated.
+SUCCESS: The process with PID 37344 (child process of PID 28344) has been terminated.
+SUCCESS: The process with PID 34232 (child process of PID 28344) has been terminated.
+SUCCESS: The process with PID 33672 (child process of PID 28344) has been terminated.
+SUCCESS: The process with PID 33812 (child process of PID 28344) has been terminated.
+SUCCESS: The process with PID 29716 (child process of PID 28344) has been terminated.
+SUCCESS: The process with PID 28344 (child process of PID 26724) has been terminated.
+ERROR: The process with PID 28460 (child process of PID 26724) could not be terminated.
+Reason: There is no running instance of the task.
+SUCCESS: The process with PID 26724 (child process of PID 13248) has been terminated.
+--- survivors:
+=== B. memory before launch ===
+=== C. launch ONE instance ===
+SUCCESS: The scheduled task "VodkaHeadless" has been terminated successfully.
+SUCCESS: Attempted to run the scheduled task "VodkaHeadless".
+=== D. process + memory ===
+"vodka.exe","3640","Console","1","7,530,404 K"
+vodka processes: 1
+=== E. dstorage opened this time? ===
+2026-12-30T11:44:09.227427Z  INFO larp_hle::modules::dstorage::store: dstorage store: read dir=C:\Users\akclark\AppData\Roaming\app.skuza.vodka\cache\dstorage entries=57351 mb=7932 bcpack_cap_gb=16 zlib_store="off" zlib_mb=0 zlib_cap_mb=0
+2026-12-30T11:44:19.679904Z  INFO larp_hle::modules::dstorage: dstorage: workers workers=8 requested=8 burst=0 burst_pending_reads=None parallelism=24 ecores=8 ram_gib=Some(31) topology_v2=false barrier_prio=true land_protect=true shield=true
+2026-12-30T11:44:19.960379Z  INFO larp_hle::modules::dstorage::inflate_cache: dstorage: decoded zlib working set mb=512
+2026-12-30T11:44:19.962445Z  INFO larp_hle::modules::dstorage: dstorage: zlib streams inflated with libdeflate 1.27 (set LARP_INFLATE=zlib for zlib-rs)
+dstorage "cannot be opened" : 0
+=== F. pipeline backlog: first vs last, and worker throttle ===
+102105 being made
+0 being made
+2026-12-30T11:44:19.913949Z  INFO larp_gpu::pipeline::make: host pipeline workers: admission workers=8 ceiling=8 avail_phys_mb=Some(18748) cause="fitted at start"
+2026-12-30T11:44:19.915539Z  INFO larp_gpu::pipeline::make: host pipeline workers: in-world concurrency cap in_world_cap=3 logical=24
+2026-12-30T11:44:20.192861Z  INFO larp_gpu::pipeline::make: host pipeline workers: warm start, more until the startup queue is drained added=6 workers=14 headroom_mb=Some(18498)
+=== G. network: sockets for EVERY vodka pid ===
+pids: 3640 
+--- pid 3640: 0 sockets
+=== H. the instrumentation lines ===
+looked up a name      : 1
+      1  INFO larp_hle::modules::net: net: the title looked up a name host=luna
+security information  : 0
+may reach the host    : 2
+2026-12-30T11:44:19.662921Z  INFO larp_hle::modules::xnetworking: networking: the title may reach the host network net=true setting="unset"
+2026-12-30T11:44:28.076268Z  INFO larp_hle::modules::net: net: the title may reach the host network net=true setting="unset"
+=== I. fps / draws / copies ===
+2026-12-30T11:46:38.050321Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (0.2 ms preparing: copies 0.0 ms 0.0 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 12 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=0.0/frame card_barriers=0.0/frame
+2026-12-30T11:46:43.118281Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (0.3 ms preparing: copies 0.0 ms 0.0 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 16 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=0.0/frame card_barriers=0.0/frame
+2026-12-30T11:46:48.185824Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (0.3 ms preparing: copies 0.0 ms 0.0 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 1 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=0.0/frame card_barriers=0.0/frame
+2026-12-30T11:46:53.285453Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (0.2 ms preparing: copies 0.0 ms 0.0 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 1 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=0.0/frame card_barriers=0.0/frame
+2026-12-30T11:46:58.385637Z  INFO larp_gpu::host: 30.0 fps, 33.3 ms/frame (0.3 ms preparing: copies 0.0 ms 0.0 MB; 0.0 ms on the GPU; 0.0 ms copying back 0.0 MB), 1 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; card_copies=0.0/frame card_barriers=0.0/frame
+=== J. WARN/ERROR this run ===
+      1  WARN larp_gpu::descriptor::host: host view heap: title slots past 606782 read a null slot count=1245184 end=606782
+      1  WARN larp_gpu::pipeline::host::builder: host root signature: retrying over-budget layout shaders=[vertex be95f8efecafdd27, pixel 90a13582d5123d22] root_dwords=66 next=Pixel
+      1  WARN larp_hle::modules::kernel: host DLL: outside the host policy, refused dll="rpcrt4.dll"
+log bytes: 5217683
+(end p43)

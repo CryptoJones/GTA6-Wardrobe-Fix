@@ -1,0 +1,1266 @@
+=== A. how does vodka set its log level? ===
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:3://! Filter with `LARP_LOG` (falls back to `RUST_LOG`), e.g.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:55:use tracing_subscriber::fmt::MakeWriter;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:57:use tracing_subscriber::EnvFilter;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:58:use tracing_subscriber::filter::LevelFilter;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:59:use tracing_subscriber::layer::SubscriberExt;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:60:use tracing_subscriber::util::SubscriberInitExt;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:63:const CAP: LevelFilter = if cfg!(feature = "diagnostics") {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:64:    LevelFilter::TRACE
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:66:    LevelFilter::INFO
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:79:        .or_else(|_| std::env::var("RUST_LOG"))
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:81:        .and_then(|v| EnvFilter::try_new(v).ok())
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:82:        .unwrap_or_else(|| EnvFilter::new(DEFAULT));
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:474:fn subscriber(filter: EnvFilter, path: Option<&Path>) -> impl tracing::Subscriber + Send + Sync {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:479:    filter: EnvFilter,
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:482:    tracing_subscriber::registry().with(CAP).with(filter).with(
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:483:        tracing_subscriber::fmt::layer()
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:500:        let sub = subscriber(EnvFilter::new("warn"), Some(&path));
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:518:            let sub = subscriber(EnvFilter::new("info"), dest);
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-core/src/logging.rs:594:        let sub = with_writer(EnvFilter::new("info"), writer);
+
+=== B. Player v26 (backup tree) vs v31 (live tree) ===
+--- Player: bak [(26, 2012)]  live [(31, 2012)]
+    comparing v26 (2012) -> v31 (2012)
+    common prefix=32 (0x20)  common suffix=1571
+    -- OLD 0x170..0x200 --
+      0170  10 00 00 00 03 00 00 00 38 a4 e0 95 be 00 00 00   ........8.......
+      0180  1c 00 00 00 c8 00 00 00 00 0c 00 00 bf 00 00 00   ................
+      0190  1c 00 00 00 e6 00 00 00 20 00 00 00 cc 00 00 00   ........ .......
+      01A0  00 42 00 00 d8 00 00 00 00 00 40 00 b0 04 00 00   .B........@.....
+      01B0  01 00 00 00 60 04 00 00 07 00 00 00 61 04 00 00   ....`.......a...
+      01C0  ff df 7e ff 62 04 00 00 03 00 00 00 63 04 00 00   ..~.b.......c...
+      01D0  00 00 00 00 64 04 00 00 00 00 00 00 aa 00 00 00   ....d...........
+      01E0  ff ff ff ff 57 04 00 00 01 00 00 00 e8 00 00 00   ....W...........
+      01F0  00 00 40 01 d4 00 00 00 01 00 00 00 00 00 00 00   ..@.............
+    -- NEW 0x170..0x200 --
+      0170  10 00 00 00 03 00 00 00 02 88 ba 20 be 00 00 00   ........... ....
+      0180  1c 00 00 00 c8 00 00 00 00 0c 00 00 bf 00 00 00   ................
+      0190  1c 00 00 00 e6 00 00 00 20 00 00 00 cc 00 00 00   ........ .......
+      01A0  00 42 00 00 d8 00 00 00 00 00 40 00 b0 04 00 00   .B........@.....
+      01B0  01 00 00 00 60 04 00 00 0e 00 00 00 61 04 00 00   ....`.......a...
+      01C0  ff df 7e ff 62 04 00 00 03 00 00 00 63 04 00 00   ..~.b.......c...
+      01D0  00 00 00 00 64 04 00 00 00 00 00 00 aa 00 00 00   ....d...........
+      01E0  ff ff ff ff 57 04 00 00 01 00 00 00 e8 00 00 00   ....W...........
+      01F0  00 00 40 01 d4 00 00 00 01 00 00 00 00 00 00 00   ..@.............
+    differing byte count=11  first 64: ['0x20', '0x21', '0x160', '0x161', '0x162', '0x163', '0x178', '0x179', '0x17a', '0x17b', '0x1b8']
+--- SettingsProfileSettings: bak [(42, 7341)]  live [(42, 7341)]
+    comparing v42 (7341) -> v42 (7341)
+    common prefix=7341 (0x1CAD)  common suffix=0
+    -- OLD 0x170..0x200 --
+      0170  7b 0d 0a 09 22 24 30 78 38 63 31 63 33 39 34 38   {..."$0x8c1c3948
+      0180  22 3a 20 7b 0d 0a 09 09 22 24 30 78 31 31 34 31   ": {...."$0x1141
+      0190  64 34 34 33 22 3a 20 36 2c 0d 0a 09 09 22 24 30   d443": 6,...."$0
+      01A0  78 31 31 32 62 35 38 30 33 22 3a 20 30 2c 0d 0a   x112b5803": 0,..
+      01B0  09 09 22 24 30 78 62 38 30 63 36 61 65 38 22 3a   .."$0xb80c6ae8":
+      01C0  20 7b 0d 0a 09 09 09 22 24 76 22 3a 20 32 2e 30    {....."$v": 2.0
+      01D0  2c 0d 0a 09 09 09 22 24 30 78 31 31 34 31 64 34   ,....."$0x1141d4
+      01E0  34 33 22 3a 20 36 2c 0d 0a 09 09 09 22 24 30 78   43": 6,....."$0x
+      01F0  31 31 32 62 35 38 30 33 22 3a 20 32 2c 0d 0a 09   112b5803": 2,...
+    -- NEW 0x170..0x200 --
+      0170  7b 0d 0a 09 22 24 30 78 38 63 31 63 33 39 34 38   {..."$0x8c1c3948
+      0180  22 3a 20 7b 0d 0a 09 09 22 24 30 78 31 31 34 31   ": {...."$0x1141
+      0190  64 34 34 33 22 3a 20 36 2c 0d 0a 09 09 22 24 30   d443": 6,...."$0
+      01A0  78 31 31 32 62 35 38 30 33 22 3a 20 30 2c 0d 0a   x112b5803": 0,..
+      01B0  09 09 22 24 30 78 62 38 30 63 36 61 65 38 22 3a   .."$0xb80c6ae8":
+      01C0  20 7b 0d 0a 09 09 09 22 24 76 22 3a 20 32 2e 30    {....."$v": 2.0
+      01D0  2c 0d 0a 09 09 09 22 24 30 78 31 31 34 31 64 34   ,....."$0x1141d4
+      01E0  34 33 22 3a 20 36 2c 0d 0a 09 09 09 22 24 30 78   43": 6,....."$0x
+      01F0  31 31 32 62 35 38 30 33 22 3a 20 32 2c 0d 0a 09   112b5803": 2,...
+    differing byte count=0  first 64: []
+
+=== C. ASAV display names, every version, every container ===
+## /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229
+  Player~333dc56ddffd8ea0                  v26   size=    2012 stored=       0 logical=    2012 name='Player'
+  SARC0000~f3a9b4e1a0576c96                v24   size=  493952 stored=  493915 logical= 1589152 name='Dubious Provenance'
+  SARC0015~f3ad35e1a05a7da0                v859  size=  499120 stored=  499079 logical= 1631808 name='(Autosave) Dubious Provenance'
+  SettingsProfileSettings~0b4e25fca06268d0 v42   size=    7341 stored=       0 logical=    7341 name='Profile Settings'
+## /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A
+  Player~333dc56ddffd8ea0                  v31   size=    2012 stored=       0 logical=    2012 name='Player'
+  SARC0000~f3a9b4e1a0576c96                v26   size=  509616 stored=  509572 logical= 1663984 name='VCIA Takedown'
+  SARC0015~f3ad35e1a05a7da0                v910  size=  507872 stored=  507826 logical= 1664688 name='(Autosave) VCIA Takedown'
+  SettingsProfileSettings~0b4e25fca06268d0 v42   size=    7341 stored=       0 logical=    7341 name='Profile Settings'
+
+=== D. exe: buckme / buck-me / phone-app name variants ===
+--- (count) ---
+0
+
+=== E. exe: strings around the found BANK/BUCK hits, wider ===
+BucketMax
+engineSettings_NumBuckets
+engineSettings_NumRequestedSettingsPerBucket
+engineSettings_NumRequestedSettingsPerBucketReserved
+engineSettings_NumReservedBuckets
+engineSettings_NumSoundsPerBucket
+engineSettings_NumSoundsPerBucketReserved
+invalid hash bucket count
+water_bucket
+
+=== F. ttdb_ui.ttpf: context bytes around 'BUCK' and 'URBUCKS' ===
+663910584:URBUcKS
+107636583:JBaNk
+--- hexdump around first URBUcKS ---
+offset=663910584
+0000000 54 59 81 e0 86 52 66 d6 c7 e4 90 52 63 cf 0f 59  >TY...Rf....Rc..Y<
+0000016 a5 c2 fc f6 10 c8 37 0f 60 20 73 53 c1 32 34 8b  >......7.` sS.24.<
+0000032 6f b7 d7 ac 5a e9 78 f1 c6 38 66 3c 59 ee 80 dc  >o...Z.x..8f<Y...<
+0000048 9d 16 76 a1 0c 76 3a ed 3e b3 9e d7 16 ed 8a 8d  >..v..v:.>.......<
+0000064 c1 f0 6b 4a a4 b7 e2 02 42 bd 01 9e 96 9f 0a 5d  >..kJ....B......]<
+0000080 52 88 48 53 da de 19 5f 04 e2 d1 6d 3a ae 8a 7c  >R.HS..._...m:..|<
+0000096 da 68 94 3f c8 37 c0 78 25 64 6d 5d ac 10 16 c3  >.h.?.7.x%dm]....<
+0000112 5a ef 21 57 0f 5c 49 ec 75 f7 e9 88 17 ef 15 2d  >Z.!W.\I.u......-<
+0000128 8f 69 54 8e f9 3e a0 5e bb c4 c6 8a 37 bb 62 00  >.iT..>.^....7.b.<
+0000144 1d 72 09 9b ce e4 9b 80 74 90 df 27 9c 39 6c 0e  >.r......t..'.9l.<
+0000160 59 a0 d0 10 2b 7e 7c da 45 37 ea 01 a5 8e cc 8a  >Y...+~|.E7......<
+0000176 af c1 f5 1f 94 06 7c db df 7c b1 2b 1a dd 3a 4f  >......|..|.+..:O<
+0000192 1c 66 c5 87 f5 b5 f0 1e e7 c5 33 a8 d3 c4 56 dc  >.f........3...V.<
+0000208 b9 74 5b ae 4a 90 7f 7e c1 5e d2 02 f8 54 19 f1  >.t[.J..~.^...T..<
+0000224 d4 ed db f6 2b 8c b4 0b 9b b0 f2 75 47 d1 19 b1  >....+......uG...<
+0000240 d0 9c 47 21 ad da 52 e6 36 e8 9f 4f 0f 8a 16 15  >..G!..R.6..O....<
+0000256 55 52 42 55 63 4b 53 c0 ef cb fe e9 9a b6 5f 11  >URBUcKS......._.<
+0000272 b1 35 f7 d3 57 f0 2e 73 ea e8 19 08 2a dd 0a 95  >.5..W..s....*...<
+0000288 b3 b3 ea 55 c2 29 08 11 94 28 25 4c d7 eb 78 05  >...U.)...(%L..x.<
+0000304 68 81 5d 5d bd 77 73 0f ba 8d 20 77 1d 2d 07 6d  >h.]].ws... w.-.m<
+0000320 ea 7a 77 39 6d 0a e0 75 72 93 01 91 99 fa 45 e3  >.zw9m..ur.....E.<
+0000336 f6 a9 73 6a 73 bf c7 28 7a 64 80 a7 b8 33 1e db  >..sjs..(zd...3..<
+0000352 fe 6e 31 d4 e7 71 e4 bc f0 ed 76 f7 ca ba eb a0  >.n1..q....v.....<
+0000368 5e 79 89 c0 1b 10 7c f5 ef fd a4 a4 51 08 ba 54  >^y....|.....Q..T<
+0000384 12 ad 92 59 ff aa 8f 74 77 26 cf b4 96 4f 67 f5  >...Y...tw&...Og.<
+0000400 7f 58 52 b3 db fb 64 ca 8f 60 50 ea a0 c8 ca 2f  >.XR...d..`P..../<
+0000416 00 fe 95 b4 b1 12 9c f2 24 2e 88 81 9f 71 86 ad  >........$....q..<
+0000432 18 cd 53 4f 65 43 29 ab 6e 4a 85 eb 49 4c 1f 2e  >..SOeC).nJ..IL..<
+0000448 d4 5f 77 0f 56 0f 90 e9 0d 90 e9 26 5c 7a 67 a8  >._w.V......&\zg.<
+0000464 90 21 e0 da fb 57 be e4 71 b8 52 e2 0c 05 a5 b4  >.!...W..q.R.....<
+0000480 e3 38 2c 8f 37 dd 3c 6a 2c 42 1b 7e b1 f8 9a cf  >.8,.7.<j,B.~....<
+0000496 e8 90 90 a4 ba b4 53 a8 23 3b af e3 60 3e 2c 4d  >......S.#;..`>,M<
+0000512 c5 64 72 3d 88 ff c9 33 eb 5d 8c 30 d1 71 0f a9  >.dr=...3.].0.q..<
+0000528 27 71 a8 2f a1 8c 3e b5 be c8 82 d4 e1 f6 80 b6  >'q./..>.........<
+0000544 a8 c6 e4 93 d6 ca 20 34 74 10 82 51 f7 ad b3 60  >...... 4t..Q...`<
+0000560 f9 d2 d2 75 c6 c6 b9 ea 60 51 f7 99 f9 05 ff fd  >...u....`Q......<
+0000576 65 2f 4e 11 54 d2 26 a7 fc ad e0 7c 12 e1 8e 90  >e/N.T.&....|....<
+0000592 52 03 c2 26 03 e4 b7 26 fd ad 78 41 fe c8 a7 56  >R..&...&..xA...V<
+0000608 ba a6 78 fd da ad 27 1f 15 d4 2e 88 03 7e f5 55  >..x...'......~.U<
+0000624 a9 f0 f0 7e e1 f8 ce f7 4b 0f 00 5f ef 84 2f a1  >...~....K.._../.<
+0000640
+
+=== G. xstore.rs FULL ===
+     1	//! XStore as an offline console answers it: the game's own licence is
+     2	//! local and active (a full, owned game); the user owns no add-ons but
+     3	//! those named in `LARP_OWNED` (durables the user bought on their console
+     4	//! account, whose licences are then valid); what
+     5	//! needs the store service (catalog, consumables, purchase and update
+     6	//! pages, collection ids, update checks) fails with the documented store
+     7	//! network error.
+     8	#![allow(clippy::not_unsafe_ptr_arg_deref)]
+     9	
+    10	use std::ffi::{c_char, c_void};
+    11	
+    12	use super::xasync::{self, AsyncBlock, E_ILLEGAL_METHOD_CALL};
+    13	use super::xgameruntime::{
+    14	    Guid, HRESULT, Interface, Methods, Object, S_OK, add_ref, missing, put, put_string, text, token,
+    15	};
+    16	use super::xpackage;
+    17	use crate::runtime;
+    18	
+    19	pub const PROVIDER: Guid = Guid::new(
+    20	    0x0dd1_12ac,
+    21	    0x7c24,
+    22	    0x448c,
+    23	    [0xb9, 0x2b, 0x39, 0x60, 0xfb, 0x5b, 0xd3, 0x0c],
+    24	);
+    25	/// As the title (2026) asks for it; every slot it calls takes
+    26	/// the public API's arguments in the 2020 order.
+    27	pub const IID_2026: Guid = Guid::new(
+    28	    0xb09d_803c,
+    29	    0x2414,
+    30	    0x4a05,
+    31	    [0x82, 0xc6, 0x66, 0xdf, 0xdc, 0x9e, 0x9a, 0x44],
+    32	);
+    33	/// The same table extended by durables licensing (0x238, 0x240).
+    34	pub const DURABLES_IID: Guid = Guid::new(
+    35	    0x2d42_fea5,
+    36	    0xe71d,
+    37	    0x4b76,
+    38	    [0x97, 0xcd, 0xc5, 0x0a, 0xfb, 0xb3, 0xae, 0x5d],
+    39	);
+    40	
+    41	pub static OBJECT: Object = Object::new("store", &VTABLE);
+    42	pub const INTERFACES: &[Interface] = &[
+    43	    (PROVIDER, IID_2026, &OBJECT),
+    44	    (PROVIDER, DURABLES_IID, &OBJECT),
+    45	];
+    46	
+    47	/// The documented "failed to communicate with the store network".
+    48	pub const NETWORK_ERROR: HRESULT = 0x8924_5301_u32 as i32;
+    49	
+    50	type This = *const Object;
+    51	type Handle = *const c_void;
+    52	
+    53	/// Contexts and product queries hold nothing (queries are always empty),
+    54	/// so their handles are fixed addresses. A licence handle says whether it
+    55	/// is valid by which address it is.
+    56	static CONTEXT: u8 = 0;
+    57	static QUERY: u8 = 0;
+    58	static VALID: u8 = 0;
+    59	static INVALID: u8 = 0;
+    60	fn handle(of: &'static u8) -> Handle {
+    61	    (of as *const u8).cast()
+    62	}
+    63	
+    64	/// Identifies our calls on a block: one per result shape.
+    65	static FAILED: u8 = 0;
+    66	static QUERY_CALL: u8 = 0;
+    67	static LICENSE_CALL: u8 = 0;
+    68	static GAME_LICENSE: u8 = 0;
+    69	
+    70	fn offline(block: *mut AsyncBlock, what: &str) -> HRESULT {
+    71	    tracing::debug!(what, "store call: offline");
+    72	    xasync::finished(block, (&raw const FAILED).cast(), NETWORK_ERROR)
+    73	}
+    74	/// The result functions of calls that failed: their status.
+    75	extern "system" fn status(_: This, block: *mut AsyncBlock) -> HRESULT {
+    76	    xasync::XAsyncGetStatus(block, false)
+    77	}
+    78	
+    79	extern "system" fn create_context(_: This, _user: *const c_void, out: *mut Handle) -> HRESULT {
+    80	    put(out, handle(&CONTEXT))
+    81	}
+    82	extern "system" fn close(_: This, _: Handle) {}
+    83	
+    84	extern "system" fn associated_products_async(
+    85	    _: This,
+    86	    _: Handle,
+    87	    _kinds: u32,
+    88	    _per_page: u32,
+    89	    block: *mut AsyncBlock,
+    90	) -> HRESULT {
+    91	    offline(block, "associated products")
+    92	}
+    93	
+    94	/// The user owns no add-ons: an empty query.
+    95	extern "system" fn entitled_products_async(
+    96	    _: This,
+    97	    _: Handle,
+    98	    _kinds: u32,
+    99	    _per_page: u32,
+   100	    block: *mut AsyncBlock,
+   101	) -> HRESULT {
+   102	    xasync::finished_with(
+   103	        block,
+   104	        (&raw const QUERY_CALL).cast(),
+   105	        Ok(xasync::bytes(handle(&QUERY))),
+   106	    )
+   107	}
+   108	extern "system" fn query_result(_: This, block: *mut AsyncBlock, out: *mut Handle) -> HRESULT {
+   109	    xasync::result(block, (&raw const QUERY_CALL).cast(), out)
+   110	}
+   111	/// Empty, so the callback never runs.
+   112	extern "system" fn enumerate_products(
+   113	    _: This,
+   114	    _: Handle,
+   115	    _: *mut c_void,
+   116	    _: *const c_void,
+   117	) -> HRESULT {
+   118	    S_OK
+   119	}
+   120	extern "system" fn has_more_pages(_: This, _: Handle) -> bool {
+   121	    false
+   122	}
+   123	/// There is no next page to ask for.
+   124	extern "system" fn next_page_async(_: This, _: Handle, block: *mut AsyncBlock) -> HRESULT {
+   125	    xasync::finished(block, (&raw const QUERY_CALL).cast(), E_ILLEGAL_METHOD_CALL)
+   126	}
+   127	
+   128	fn license_for(owned: bool, block: *mut AsyncBlock) -> HRESULT {
+   129	    let license = handle(if owned { &VALID } else { &INVALID });
+   130	    xasync::finished_with(
+   131	        block,
+   132	        (&raw const LICENSE_CALL).cast(),
+   133	        Ok(xasync::bytes(license)),
+   134	    )
+   135	}
+   136	/// Only the game's own package is installed, so only its licence is valid.
+   137	extern "system" fn license_for_package_async(
+   138	    _: This,
+   139	    _: Handle,
+   140	    package: *const c_char,
+   141	    block: *mut AsyncBlock,
+   142	) -> HRESULT {
+   143	    let ours = text(package).is_some_and(|p| p == xpackage::identifier());
+   144	    license_for(ours, block)
+   145	}
+   146	/// The store ids of add-ons the user owns on their console account
+   147	/// (`LARP_OWNED`: ids separated by commas, as the store names them, such as
+   148	/// `9PN4LLBR8RCH`, the Ultimate Edition Upgrade). Not set: none, as before.
+   149	/// Only durables named here get a valid licence; nothing is granted by
+   150	/// pattern or to every id asked.
+   151	fn owned_ids() -> &'static [String] {
+   152	    static OWNED: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+   153	    OWNED.get_or_init(|| {
+   154	        let ids: Vec<String> = std::env::var("LARP_OWNED")
+   155	            .unwrap_or_default()
+   156	            .split(',')
+   157	            .map(|s| s.trim().to_ascii_uppercase())
+   158	            .filter(|s| !s.is_empty())
+   159	            .collect();
+   160	        tracing::info!(owned = ?ids, "store: add-ons the user owns (LARP_OWNED)");
+   161	        ids
+   162	    })
+   163	}
+   164	
+   165	/// A durable's licence is valid if the user owns it ([`owned_ids`]). Every
+   166	/// id asked is said once, with the answer, so the ids a title asks for can
+   167	/// be read from the log.
+   168	extern "system" fn license_for_durables_async(
+   169	    _: This,
+   170	    _: Handle,
+   171	    store_id: *const c_char,
+   172	    block: *mut AsyncBlock,
+   173	) -> HRESULT {
+   174	    let id = text(store_id).unwrap_or_default();
+   175	    let owned = owned_ids().iter().any(|o| o.eq_ignore_ascii_case(&id));
+   176	    static SAID: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
+   177	    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
+   178	    if !said.iter().any(|s| s.eq_ignore_ascii_case(&id)) {
+   179	        said.push(id.to_string());
+   180	        tracing::info!(store_id = %id, owned, "store: durable licence asked");
+   181	    }
+   182	    drop(said);
+   183	    license_for(owned, block)
+   184	}
+   185	extern "system" fn license_result(_: This, block: *mut AsyncBlock, out: *mut Handle) -> HRESULT {
+   186	    xasync::result(block, (&raw const LICENSE_CALL).cast(), out)
+   187	}
+   188	extern "system" fn is_license_valid(_: This, license: Handle) -> bool {
+   189	    license == handle(&VALID)
+   190	}
+   191	
+   192	/// The game licence, as the public API lays it out.
+   193	#[repr(C)]
+   194	#[derive(Debug, Clone, Copy)]
+   195	pub struct GameLicense {
+   196	    pub sku_store_id: [u8; 18],
+   197	    pub is_active: bool,
+   198	    pub is_trial_owned_by_this_user: bool,
+   199	    pub is_disc_license: bool,
+   200	    pub is_trial: bool,
+   201	    pub trial_seconds_remaining: u32,
+   202	    pub trial_unique_id: [u8; 64],
+   203	    pub expiration: i64,
+   204	}
+   205	
+   206	/// A full, active licence for the game's SKU (`<store id>/0010`, the
+   207	/// store's first SKU), not a trial, without expiry.
+   208	fn game_license() -> GameLicense {
+   209	    let mut sku = [0u8; 18];
+   210	    let id = format!("{}/0010", runtime::title().store_id);
+   211	    let len = id.len().min(sku.len() - 1);
+   212	    sku[..len].copy_from_slice(&id.as_bytes()[..len]);
+   213	    GameLicense {
+   214	        sku_store_id: sku,
+   215	        is_active: true,
+   216	        is_trial_owned_by_this_user: false,
+   217	        is_disc_license: false,
+   218	        is_trial: false,
+   219	        trial_seconds_remaining: 0,
+   220	        trial_unique_id: [0; 64],
+   221	        expiration: 0,
+   222	    }
+   223	}
+   224	
+   225	extern "system" fn game_license_async(_: This, _: Handle, block: *mut AsyncBlock) -> HRESULT {
+   226	    let license = xasync::bytes(game_license());
+   227	    xasync::finished_with(block, (&raw const GAME_LICENSE).cast(), Ok(license))
+   228	}
+   229	extern "system" fn game_license_result(
+   230	    _: This,
+   231	    block: *mut AsyncBlock,
+   232	    out: *mut GameLicense,
+   233	) -> HRESULT {
+   234	    xasync::result(block, (&raw const GAME_LICENSE).cast(), out)
+   235	}
+   236	
+   237	extern "system" fn consumable_balance_async(
+   238	    _: This,
+   239	    _: Handle,
+   240	    _store_id: *const c_char,
+   241	    block: *mut AsyncBlock,
+   242	) -> HRESULT {
+   243	    offline(block, "consumable balance")
+   244	}
+   245	extern "system" fn report_fulfillment_async(
+   246	    _: This,
+   247	    _: Handle,
+   248	    _store_id: *const c_char,
+   249	    _quantity: u32,
+   250	    _tracking_id: *const c_void,
+   251	    block: *mut AsyncBlock,
+   252	) -> HRESULT {
+   253	    offline(block, "consumable fulfillment")
+   254	}
+   255	/// Collections and purchase ids alike.
+   256	extern "system" fn user_id_async(
+   257	    _: This,
+   258	    _: Handle,
+   259	    _ticket: *const c_char,
+   260	    _publisher_user_id: *const c_char,
+   261	    block: *mut AsyncBlock,
+   262	) -> HRESULT {
+   263	    offline(block, "user store id")
+   264	}
+   265	extern "system" fn size_status(_: This, block: *mut AsyncBlock, _out: *mut usize) -> HRESULT {
+   266	    xasync::XAsyncGetStatus(block, false)
+   267	}
+   268	extern "system" fn string_status(
+   269	    _: This,
+   270	    block: *mut AsyncBlock,
+   271	    _: usize,
+   272	    _: *mut c_char,
+   273	) -> HRESULT {
+   274	    xasync::XAsyncGetStatus(block, false)
+   275	}
+   276	extern "system" fn count_status(_: This, block: *mut AsyncBlock, _out: *mut u32) -> HRESULT {
+   277	    xasync::XAsyncGetStatus(block, false)
+   278	}
+   279	extern "system" fn array_status(
+   280	    _: This,
+   281	    block: *mut AsyncBlock,
+   282	    _: u32,
+   283	    _: *mut c_void,
+   284	) -> HRESULT {
+   285	    xasync::XAsyncGetStatus(block, false)
+   286	}
+   287	
+   288	extern "system" fn purchase_ui_async(
+   289	    _: This,
+   290	    _: Handle,
+   291	    _store_id: *const c_char,
+   292	    _name: *const c_char,
+   293	    _json: *const c_char,
+   294	    block: *mut AsyncBlock,
+   295	) -> HRESULT {
+   296	    offline(block, "purchase page")
+   297	}
+   298	extern "system" fn product_page_ui_async(
+   299	    _: This,
+   300	    _: Handle,
+   301	    _store_id: *const c_char,
+   302	    block: *mut AsyncBlock,
+   303	) -> HRESULT {
+   304	    offline(block, "product page")
+   305	}
+   306	extern "system" fn redeem_ui_async(
+   307	    _: This,
+   308	    _: Handle,
+   309	    _token: *const c_char,
+   310	    _allowed: *const *const c_char,
+   311	    _allowed_count: usize,
+   312	    _disallow_csv: bool,
+   313	    block: *mut AsyncBlock,
+   314	) -> HRESULT {
+   315	    offline(block, "redeem page")
+   316	}
+   317	extern "system" fn updates_async(_: This, _: Handle, block: *mut AsyncBlock) -> HRESULT {
+   318	    offline(block, "update check")
+   319	}
+   320	/// Installing updates or packages by id alike.
+   321	extern "system" fn install_async(
+   322	    _: This,
+   323	    _: Handle,
+   324	    _ids: *const *const c_char,
+   325	    _count: usize,
+   326	    block: *mut AsyncBlock,
+   327	) -> HRESULT {
+   328	    offline(block, "package download")
+   329	}
+   330	
+   331	/// The game's own store id maps to its installation; nothing else is
+   332	/// installed.
+   333	extern "system" fn package_identifier(
+   334	    _: This,
+   335	    store_id: *const c_char,
+   336	    size: usize,
+   337	    buffer: *mut u8,
+   338	) -> HRESULT {
+   339	    let title = runtime::title();
+   340	    match text(store_id) {
+   341	        Some(id) if !title.store_id.is_empty() && id == title.store_id => {
+   342	            put_string(&xpackage::identifier(), size, buffer, std::ptr::null_mut())
+   343	        }
+   344	        _ => xpackage::NO_PACKAGE,
+   345	    }
+   346	}
+   347	
+   348	/// Licences never change offline, so these callbacks never run.
+   349	extern "system" fn register(
+   350	    _: This,
+   351	    _: Handle,
+   352	    _queue: *const c_void,
+   353	    _context: *mut c_void,
+   354	    _callback: *const c_void,
+   355	    out: *mut u64,
+   356	) -> HRESULT {
+   357	    put(out, token())
+   358	}
+   359	extern "system" fn unregister(_: This, _: Handle, _token: u64, _wait: bool) -> bool {
+   360	    true
+   361	}
+   362	
+   363	static VTABLE: Methods<76> = Methods([
+   364	    missing::<0> as *const (),
+   365	    add_ref as *const (),
+   366	    add_ref as *const (),
+   367	    create_context as *const (),             // 0x18
+   368	    close as *const (),                      // 0x20
+   369	    associated_products_async as *const (),  // 0x28
+   370	    query_result as *const (),               // 0x30
+   371	    missing::<7> as *const (),               // 0x38 products by id
+   372	    missing::<8> as *const (),               // 0x40
+   373	    entitled_products_async as *const (),    // 0x48
+   374	    query_result as *const (),               // 0x50
+   375	    missing::<11> as *const (),              // 0x58 product for the game
+   376	    missing::<12> as *const (),              // 0x60
+   377	    missing::<13> as *const (),              // 0x68 product for a package
+   378	    missing::<14> as *const (),              // 0x70
+   379	    enumerate_products as *const (),         // 0x78
+   380	    has_more_pages as *const (),             // 0x80
+   381	    next_page_async as *const (),            // 0x88
+   382	    query_result as *const (),               // 0x90
+   383	    close as *const (),                      // 0x98 a product query
+   384	    license_for_package_async as *const (),  // 0xa0
+   385	    license_result as *const (),             // 0xa8
+   386	    is_license_valid as *const (),           // 0xb0
+   387	    close as *const (),                      // 0xb8 a licence
+   388	    missing::<24> as *const (),              // 0xc0 can acquire for store id
+   389	    missing::<25> as *const (),              // 0xc8
+   390	    missing::<26> as *const (),              // 0xd0 can acquire for package
+   391	    missing::<27> as *const (),              // 0xd8
+   392	    game_license_async as *const (),         // 0xe0
+   393	    game_license_result as *const (),        // 0xe8
+   394	    missing::<30> as *const (),              // 0xf0 add-on licences
+   395	    missing::<31> as *const (),              // 0xf8
+   396	    missing::<32> as *const (),              // 0x100
+   397	    consumable_balance_async as *const (),   // 0x108
+   398	    status as *const (),                     // 0x110
+   399	    report_fulfillment_async as *const (),   // 0x118
+   400	    missing::<36> as *const (),              // 0x120
+   401	    user_id_async as *const (),              // 0x128 collections id
+   402	    size_status as *const (),                // 0x130
+   403	    string_status as *const (),              // 0x138
+   404	    user_id_async as *const (),              // 0x140 purchase id
+   405	    size_status as *const (),                // 0x148
+   406	    string_status as *const (),              // 0x150
+   407	    missing::<43> as *const (),              // 0x158 licence token
+   408	    missing::<44> as *const (),              // 0x160
+   409	    missing::<45> as *const (),              // 0x168
+   410	    missing::<46> as *const (),              // 0x170
+   411	    missing::<47> as *const (),              // 0x178
+   412	    missing::<48> as *const (),              // 0x180
+   413	    purchase_ui_async as *const (),          // 0x188
+   414	    missing::<50> as *const (),              // 0x190
+   415	    missing::<51> as *const (),              // 0x198 rate and review
+   416	    missing::<52> as *const (),              // 0x1a0
+   417	    redeem_ui_async as *const (),            // 0x1a8
+   418	    missing::<54> as *const (),              // 0x1b0
+   419	    updates_async as *const (),              // 0x1b8
+   420	    count_status as *const (),               // 0x1c0
+   421	    array_status as *const (),               // 0x1c8
+   422	    missing::<58> as *const (),              // 0x1d0 download updates
+   423	    missing::<59> as *const (),              // 0x1d8
+   424	    install_async as *const (),              // 0x1e0 updates
+   425	    status as *const (),                     // 0x1e8
+   426	    install_async as *const (),              // 0x1f0 packages by store id
+   427	    count_status as *const (),               // 0x1f8
+   428	    array_status as *const (),               // 0x200
+   429	    package_identifier as *const (),         // 0x208
+   430	    register as *const (),                   // 0x210 game licence changed
+   431	    unregister as *const (),                 // 0x218
+   432	    register as *const (),                   // 0x220 package licence lost
+   433	    unregister as *const (),                 // 0x228
+   434	    missing::<70> as *const (),              // 0x230
+   435	    license_for_durables_async as *const (), // 0x238
+   436	    license_result as *const (),             // 0x240
+   437	    missing::<73> as *const (),              // 0x248 associated products page
+   438	    missing::<74> as *const (),              // 0x250
+   439	    product_page_ui_async as *const (),      // 0x258
+   440	]);
+
+=== H. xnetworking.rs FULL ===
+     1	//! XNetworking as an offline console answers it: the network stack is up
+     2	//! (titles wait for that before anything else) but reaches nothing, the
+     3	//! connectivity hint never changes, and the title's security allow list,
+     4	//! which comes from the service, cannot be fetched.
+     5	#![allow(clippy::not_unsafe_ptr_arg_deref)]
+     6	
+     7	use std::ffi::{c_char, c_void};
+     8	
+     9	use super::xasync::{self, AsyncBlock};
+    10	use super::xgameruntime::{
+    11	    Guid, HRESULT, Interface, Methods, Object, add_ref, missing, put, text, token,
+    12	};
+    13	
+    14	pub const PROVIDER: Guid = Guid::new(
+    15	    0x37e5_6907,
+    16	    0x2f10,
+    17	    0x41e8,
+    18	    [0xb7, 0x2f, 0x36, 0xed, 0xb1, 0x85, 0x33, 0x1a],
+    19	);
+    20	
+    21	/// As the title (2026) asks for it; the slots it calls (0x18-0x88)
+    22	/// take the same arguments as under the provider's own id (older titles).
+    23	pub const IID_2026: Guid = Guid::new(
+    24	    0xbf23_46b2,
+    25	    0x39af,
+    26	    0x4658,
+    27	    [0xb5, 0xea, 0x44, 0x71, 0x3c, 0x7e, 0x83, 0xb3],
+    28	);
+    29	
+    30	pub static OBJECT: Object = Object::new("networking", &VTABLE);
+    31	pub const INTERFACES: &[Interface] =
+    32	    &[(PROVIDER, PROVIDER, &OBJECT), (PROVIDER, IID_2026, &OBJECT)];
+    33	
+    34	/// `HRESULT_FROM_WIN32(ERROR_NETWORK_UNREACHABLE)`: what needs the service.
+    35	pub const UNREACHABLE: HRESULT = 0x8007_04CF_u32 as i32;
+    36	
+    37	/// The documented default for the preferred local UDP multiplayer port.
+    38	const UDP_PORT: u16 = 3074;
+    39	
+    40	/// The connectivity hint: level, cost, interface type, then four flags.
+    41	#[repr(C)]
+    42	#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    43	pub struct ConnectivityHint {
+    44	    pub level: u32,
+    45	    pub cost: u32,
+    46	    pub interface_type: u32,
+    47	    pub initialized: bool,
+    48	    pub approaching_data_limit: bool,
+    49	    pub over_data_limit: bool,
+    50	    pub roaming: bool,
+    51	}
+    52	
+    53	/// Initialized, no connectivity (level 1), cost unknown (0).
+    54	const OFFLINE: ConnectivityHint = ConnectivityHint {
+    55	    level: 1,
+    56	    cost: 0,
+    57	    interface_type: 0,
+    58	    initialized: true,
+    59	    approaching_data_limit: false,
+    60	    over_data_limit: false,
+    61	    roaming: false,
+    62	};
+    63	
+    64	type This = *const Object;
+    65	
+    66	extern "system" fn udp_port(_: This, out: *mut u16) -> HRESULT {
+    67	    put(out, UDP_PORT)
+    68	}
+    69	
+    70	/// Tells our port queries apart from other calls on the same block.
+    71	static PORT: u8 = 0;
+    72	
+    73	extern "system" fn udp_port_async(_: This, block: *mut AsyncBlock) -> HRESULT {
+    74	    xasync::finished_with(block, (&raw const PORT).cast(), Ok(xasync::bytes(UDP_PORT)))
+    75	}
+    76	extern "system" fn udp_port_result(_: This, block: *mut AsyncBlock, out: *mut u16) -> HRESULT {
+    77	    xasync::result(block, (&raw const PORT).cast(), out)
+    78	}
+    79	
+    80	static SECURITY: u8 = 0;
+    81	
+    82	/// The allow list comes from the service: unreachable offline.
+    83	extern "system" fn security_info_async(
+    84	    _: This,
+    85	    url: *const c_char,
+    86	    block: *mut AsyncBlock,
+    87	) -> HRESULT {
+    88	    tracing::debug!(
+    89	        url = text(url).unwrap_or_default(),
+    90	        "security information: offline"
+    91	    );
+    92	    xasync::finished(block, (&raw const SECURITY).cast(), UNREACHABLE)
+    93	}
+    94	extern "system" fn security_info_size(_: This, block: *mut AsyncBlock, out: *mut usize) -> HRESULT {
+    95	    xasync::XAsyncGetResultSize(block, out)
+    96	}
+    97	extern "system" fn security_info_result(
+    98	    _: This,
+    99	    block: *mut AsyncBlock,
+   100	    size: usize,
+   101	    used: *mut usize,
+   102	    buffer: *mut u8,
+   103	    _info: *mut *const c_void,
+   104	) -> HRESULT {
+   105	    xasync::XAsyncGetResult(
+   106	        block,
+   107	        (&raw const SECURITY).cast(),
+   108	        size,
+   109	        buffer.cast(),
+   110	        used,
+   111	    )
+   112	}
+   113	
+   114	/// No security information can exist offline, so no certificate passes.
+   115	extern "system" fn verify_certificate(
+   116	    _: This,
+   117	    _request: *mut c_void,
+   118	    _info: *const c_void,
+   119	) -> HRESULT {
+   120	    UNREACHABLE
+   121	}
+   122	
+   123	extern "system" fn connectivity_hint(_: This, out: *mut ConnectivityHint) -> HRESULT {
+   124	    put(out, OFFLINE)
+   125	}
+   126	
+   127	/// The hint never changes offline, so the callback never runs.
+   128	extern "system" fn register(
+   129	    _: This,
+   130	    _queue: *const c_void,
+   131	    _context: *mut c_void,
+   132	    _callback: *const c_void,
+   133	    out: *mut u64,
+   134	) -> HRESULT {
+   135	    put(out, token())
+   136	}
+   137	extern "system" fn unregister(_: This, _token: u64, _wait: bool) -> bool {
+   138	    true
+   139	}
+   140	
+   141	static VTABLE: Methods<18> = Methods([
+   142	    missing::<0> as *const (),
+   143	    add_ref as *const (),
+   144	    add_ref as *const (),
+   145	    udp_port as *const (),             // 0x18
+   146	    udp_port_async as *const (),       // 0x20
+   147	    udp_port_result as *const (),      // 0x28
+   148	    missing::<6> as *const (),         // 0x30 port changed
+   149	    missing::<7> as *const (),         // 0x38
+   150	    security_info_async as *const (),  // 0x40
+   151	    security_info_size as *const (),   // 0x48
+   152	    security_info_result as *const (), // 0x50
+   153	    missing::<11> as *const (),        // 0x58 the same for UTF-16 URLs
+   154	    missing::<12> as *const (),        // 0x60
+   155	    missing::<13> as *const (),        // 0x68
+   156	    verify_certificate as *const (),   // 0x70
+   157	    connectivity_hint as *const (),    // 0x78
+   158	    register as *const (),             // 0x80 hint changed (never)
+   159	    unregister as *const (),           // 0x88
+   160	]);
+
+=== I. mod.rs FULL (module registry) ===
+     1	//! Implementations, one module per area of the console API.
+     2	//!
+     3	//! Adding an API: write an `extern "system"` function named exactly like
+     4	//! the import, then list it with `hle_export!` in the module's `module()`.
+     5	//! Run `larp census` over your titles to see what is still missing.
+     6	//!
+     7	//! Planned areas (driven by census results, not by completeness):
+     8	//! `file` (package paths), `thread` (TLS callbacks for title threads),
+     9	//! `xaudio2`, `xstore` stubs.
+    10	
+    11	pub mod apu;
+    12	pub mod audio;
+    13	pub mod d3d12x;
+    14	pub mod display;
+    15	pub mod dsp;
+    16	pub mod dstorage;
+    17	pub mod files;
+    18	pub mod gameinput;
+    19	pub mod kernel;
+    20	pub mod lifecycle;
+    21	pub mod media;
+    22	pub mod net;
+    23	pub mod placement;
+    24	pub mod speech;
+    25	pub mod storage;
+    26	pub mod waits;
+    27	pub mod xasync;
+    28	pub mod xg;
+    29	pub mod xgame;
+    30	pub mod xgameruntime;
+    31	pub mod xgamesave;
+    32	pub mod xgameui;
+    33	pub mod xmem;
+    34	pub mod xnetworking;
+    35	pub mod xpackage;
+    36	pub mod xstore;
+    37	pub mod xsystem;
+    38	pub mod xuser;
+    39	
+    40	use crate::HleModule;
+    41	
+    42	pub(crate) fn all() -> Vec<HleModule> {
+    43	    vec![
+    44	        kernel::module(),
+    45	        xgameruntime::module(),
+    46	        gameinput::module(),
+    47	        d3d12x::module(),
+    48	        audio::module(),
+    49	        dsp::module(),
+    50	        xg::module(),
+    51	        apu::module(),
+    52	        media::module(),
+    53	        dstorage::module(),
+    54	        files::module(),
+    55	        lifecycle::module(),
+    56	        net::module(),
+    57	        placement::module(),
+    58	        waits::module(),
+    59	        xmem::module(),
+    60	        xsystem::module(),
+    61	    ]
+    62	}
+
+=== J. xgameruntime.rs FULL ===
+     1	//! `xgameruntime.dll`: the console game runtime (XGame*, XUser*, XTaskQueue*...).
+     2	//!
+     3	//! Titles rarely import it. A stub linked into the title loads the DLL with
+     4	//! `LoadLibraryExA` (answered with a pseudo handle, see `kernel`), looks up
+     5	//! the `*ApiImpl` functions and `XErrorReport` with `GetProcAddress`, and
+     6	//! initialises. Each runtime API call then asks `QueryApiImpl` for a COM-style
+     7	//! object of its area (provider and interface GUIDs), calls one method and
+     8	//! releases it. Until an area is implemented its query fails, and the call
+     9	//! returns that error without touching the object. An area's interface id
+    10	//! changes when its method table does, so each object answers only the ids
+    11	//! whose slots we know. Implemented, as an offline retail console with one
+    12	//! signed-in user: task queues and async blocks (`xasync`), the user
+    13	//! (`xuser`), system information (`xsystem`), title id, feature checks,
+    14	//! invites and events (`xgame`), persistent local storage (`storage`), game
+    15	//! saves (`xgamesave`), networking (`xnetworking`), the package
+    16	//! (`xpackage`), the store (`xstore`), system dialogs (`xgameui`), speech
+    17	//! (`speech`), HDR, URIs, display deferrals and screenshots (`display`).
+    18	#![allow(non_snake_case)]
+    19	// Title code calls these through its import table, passing pointers the real
+    20	// API would trust.
+    21	#![allow(clippy::not_unsafe_ptr_arg_deref)]
+    22	
+    23	use std::ffi::{CStr, c_char, c_void};
+    24	use std::sync::Mutex;
+    25	use std::sync::atomic::{AtomicU64, Ordering};
+    26	
+    27	use super::{
+    28	    display, speech, storage, xasync, xgame, xgamesave, xgameui, xnetworking, xpackage, xstore,
+    29	    xsystem, xuser,
+    30	};
+    31	use crate::{HleModule, hle_export};
+    32	
+    33	pub type HRESULT = i32;
+    34	pub const S_OK: HRESULT = 0;
+    35	/// `HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)`.
+    36	pub const NOT_SUPPORTED: HRESULT = 0x8007_0032_u32 as i32;
+    37	
+    38	#[repr(C)]
+    39	#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    40	pub struct Guid {
+    41	    pub data1: u32,
+    42	    pub data2: u16,
+    43	    pub data3: u16,
+    44	    pub data4: [u8; 8],
+    45	}
+    46	
+    47	impl Guid {
+    48	    pub const fn new(data1: u32, data2: u16, data3: u16, data4: [u8; 8]) -> Guid {
+    49	        Guid {
+    50	            data1,
+    51	            data2,
+    52	            data3,
+    53	            data4,
+    54	        }
+    55	    }
+    56	}
+    57	
+    58	impl std::fmt::Display for Guid {
+    59	    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+    60	        let d = self.data4;
+    61	        write!(
+    62	            f,
+    63	            "{:08x}-{:04x}-{:04x}-{:02x}{:02x}-{:02x}{:02x}{:02x}{:02x}{:02x}{:02x}",
+    64	            self.data1, self.data2, self.data3, d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7]
+    65	        )
+    66	    }
+    67	}
+    68	
+    69	/// A runtime object as title code calls it: its first word points at the
+    70	/// method table. Ours are static, so reference counting is a no-op.
+    71	#[repr(C)]
+    72	pub struct Object {
+    73	    vtable: *const *const (),
+    74	    /// Named in the log when a title calls a method we lack.
+    75	    area: &'static str,
+    76	}
+    77	
+    78	// SAFETY: the table is a static array of function addresses.
+    79	unsafe impl Sync for Object {}
+    80	
+    81	impl Object {
+    82	    pub const fn new<const N: usize>(area: &'static str, methods: &'static Methods<N>) -> Object {
+    83	        Object {
+    84	            vtable: methods.0.as_ptr(),
+    85	            area,
+    86	        }
+    87	    }
+    88	}
+    89	
+    90	/// An object's method table, by slot (`QueryInterface`, `AddRef`,
+    91	/// `Release`, then the area's methods from offset 0x18).
+    92	pub struct Methods<const N: usize>(pub [*const (); N]);
+    93	
+    94	// SAFETY: function addresses only.
+    95	unsafe impl<const N: usize> Sync for Methods<N> {}
+    96	
+    97	/// A (provider, interface id) pair a title may ask for, and our object.
+    98	pub type Interface = (Guid, Guid, &'static Object);
+    99	
+   100	const AREAS: &[&[Interface]] = &[
+   101	    xasync::INTERFACES,
+   102	    xuser::INTERFACES,
+   103	    xsystem::INTERFACES,
+   104	    xgame::INTERFACES,
+   105	    storage::INTERFACES,
+   106	    xnetworking::INTERFACES,
+   107	    xpackage::INTERFACES,
+   108	    display::INTERFACES,
+   109	    xgamesave::INTERFACES,
+   110	    xstore::INTERFACES,
+   111	    xgameui::INTERFACES,
+   112	    speech::INTERFACES,
+   113	];
+   114	
+   115	/// `AddRef` and `Release`.
+   116	pub extern "system" fn add_ref(_: *const Object) -> u32 {
+   117	    1
+   118	}
+   119	
+   120	/// A slot nobody has needed yet; logged with its area. Wrong for a slot
+   121	/// that returns `bool` or a value.
+   122	pub extern "system" fn missing<const SLOT: usize>(this: *const Object) -> HRESULT {
+   123	    // SAFETY: title code calls methods on objects we handed out.
+   124	    let area = unsafe { (*this).area };
+   125	    tracing::warn!(
+   126	        area,
+   127	        slot = format_args!("{:#x}", SLOT * 8),
+   128	        "runtime: method not implemented"
+   129	    );
+   130	    xasync::E_NOTIMPL
+   131	}
+   132	
+   133	/// Writes `value` through `out` if it is non-null.
+   134	pub fn put<T>(out: *mut T, value: T) -> HRESULT {
+   135	    if out.is_null() {
+   136	        return xasync::E_INVALIDARG;
+   137	    }
+   138	    // SAFETY: checked non-null; the title passes room for a `T`.
+   139	    unsafe { out.write(value) };
+   140	    S_OK
+   141	}
+   142	
+   143	/// Copies `text` and a NUL into the title's `size`-byte buffer and reports
+   144	/// the bytes used, as the runtime's string getters do.
+   145	pub fn put_string(text: &str, size: usize, buffer: *mut u8, used: *mut usize) -> HRESULT {
+   146	    let len = text.len() + 1;
+   147	    if buffer.is_null() || size < len {
+   148	        return xasync::E_NOT_SUFFICIENT_BUFFER;
+   149	    }
+   150	    // SAFETY: the buffer holds `size` bytes, checked above.
+   151	    unsafe {
+   152	        buffer.copy_from_nonoverlapping(text.as_ptr(), text.len());
+   153	        buffer.add(text.len()).write(0);
+   154	    }
+   155	    if !used.is_null() {
+   156	        // SAFETY: checked non-null.
+   157	        unsafe { used.write(len) };
+   158	    }
+   159	    S_OK
+   160	}
+   161	
+   162	/// The title's NUL-terminated string, if any.
+   163	pub fn text(s: *const c_char) -> Option<String> {
+   164	    // SAFETY: the title passes a NUL-terminated string or null.
+   165	    (!s.is_null()).then(|| unsafe { CStr::from_ptr(s) }.to_string_lossy().into_owned())
+   166	}
+   167	
+   168	/// A new registration token for callbacks we never call (events nobody
+   169	/// raises offline).
+   170	pub fn token() -> u64 {
+   171	    static NEXT: AtomicU64 = AtomicU64::new(1);
+   172	    NEXT.fetch_add(1, Ordering::Relaxed)
+   173	}
+   174	
+   175	pub extern "system" fn XGameRuntimeInitialize() -> HRESULT {
+   176	    tracing::debug!("XGameRuntimeInitialize: called");
+   177	    S_OK
+   178	}
+   179	
+   180	pub extern "system" fn XGameRuntimeUninitialize() {
+   181	    tracing::debug!("XGameRuntimeUninitialize: called");
+   182	}
+   183	
+   184	/// The arguments identify the title's build of the stub; not checked.
+   185	pub extern "system" fn InitializeApiImpl(version: u64, build: u64) -> HRESULT {
+   186	    tracing::debug!(version, build, "InitializeApiImpl: called");
+   187	    S_OK
+   188	}
+   189	
+   190	pub extern "system" fn InitializeApiImplEx(version: u64, build: u64, flags: u64) -> HRESULT {
+   191	    tracing::debug!(version, build, flags, "InitializeApiImplEx: called");
+   192	    S_OK
+   193	}
+   194	
+   195	/// The stub prefers this one when present. It passes the same three values
+   196	/// and a pointer to the title's initialisation options, null unless the
+   197	/// title initialises with options (the title does not).
+   198	pub extern "system" fn InitializeApiImplEx2(
+   199	    version: u64,
+   200	    build: u64,
+   201	    flags: u64,
+   202	    options: *const c_void,
+   203	) -> HRESULT {
+   204	    tracing::debug!(version, build, flags, ?options, "InitializeApiImplEx2: called");
+   205	    S_OK
+   206	}
+   207	
+   208	pub extern "system" fn UninitializeApiImpl() {
+   209	    tracing::debug!("UninitializeApiImpl: called");
+   210	}
+   211	
+   212	/// The object for an implemented (provider, interface id); others fail,
+   213	/// each pair logged once.
+   214	pub extern "system" fn QueryApiImpl(
+   215	    provider: *const Guid,
+   216	    iid: *const Guid,
+   217	    out: *mut *mut c_void,
+   218	) -> HRESULT {
+   219	    static QUERIED: Mutex<Vec<(Guid, Guid)>> = Mutex::new(Vec::new());
+   220	    // SAFETY: the title passes pointers to GUIDs (null is tolerated).
+   221	    let (Some(&provider), Some(&iid)) = (unsafe { provider.as_ref() }, unsafe { iid.as_ref() })
+   222	    else {
+   223	        return NOT_SUPPORTED;
+   224	    };
+   225	    #[cfg(feature = "diagnostics")]
+   226	    if tracing::enabled!(tracing::Level::DEBUG) {
+   227	        // Each runtime call site once: which title code uses which area, when.
+   228	        static CALLS: Mutex<Vec<String>> = Mutex::new(Vec::new());
+   229	        let from = super::kernel::callers();
+   230	        let mut calls = CALLS.lock().unwrap_or_else(|e| e.into_inner());
+   231	        if !calls.contains(&from) {
+   232	            tracing::debug!(%provider, %iid, %from, "runtime: QueryApiImpl from a new call site");
+   233	            calls.push(from);
+   234	        }
+   235	    }
+   236	    let found = AREAS
+   237	        .iter()
+   238	        .flat_map(|area| area.iter())
+   239	        .find(|(p, i, _)| (*p, *i) == (provider, iid));
+   240	    if let Some(&(_, _, object)) = found
+   241	        && !out.is_null()
+   242	    {
+   243	        // SAFETY: checked non-null; the title passes room for a pointer.
+   244	        unsafe { out.write((object as *const Object).cast_mut().cast()) };
+   245	        return S_OK;
+   246	    }
+   247	    let mut queried = QUERIED.lock().unwrap_or_else(|e| e.into_inner());
+   248	    if !queried.contains(&(provider, iid)) {
+   249	        queried.push((provider, iid));
+   250	        tracing::warn!(%provider, %iid, "runtime: API area not implemented");
+   251	    }
+   252	    NOT_SUPPORTED
+   253	}
+   254	
+   255	pub extern "system" fn XErrorReport(hr: HRESULT, message: *const c_char) {
+   256	    let message = if message.is_null() {
+   257	        "".into()
+   258	    } else {
+   259	        // SAFETY: a non-null message is a NUL-terminated string.
+   260	        unsafe { CStr::from_ptr(message) }.to_string_lossy()
+   261	    };
+   262	    tracing::warn!(hr = format_args!("{:#010x}", hr as u32), %message, "XErrorReport: the title reports an error");
+   263	}
+   264	
+   265	pub(crate) fn module() -> HleModule {
+   266	    HleModule {
+   267	        name: "xgameruntime",
+   268	        dlls: &["xgameruntime.dll"],
+   269	        exports: vec![
+   270	            hle_export!(XGameRuntimeInitialize),
+   271	            hle_export!(XGameRuntimeUninitialize),
+   272	            hle_export!(InitializeApiImpl),
+   273	            hle_export!(InitializeApiImplEx),
+   274	            hle_export!(InitializeApiImplEx2),
+   275	            hle_export!(UninitializeApiImpl),
+   276	            hle_export!(QueryApiImpl),
+   277	            hle_export!(XErrorReport),
+   278	        ],
+   279	    }
+   280	}
+
+=== K. any HLE module that serves a URL / http / rest / cloud ===
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/host.rs:46:            "iphlpapi.dll",
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/lib.rs:27:// default endpoint refuses it, which otherwise leaves the game silent.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/apu/workers/producer.rs:3://! submitted work recently. This does not identify an endpoint underrun.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage.rs:1://! The console's DirectStorage (`XCRDAPI.dll`): a factory that opens files
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage.rs:2583:        rest.fill(0);
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/dstorage.rs:2607:        dlls: &["xcrdapi.dll"],
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/edge.rs:90:    /// the rest at rest.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/endpoint.rs:93:    // SAFETY: COM calls on the endpoint; the property is read as the type it
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/endpoint.rs:113:    // SAFETY: COM calls on the endpoint; the string is ours to free.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics/usb.rs:110:/// Whether the endpoint still plays what it is given: one that holds frames
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics/usb.rs:130:    /// With `padding` frames still in the endpoint: true once it has stopped.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics/usb.rs:268:        // Held up itself: the endpoint went on meanwhile.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:18://! endpoint, "Speakers (DualSense Wireless Controller)", through WASAPI in
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:21://! play the title skips them, and the endpoint plays silence.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:43://! Over Bluetooth there is no such endpoint: `bluetooth` sends both in the
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:466:/// mixer's frames come in bursts, and the endpoint's queue rides them
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:470:/// The endpoint is kept at most this full (24 ms).
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:475:/// Once the queue is empty, the endpoint is kept from running dry with
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:482:/// One stream's way to the endpoint: a sound starts once [`START`] of it
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:521:/// The oldest frames to drop from `queued` when it and the endpoint's
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:529:/// Whether the pad's endpoint is open.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1172:pub(super) use player::{playable, select_endpoint};
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1174:/// Plays the ring on the controller's audio endpoint.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1177:    use super::super::endpoint::{Container, container, dualsense};
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1203:    /// `PKEY_AudioEndpoint_Disable_SysFx`: 0 when Windows' audio
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1235:        // Looks without a pause for a pad's endpoint: Windows adds it up to a
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1301:                Err(e) => tracing::warn!(error = %e, "haptics: could not list audio endpoints"),
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1338:    /// Picks the first of the controllers' endpoints whose probed channel count
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1340:    /// "Wireless Controller" endpoint).
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1341:    pub(in super::super) fn select_endpoint<D, E, I, F>(candidates: I, mut probe_channels: F) -> Option<(D, String)>
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1351:                    tracing::debug!(name, channels, "haptics: skipping non-4-channel controller endpoint");
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1354:                    tracing::debug!(name, %error, "haptics: skipping unavailable controller endpoint");
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1372:    /// The endpoint, with 4 channels, of a DualSense ([`dualsense`]) that is
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1380:            let list = devices.EnumAudioEndpoints(eRender, DEVICE_STATE_ACTIVE)?;
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1410:            Ok(select_endpoint(candidates, |(device, _), _| {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1424:    unsafe fn check_endpoint(device: &IMMDevice, name: &str) {
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1425:        // SAFETY: COM calls on the endpoint; the property is freed after.
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1440:    /// Copies `out` to the endpoint's buffer `data`, which holds as many
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1497:            check_endpoint(device, name);
+/mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/gameinput/haptics.rs:1532:                    // Bluetooth takes over: what the endpoint holds plays out,
+
+=== L. save tree full listing (all files, all versions) ===
+      2893  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/crashes.log
+       127  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/game-window.json
+         0  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/nr-session.owner
+      2012  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v26/0
+       296  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v26/1
+         4  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v26/blobs
+        58  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v26/manifest
+    493952  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v24/0
+       296  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v24/1
+         4  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v24/blobs
+        62  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v24/manifest
+    499120  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v859/0
+       296  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v859/1
+         4  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v859/blobs
+        62  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v859/manifest
+      7341  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/0
+       296  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/1
+         4  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/blobs
+        92  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/manifest
+        68  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/settings.ini
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA411_111550865
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA411_1635602947
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA411_2038088109
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA411_270173363
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA411_814097917
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA412_1267943531
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA412_1471650540
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA412_1599426080
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA412_1646857911
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA412_1647288033
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA412_1875292683
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA412_1922361900
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA412_2020339889
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA412_372343834
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA412_399637967
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA412_600643400
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA412_619807229
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA811_111550865
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA811_1635602947
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA811_2038088109
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA811_270173363
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA811_814097917
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA812_1267943531
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA812_1471650540
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA812_1599426080
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA812_1646857911
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA812_1647288033
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA812_1875292683
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA812_1922361900
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA812_2020339889
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA812_372343834
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA812_399637967
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA812_600643400
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/GA812_619807229
+      3928  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/storage/settings/settings.xml
+  29977695  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/temp/00000000-0000-0000-0000-000000000000.dmp
+      2311  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/temp/game_scarlett_master-20261225-074930-24900.crash.log
+      2872  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/temp/game_scarlett_master-20261225-182001-40828.crash.log
+   2097152  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/temp/telemetrycache.dat
+       759  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A.bak-20261229/vram-observed.json
+      2893  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/crashes.log
+       127  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/game-window.json
+         0  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/nr-session.owner
+      2012  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/0
+       296  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/1
+         4  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/blobs
+        58  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/Player~333dc56ddffd8ea0/v31/manifest
+    509616  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26/0
+       296  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26/1
+         4  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26/blobs
+        62  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0000~f3a9b4e1a0576c96/v26/manifest
+    507872  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910/0
+       296  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910/1
+         4  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910/blobs
+        62  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v910/manifest
+      7341  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/0
+       296  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/1
+         4  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/blobs
+        92  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SettingsProfileSettings~0b4e25fca06268d0/v42/manifest
+        45  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/settings.ini
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA411_111550865
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA411_1635602947
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA411_2038088109
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA411_270173363
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA411_814097917
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA412_1267943531
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA412_1471650540
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA412_1599426080
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA412_1646857911
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA412_1647288033
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA412_1875292683
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA412_1922361900
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA412_2020339889
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA412_372343834
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA412_399637967
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA412_600643400
+    318580  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA412_619807229
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA811_111550865
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA811_1635602947
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA811_2038088109
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA811_270173363
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA811_814097917
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA812_1267943531
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA812_1471650540
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA812_1599426080
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA812_1646857911
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA812_1647288033
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA812_1875292683
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA812_1922361900
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA812_2020339889
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA812_372343834
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA812_399637967
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA812_600643400
+    213724  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/GA812_619807229
+      3928  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/storage/settings/settings.xml
+  29977695  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/temp/00000000-0000-0000-0000-000000000000.dmp
+      2311  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/temp/game_scarlett_master-20261225-074930-24900.crash.log
+      2872  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/temp/game_scarlett_master-20261225-182001-40828.crash.log
+   2097152  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/temp/telemetrycache.dat
+       759  /mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/data/7952987A/vram-observed.json
+
+=== M. does the game write anything named buck/bank in the data dir? ===
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/webview/EBWebView/Crashpad/throttle_store.dat
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/webview/EBWebView/Default/EdgeSessions/SessionRestoreLog
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/webview/EBWebView/Default/optimization_guide_hint_cache_store/LOCK
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/webview/EBWebView/Default/optimization_guide_hint_cache_store/LOG
+/mnt/c/Users/akclark/AppData/Roaming/app.skuza.vodka/webview/EBWebView/Default/optimization_guide_hint_cache_store/LOG.old
+=== END ===

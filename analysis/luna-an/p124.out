@@ -1,0 +1,57 @@
+11bb801824af12fe4100e9af6fbf7b4c  /mnt/c/Users/akclark/p124.sh
+=== 1. signal log: lines by module (top 40) ===
+grep: /tmp/sig2.log: No such file or directory
+=== 2. every NON-larp_gpu line in the signal log ===
+grep: /tmp/sig2.log: No such file or directory
+=== 3. full text of the xstore lines ===
+=== 4. xstore.rs: LARP_OWNED / owned ===
+grep: /tmp/sig2.log: No such file or directory
+2://! local and active (a full, owned game); the user owns no add-ons but
+3://! those named in `LARP_OWNED` (durables the user bought on their console
+128:fn license_for(owned: bool, block: *mut AsyncBlock) -> HRESULT {
+129:    let license = handle(if owned { &VALID } else { &INVALID });
+147:/// (`LARP_OWNED`: ids separated by commas, as the store names them, such as
+151:fn owned_ids() -> &'static [String] {
+152:    static OWNED: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+153:    OWNED.get_or_init(|| {
+154:        let ids: Vec<String> = std::env::var("LARP_OWNED")
+160:        tracing::info!(owned = ?ids, "store: add-ons the user owns (LARP_OWNED)");
+165:/// A durable's licence is valid if the user owns it ([`owned_ids`]). Every
+175:    let owned = owned_ids().iter().any(|o| o.eq_ignore_ascii_case(&id));
+180:        tracing::info!(store_id = %id, owned, "store: durable licence asked");
+183:    license_for(owned, block)
+198:    pub is_trial_owned_by_this_user: bool,
+216:        is_trial_owned_by_this_user: false,
+=== 5. xstore.rs size and head ===
+15361 /mnt/c/Users/akclark/source/repos/git.vodka.build/crates/larp-hle/src/modules/xstore.rs
+//! XStore as an offline console answers it: the game's own licence is
+//! local and active (a full, owned game); the user owns no add-ons but
+//! those named in `LARP_OWNED` (durables the user bought on their console
+//! account, whose licences are then valid); what
+//! needs the store service (catalog, consumables, purchase and update
+//! pages, collection ids, update checks) fails with the documented store
+//! network error.
+#![allow(clippy::not_unsafe_ptr_arg_deref)]
+
+use std::ffi::{c_char, c_void};
+
+use super::xasync::{self, AsyncBlock, E_ILLEGAL_METHOD_CALL};
+use super::xgameruntime::{
+    Guid, HRESULT, Interface, Methods, Object, S_OK, add_ref, missing, put, put_string, text, token,
+};
+use super::xpackage;
+use crate::runtime;
+
+pub const PROVIDER: Guid = Guid::new(
+    0x0dd1_12ac,
+    0x7c24,
+    0x448c,
+    [0xb9, 0x2b, 0x39, 0x60, 0xfb, 0x5b, 0xd3, 0x0c],
+);
+/// As the title (2026) asks for it; every slot it calls takes
+/// the public API's arguments in the 2020 order.
+pub const IID_2026: Guid = Guid::new(
+    0xb09d_803c,
+    0x2414,
+    0x4a05,
+P124 DONE

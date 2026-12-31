@@ -1,0 +1,44 @@
+=== 1. backup + current file ===
+ 857 /mnt/c/Users/akclark/vodka-headless.bat
+ 857 /mnt/c/Users/akclark/vodka-headless.bat.bak6
+1714 total
+5:set LARP_GAME_DIR=C:\gta6-staging\Game
+6:set LARP_DATA_DIR=C:\Users\akclark\AppData\Roaming\app.skuza.vodka\data
+7:set LARP_CACHE_DIR=C:\Users\akclark\AppData\Roaming\app.skuza.vodka\cache
+8:set LARP_LOG=info
+9:set LARP_LOG_FILE=C:\Users\akclark\p50-run.log
+10:set LARP_NET_LEVEL=3
+11:set LARP_CONTROLS=pad
+12:set LARP_PROMPTS=xbox
+13:set LARP_INPUT_SCRIPT=C:\Users\akclark\input.txt
+14:set LARP_NO_COLOR=1
+15:set LARP_ULTRAWIDE=0
+16:set LARP_RAIN_FIX=1
+17:set LARP_HIDE_PIPELINE_BANNER=1
+=== 2. insert LARP_OWNED before the cd line ===
+16:set LARP_OWNED=9PN4LLBR8RCH,9PLVSSH8849X
+17:set LARP_RAIN_FIX=1
+=== 3. kill vodka, wipe log ===
+SUCCESS: The process with PID 39752 (child process of PID 29812) has been terminated.
+=== 4. relaunch ===
+SUCCESS: The scheduled task "VodkaHeadless" has been terminated successfully.
+SUCCESS: Attempted to run the scheduled task "VodkaHeadless".
+=== 5. wait for the title to come up ===
+log up after 78s size=2128053
+-rwxrwxrwx 1 akclark akclark 2792394 Dec 30 08:11 /mnt/c/Users/akclark/p50-run.log
+=== 6. the store lines ===
+=== 7. build id + net lines ===
+2026-12-30T16:10:22.414786Z  INFO vodka: vodka build version="0.9.2" build="VODKA-BUILD-ID:dev;"
+2026-12-30T16:10:31.004021Z  INFO larp_hle::modules::xnetworking: networking: the title may reach the host network net=true setting="unset"
+2026-12-30T16:10:31.230948Z  INFO larp_hle::modules::gameinput::script: input script: played on pad slot 0, which is connected from now on path=C:\Users\akclark\input.txt steps=5 process_age_s=8.9
+2026-12-30T16:10:38.626245Z  INFO larp_hle::modules::net: net: the title may reach the host network net=true setting="unset"
+=== 8. warn/error census ===
+3
+2026-12-30T16:10:31.006161Z  WARN larp_hle::modules::kernel: host DLL: outside the host policy, refused dll="rpcrt4.dll"
+2026-12-30T16:10:37.465692Z  WARN larp_gpu::descriptor::host: host view heap: title slots past 606782 read a null slot count=1245184 end=606782
+2026-12-30T16:11:24.718447Z  WARN larp_gpu::pipeline::host::builder: host root signature: retrying over-budget layout shaders=[vertex ffffb523f2622ade, pixel 2dc83683113c95b0] root_dwords=66 next=Pixe
+=== 9. process ===
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+vodka.exe                    36236 Console                    1  7,068,648 K
+P126 DONE
