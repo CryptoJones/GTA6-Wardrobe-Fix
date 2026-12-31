@@ -48,3 +48,11 @@ source build is installed, then relaunch `VodkaHeadless`.
 Cloned external repositories, `DiVIne.asi` binaries, build objects, and the 81 MB raw
 JSONL transcript (its derived views in `session/` are included). Clones remain locally under
 `analysis/` and `contrib/`.
+
+## Community contributions (published)
+
+- `balukaa00/DiVIne` issue #2: `S_APPLY_OUTFIT` call sites, forced branch and last-worn
+  outfit restores (body from `contrib/divine-issue.md`).
+- `Ahmet-Dedeler/awesome-gta6-reverse-engineering` PR #82: adds DiVIne to "Loaders &
+  trainers" (branch `CryptoJones:add-divine`, body in `contrib/awesome-list-pr-body.md`).
+  A second PR adds this research archive to "Format Documentation & Research".
